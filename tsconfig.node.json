@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "baseUrl": "src",
+		"outDir": "dist",
+		"paths": {
+			"@pages/*": ["src/pages/*"],
+			"@assets": ["src/*"],
+		},
+    "target": "es2020",
+		"module": "es2022",
+		"moduleResolution": "node",
+		"resolveJsonModule": true,
+		"jsx": "react-jsx",
+		"lib": ["dom", "es2022"],
+		"types": ["vite/client", "vitest/globals"],
+    "composite": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["vite.config.ts"]
+}

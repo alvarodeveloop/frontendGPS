@@ -1,0 +1,80 @@
+@import '../../../assets/css/Colors.scss';
+
+.containerLoginRight{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 80%;   
+}
+
+.divExcelImg{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.roundedFirstButton{
+    border-bottom-left-radius: 20% !important;
+    border-top-left-radius: 20% !important;
+    border-bottom-right-radius: 0% !important;
+    border-top-right-radius: 0% !important;
+}
+
+.roundedSecondButton{
+    border-bottom-right-radius: 20% !important;
+    border-top-right-radius: 20% !important;
+    border-bottom-left-radius: 0% !important;
+    border-top-left-radius: 0% !important;
+}
+
+.mainText{
+    color: $teal-500;
+}
+
+.separador_texto{
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.divExcelIcon{
+    height: inherit;
+    align-items: center;
+}
+
+.divPills{
+    position: absolute;
+    width: 35%;
+    display: flex;
+    justify-content: end;
+    top: 30px;
+}
+
+.divLink{
+    margin-top: 30px !important;
+}
+
+.notActiveText{
+    color: $gray-400;
+}
+
+.activeText{
+    color: white;
+}
+
+@media (max-width: 992px){
+    
+    .divPills{
+        position: initial;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+    }
+
+    .divExcelIcon{
+        height: 80%;
+    }
+}
