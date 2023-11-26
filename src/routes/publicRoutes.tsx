@@ -6,7 +6,7 @@ import SignupPage from "../pages/SignupPage/SignupPage";
 
 const PUBLIC_ROUTES : RouteObject[] =  [
     {
-        path: '/login',
+        path: '/',
         element : <LoginLayout />,
         errorElement: <ErrorPage />,
         children : [

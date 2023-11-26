@@ -47,7 +47,7 @@ const SignupPage = () => {
                 </Row>
                 <Row>
                     <Col className='text-center'>
-                        <Link to='/login' className='mainText'>Si ya tienes cuenta , inicia sesion aqui</Link> 
+                        <Link to='/' className='mainText'>Si ya tienes cuenta , inicia sesion aqui</Link> 
                     </Col>
                 </Row>
             </Col>

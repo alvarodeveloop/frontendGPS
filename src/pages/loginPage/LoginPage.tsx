@@ -82,7 +82,7 @@ const LoginPage = () => {
           <Row className='divLink'>
             <Col className='text-center'>
               {isLogin ? (
-                  <Link to='/login/signup' className='mainText'>Si no tienes una cuenta , puedes registrarte aqui</Link> 
+                  <Link to='/signup' className='mainText'>Si no tienes una cuenta , puedes registrarte aqui</Link> 
                 ) : (
                   <span className='mainText'>Enviaremos una contrasena provisional a tu correo</span>
                 )}

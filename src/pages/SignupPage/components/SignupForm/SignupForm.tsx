@@ -27,7 +27,7 @@ const SignupForm: React.FunctionComponent<ISignupFormComponent> = ({email, valid
             await registroRoutes.signUp(data,validationCode);
             displayToastSuccessMessages('Ha sido registrado con exito, inicie sesion')
             setTimeout(() => {
-                navigate('/login',{
+                navigate('/',{
                     replace: true
                 })
             },3000)

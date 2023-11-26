@@ -3,15 +3,31 @@ import CustomButton from '../../../../components/Buttons/Button';
 import { useForm, SubmitHandler } from "react-hook-form";
 import { ILoginForm } from './types/FormLogin.dto';
 import { Col, Row } from 'react-bootstrap';
+import sessionRoutes from '@main/api/routes/session.routes';
+import { displayToastErrorMessages } from '@main/utils/generalConfigsToast';
+import { AxiosError } from 'axios';
+import { IErrorAxios } from '@main/common/errorAxios.dto';
+import { useNavigate } from 'react-router-dom';
 
 const FormLogin = () =>{
+
+  const navigate = useNavigate();
 
   const { register, handleSubmit, formState: { errors, isValid, isSubmitting } } = useForm<ILoginForm>({
     mode: 'onBlur'
   });
 
-  const onSubmit: SubmitHandler<ILoginForm> = data => {
-    console.log(data);
+  const onSubmit: SubmitHandler<ILoginForm> = async data => {
+    try {
+      const result = await sessionRoutes.signIn(data);
+      localStorage.setItem('Authorization',result.data.authorization);
+      navigate('/internal',{
+        replace: true
+      })
+      
+    } catch (error) {
+      displayToastErrorMessages(error as AxiosError<IErrorAxios>);
+    }
   }
   
   return (
@@ -44,7 +60,7 @@ const FormLogin = () =>{
               text='Enviar'
               type='submit'
               block
-              isDisabled={!isValid}
+              isDisabled={!isValid || isSubmitting}
               isLoading={isSubmitting}
             />
           </Col>
