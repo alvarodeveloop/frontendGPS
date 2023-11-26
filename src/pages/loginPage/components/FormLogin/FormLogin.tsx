@@ -1,5 +1,5 @@
-import Input from '../../../../components/Input/Input';
-import CustomButton from '../../../../components/Buttons/Button';
+import Input from '@main/components/Input/Input';
+import CustomButton from '@main/components/Buttons/Button';
 import { useForm, SubmitHandler } from "react-hook-form";
 import { ILoginForm } from './types/FormLogin.dto';
 import { Col, Row } from 'react-bootstrap';
