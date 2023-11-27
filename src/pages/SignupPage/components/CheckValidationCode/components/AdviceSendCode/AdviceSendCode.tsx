@@ -21,8 +21,6 @@ const AdviceSendCode : React.FunctionComponent<IAdviceSendCode> = ({setIsAbleToS
         }
     }, [counter,setIsAbleToSendCode]);
 
-    console.log('aqui el interval');
-
 
   return (
     <Col xs={12}>

@@ -45,7 +45,7 @@ const FormLogin = () =>{
         <Input 
           label='Contrasena'
           name='password'
-          type='text'
+          type='password'
           placeholder=''
           isDark
           required

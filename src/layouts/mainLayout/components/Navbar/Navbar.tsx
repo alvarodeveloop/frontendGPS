@@ -2,8 +2,11 @@ import { Navbar , Container, Nav, NavDropdown} from 'react-bootstrap'
 import './css/Navbar.scss';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { INavbar } from './types/Navbar.dto';
 
-const NavbarComponent = () => {
+const NavbarComponent: React.FC<INavbar> = ({resources}) => {
+    
+    console.log(resources);
     
     const configStyleComponent = useMemo(() => {
         return <span className='profileItem'><i className='fas fa-user'></i>Configuracion</span> 

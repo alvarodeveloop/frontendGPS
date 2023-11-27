@@ -92,7 +92,7 @@ const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
             }
 
             return errorMessage;
-        },[]);
+        },[rest.customErrorMessage]);
         
         return (
             <div className="form-floating mb-3">

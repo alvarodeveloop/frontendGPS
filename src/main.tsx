@@ -7,15 +7,22 @@ import {
 import PUBLIC_ROUTES from './routes/publicRoutes.tsx';
 import PRIVATE_ROUTES from './routes/privateRoutes.tsx';
 import { ToastContainer } from 'react-toastify';
+import { Provider } from 'react-redux'
+
 import 'react-toastify/dist/ReactToastify.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.scss';
+import { AppStore } from './redux-store/appStore.ts';
 
-const router = createBrowserRouter(PUBLIC_ROUTES.concat(PRIVATE_ROUTES)); 
+const finalRoutes = PUBLIC_ROUTES.concat(PRIVATE_ROUTES);
+
+const router = createBrowserRouter(finalRoutes); 
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <Provider store={AppStore}>
+      <RouterProvider router={router} />
+    </Provider>
     <ToastContainer />
   </React.StrictMode>,
 )
