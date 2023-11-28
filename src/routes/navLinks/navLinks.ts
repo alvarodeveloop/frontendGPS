@@ -1,14 +1,24 @@
 import resourceCodes from "./resourceCodes"
 
-export const MAIN_LINKS = [{
+export interface RoutesNavbarLink{
+    nombre: string;
+    codigo: string;
+    path: string;
+    children? : RoutesNavbarLink[]
+} 
+
+export const MAIN_LINKS: RoutesNavbarLink[] = [{
     nombre: 'Inicio',
     codigo: resourceCodes.DASHBOARD,
+    path: '/internal'
 }]
 
-export const CONFIG_LINKS = [{
+export const CONFIG_LINKS: RoutesNavbarLink[] = [{
     nombre: 'Planes',
     codigo: resourceCodes.PLANES,
+    path: '/internal/planes'
 },{
     nombre: 'Usuarios',
     codigo: resourceCodes.PLANES,
+    path: '/internal/usuarios   '
 }]

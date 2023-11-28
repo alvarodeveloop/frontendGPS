@@ -2,11 +2,12 @@ import { Navbar , Container, Nav, NavDropdown} from 'react-bootstrap'
 import './css/Navbar.scss';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { INavbar } from './types/Navbar.dto';
+import { INavbar} from './types/Navbar.dto';
+import MainLinksNavbar from './components/MainLinksNavbar/MainLinksNavbar';
+import ConfigLinksNavbar from './components/ConfigLinksNavbar/ConfigLinksNavbar';
+import closeUserSession from '@main/utils/closeUserSession';
 
 const NavbarComponent: React.FC<INavbar> = ({resources}) => {
-    
-    console.log(resources);
     
     const configStyleComponent = useMemo(() => {
         return <span className='profileItem'><i className='fas fa-user'></i>Configuracion</span> 
@@ -20,23 +21,12 @@ const NavbarComponent: React.FC<INavbar> = ({resources}) => {
             <Navbar.Toggle aria-controls="basic-navbar-nav" />
             <Navbar.Collapse id="basic-navbar-nav">
             <Nav className="me-auto">
-                <Nav.Link as={Link} to={'/internal/config'} >Configuracion</Nav.Link>
-                <Nav.Link href="#link">Link</Nav.Link>
-                <NavDropdown title="Dropdown" id="basic-nav-dropdown">
-                <NavDropdown.Item href="#action/3.1">Action</NavDropdown.Item>
-                <NavDropdown.Item href="#action/3.2">
-                    Another action
-                </NavDropdown.Item>
-                <NavDropdown.Item href="#action/3.3">Something</NavDropdown.Item>
-                <NavDropdown.Divider />
-                <NavDropdown.Item href="#action/3.4">
-                    Separated link
-                </NavDropdown.Item>
-                </NavDropdown>
+                {MainLinksNavbar(resources)}
             </Nav>
             <Nav>
-                <NavDropdown title={configStyleComponent} id="basic-nav-dropdown">
-                <NavDropdown.Item href="#action/3.1">Salir</NavDropdown.Item>
+                <NavDropdown title={configStyleComponent} id="basic-nav-dropdown-config">
+                    {ConfigLinksNavbar(resources)}
+                    <NavDropdown.Item onClick={closeUserSession}>Cerrar sesion<i className='fas fa-key closeSessionIcon'></i></NavDropdown.Item> 
                 </NavDropdown>
             </Nav>
             </Navbar.Collapse>

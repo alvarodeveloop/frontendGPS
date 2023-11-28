@@ -3,6 +3,6 @@ import { ILoginForm, ILoginResponse } from "@main/pages/loginPage/components/For
 
 export default {
     signIn: (data: ILoginForm) => {
-        return AxiosInstance.post<ILoginResponse>(`/login/sign_in`,data)
+        return AxiosInstance.post<ILoginResponse>(`/session/sign_in`,data)
     },
 }
