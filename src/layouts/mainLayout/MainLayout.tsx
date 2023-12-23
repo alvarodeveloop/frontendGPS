@@ -5,7 +5,9 @@ import NavbarComponent from './components/Navbar/Navbar';
 import GetResources from './hooks/MainLayout.hooks';
 import LoadingComponent from '@main/components/Loading/LoadingComponent';
 import { useNavigate } from 'react-router-dom';
+
 const MainLayout = () => {
+
 
   const navigate = useNavigate()
   const {error,isLoading,resources} = GetResources();

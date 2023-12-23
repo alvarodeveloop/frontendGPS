@@ -34,7 +34,7 @@ const FormLogin = () =>{
       <form onSubmit={handleSubmit(onSubmit)}>
         <Input
           label='Usuario'
-          name='usuario'
+          name='username'
           type='text'
           placeholder=''
           isDark

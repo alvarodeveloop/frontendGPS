@@ -1,5 +1,5 @@
 export interface ILoginForm{
-    usuario: string;
+    username: string;
     password: string;
 }
 

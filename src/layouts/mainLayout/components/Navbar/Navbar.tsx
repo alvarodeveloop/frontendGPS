@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { INavbar} from './types/Navbar.dto';
 import MainLinksNavbar from './components/MainLinksNavbar/MainLinksNavbar';
 import ConfigLinksNavbar from './components/ConfigLinksNavbar/ConfigLinksNavbar';
-import closeUserSession from '@main/utils/closeUserSession';
+import {closeSession} from '@main/utils/session.functions';
 
 const NavbarComponent: React.FC<INavbar> = ({resources}) => {
     
@@ -26,7 +26,7 @@ const NavbarComponent: React.FC<INavbar> = ({resources}) => {
             <Nav>
                 <NavDropdown title={configStyleComponent} id="basic-nav-dropdown-config">
                     {ConfigLinksNavbar(resources)}
-                    <NavDropdown.Item onClick={closeUserSession}>Cerrar sesion<i className='fas fa-key closeSessionIcon'></i></NavDropdown.Item> 
+                    <NavDropdown.Item onClick={closeSession}>Cerrar sesion<i className='fas fa-key closeSessionIcon'></i></NavDropdown.Item> 
                 </NavDropdown>
             </Nav>
             </Navbar.Collapse>
