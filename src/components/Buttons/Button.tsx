@@ -20,7 +20,6 @@ const CustomButton: React.FunctionComponent<IButton> = ({...props}) => {
 
     const textAndBackGround = useMemo(() => {
         let color = '';
-        let colorFont = 'text-white';
         switch (props.color) {
             case "main":
                 color = 'mainButton'
@@ -47,14 +46,12 @@ const CustomButton: React.FunctionComponent<IButton> = ({...props}) => {
             break;
     
             case "secondary":
-                color = 'bg-white'
-                colorFont = 'text-blue-500'
+                color = 'secondaryButton'
             break;
         }
 
         return {
-            color,
-            colorFont
+            color
         }
     },[props.color])
 
@@ -73,7 +70,6 @@ const CustomButton: React.FunctionComponent<IButton> = ({...props}) => {
             type={props.type} 
             disabled={props.isDisabled}
             className={`
-                ${textAndBackGround.colorFont}
                 ${textAndBackGround.color}
                 ${rounded}
                 ${isBlock}

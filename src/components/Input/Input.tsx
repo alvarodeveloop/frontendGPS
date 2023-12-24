@@ -50,10 +50,10 @@ const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
 
         const inputColor = useMemo(() => {
             if(!isDark){
-                return 'text-black'
+                return 'text-dark-input'
             }
 
-            return 'text-white'
+            return 'text-white-input'
         },[isDark])
 
         const displayErrorMessage = useCallback((error: FieldErrors<T>[Path<T>]) => {

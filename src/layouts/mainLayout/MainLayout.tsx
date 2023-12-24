@@ -5,6 +5,7 @@ import NavbarComponent from './components/Navbar/Navbar';
 import GetResources from './hooks/MainLayout.hooks';
 import LoadingComponent from '@main/components/Loading/LoadingComponent';
 import { useNavigate } from 'react-router-dom';
+import InactivitySession from './components/InactivitySession/InactivitySession';
 
 const MainLayout = () => {
 
@@ -32,6 +33,7 @@ const MainLayout = () => {
           <Outlet />
         </Col>
       </Row>
+      <InactivitySession />
     </Container>
   )
 }

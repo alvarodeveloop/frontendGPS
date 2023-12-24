@@ -55,3 +55,15 @@
     }
 }
 
+.secondaryButton{
+    background-color: white !important;
+    border-color: $sky-500 !important;
+    color: $sky-500 !important;
+    &:hover{
+        background-color: $sky-500 !important;
+    }
+    &:active{
+        background-color: $sky-700;
+    }
+}
+

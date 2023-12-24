@@ -20,6 +20,7 @@ export const closeSession = async () => {
             await sessionRoutes.logout()    
             localStorage.clear()
             clearAllCookies();
+            sessionStorage.clear()
             setTimeout(() => {
                 window.location.replace('/');
             },250)
