@@ -42,11 +42,19 @@ input:-webkit-autofill:active {
 
   > .form-control:focus,
   > .form-control:not(:placeholder-shown),
-  > .form-control-plaintext,
+  > .form-control-plaintext{
+    ~ label {
+      color: $gray-500 !important;
+      &::after {
+        background-color: transparent !important;
+      }
+    }
+  }
+
   > .form-select {
     ~ label {
       color: $gray-500 !important;
-
+      font-size: 18px !important;
       &::after {
         background-color: transparent !important;
       }
@@ -55,18 +63,21 @@ input:-webkit-autofill:active {
   // Duplicated because `:-webkit-autofill` invalidates other selectors when grouped
 }
 
-.form-control{
-    border: none transparent !important;
-    border-bottom: 1px solid $gray-400 !important;
-    border-radius: 0% !important;
-    background-color: transparent !important;
-    padding-left: 5px !important;
-    &:focus{
-        background-color: transparent !important;
-        border: none transparent !important;
-        border-bottom: 1px solid $gray-400 !important;
-        box-shadow: none !important;
-    }
+.customInputFloating{
+  > .form-control, .form-select{
+      border: none transparent !important;
+      border-bottom: 1px solid $gray-400 !important;
+      border-radius: 0% !important;
+      background-color: transparent !important;
+      padding-left: 5px !important;
+      &:focus{
+          background-color: transparent !important;
+          border: none transparent !important;
+          border-bottom: 1px solid $gray-400 !important;
+          box-shadow: none !important;
+      }
+  }
+  
 }
 
 .ulErrorList{

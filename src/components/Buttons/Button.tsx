@@ -5,11 +5,11 @@ import './scss/Button.scss';
 export interface IButton{
     type: "button" | "submit" | "reset" | undefined;
     size?: string;
-    color: string;
+    color: string; 
     rounded?: string;
     outlined? : boolean;
     block? : boolean;
-    text: string;
+    text: string | React.ReactNode;
     isDisabled?: boolean;
     isLoading?: boolean;
     onClick?: ({...args}) => void;
@@ -33,8 +33,8 @@ const CustomButton: React.FunctionComponent<IButton> = ({...props}) => {
                 color = 'redButton'
             break;
     
-            case "purple":
-                color = 'bg-purple-700 hover:bg-purple-800'
+            case "transparent":
+                color = 'transparentButton'
             break;
     
             case "yellow":

@@ -11,8 +11,7 @@ const InactivitySession: React.FC = (): JSX.Element => {
 
   const { reset } = useIdleTimer({
     onIdle,
-    //timeout: 1000 * 60 * 15,
-    timeout: 1000 * 60,
+    timeout: 1000 * 60 * 15,
     throttle: 500,
   })
 

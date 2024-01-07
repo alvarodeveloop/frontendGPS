@@ -11,6 +11,10 @@ export const MAIN_LINKS: RoutesNavbarLink[] = [{
     nombre: 'Inicio',
     codigo: resourceCodes.DASHBOARD,
     path: '/internal'
+},{
+    nombre: 'Empresas',
+    codigo: resourceCodes.EMPRESAS,
+    path: '/internal/companies'
 }]
 
 export const CONFIG_LINKS: RoutesNavbarLink[] = [{

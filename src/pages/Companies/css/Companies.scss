@@ -1,0 +1,22 @@
+@import '../../../assets//css//Colors.scss';
+
+.applyActionsMobileButton{
+    
+    >.btn-primary{
+        background-color: $teal-500 !important;
+        border-color: $teal-800 !important;
+        &:hover{
+            background-color: $teal-800 !important;
+        }    
+        &:active{
+            background-color: $teal-700 !important
+        }
+    
+        width: 100%;
+    }
+
+    >.dropdown-menu{
+        width: 100%;
+         text-align: center;
+    }
+}

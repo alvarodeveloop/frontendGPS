@@ -1,0 +1,19 @@
+@import '../../../assets/css/Colors.scss';
+
+.headerDrawer{
+    background-color: $gray-200;
+    color: #020617;
+    padding: 20px;
+}
+
+.bodyDrawer{
+    padding: 40px 40px 60px 40px;
+}
+
+.customDrawerDimentionsPhone{
+    height: auto !important;
+}
+
+.customDrawerDimentionsDesktop{
+    width: 50% !important;
+}

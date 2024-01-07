@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import React, { useMemo } from 'react'
 import { INavbarResources } from '../../types/Navbar.dto'
 import { CONFIG_LINKS } from '@main/routes/navLinks/navLinks'
 import { Link } from 'react-router-dom';
@@ -12,10 +12,10 @@ const ConfigLinksNavbar = (resources: INavbarResources[]) => {
 
     return links.map((link) => {
         return (
-            <>
-                <NavDropdown.Item key={link.nombre+'-resource'} as={Link} to={link.path} >{link.nombre}</NavDropdown.Item> 
+            <React.Fragment key={link.nombre+'-resource'}>
+                <NavDropdown.Item as={Link} to={link.path} >{link.nombre}</NavDropdown.Item> 
                 <NavDropdown.Divider />
-            </>
+            </React.Fragment>
         )
     })
 }

@@ -1,0 +1,7 @@
+@import '../../../assets/css/Colors.scss'; 
+
+.customHeaderTable > tr > th{
+    background-color: $amber-200 !important;
+    color: black !important;
+    text-align: center !important;
+}

@@ -95,7 +95,7 @@ const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
         },[rest.customErrorMessage]);
         
         return (
-            <div className="form-floating mb-3">
+            <div className="form-floating mb-3 customInputFloating">
                 <input 
                     type={type} 
                     id={id ?? name}

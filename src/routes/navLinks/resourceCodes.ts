@@ -1,5 +1,6 @@
 export default {
     DASHBOARD : 'DASHBOARD',
     PLANES: 'PLANES',
-    USUARIOS: 'USUARIOS'
+    USUARIOS: 'USUARIOS',
+    EMPRESAS: 'EMPRESAS'
 }

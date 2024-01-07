@@ -3,6 +3,7 @@ import ErrorPage from "../pages/ErrorPage/ErrorPage";
 import DashboardPage from "@main/pages/Dashboard/DashboardPage";
 import AccessValidation from "@main/layouts/mainLayout/components/AccessValidation/AccessValidation";
 import Configuracion from "@main/pages/Configuracion/Configuracion";
+import Companies from "@main/pages/Companies/Companies";
 
 const PRIVATE_ROUTES : RouteObject[] =  [
     {
@@ -17,6 +18,10 @@ const PRIVATE_ROUTES : RouteObject[] =  [
             {
                 path: 'config',
                 element: <Configuracion />
+            },
+            {
+                path: 'companies',
+                element: <Companies />
             }
         ]
     }
