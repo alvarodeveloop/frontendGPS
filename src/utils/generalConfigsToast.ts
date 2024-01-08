@@ -41,3 +41,5 @@ export const displayToastErrorMessages = (error: AxiosError<IErrorAxios> | strin
 export const displayToastSuccessMessages = (message: string) => {
 	toast.success(message,toastConfig);	
 }
+
+export const GENERAL_TOAST_ERROR_MESSAGE = 'No se puedo realizar la acción, puede levantar un ticket si el problema persiste';

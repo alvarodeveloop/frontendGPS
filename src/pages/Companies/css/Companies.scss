@@ -20,3 +20,39 @@
          text-align: center;
     }
 }
+
+.actionButtonsTable{
+    margin-left: 10px !important;
+}
+
+.headerModalDeleteCompany{
+    background-color: $gray-300;
+    color: black;
+}
+
+.bodyModalDeleteCompany{
+    font-size: 20px;
+
+    >span{
+        color: $red-600;
+    }
+}
+
+.labelInfoAccordion{
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.accordionCompany{
+    >h2{
+        >button{
+            background-color: $amber-100 !important;
+            font-size: 16px !important;
+        }
+    }
+}
+
+.accordionCompanyBody{
+    background-color: white !important;
+}

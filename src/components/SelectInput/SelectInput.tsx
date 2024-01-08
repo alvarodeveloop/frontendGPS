@@ -100,8 +100,25 @@ const SelectInput = <T extends FieldValues>(parameters:InputInterface<T>) => {
                     id={id ?? name}
                     className={`${inputColor} form-select customInput`} 
                     placeholder={placeholder ?? ''}
-                    {...register(name, {required,min,minLength,maxLength,max, pattern, validate})}
-                    onChange={rest.onChange}
+                    {...register(name, {
+                        required,
+                        min,
+                        minLength,
+                        maxLength,
+                        max, 
+                        pattern, 
+                        validate,
+                        onChange: (e) => {
+                            if(rest.onChange){
+                                rest.onChange(e);
+                            }
+                        },
+                        onBlur: (e) => {
+                            if(rest.onBlur){
+                                rest.onBlur(e);
+                            }
+                        }
+                    })}
                 >
                     {rest.icon && (
                         <span className="toggle-icon" onClick={rest.onClickIcon}>

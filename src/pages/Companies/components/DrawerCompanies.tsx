@@ -4,7 +4,14 @@ import { IDrawerCompanies } from '../types/Companies.dto'
 import FormCompanies from './FormCompanies'
 import CustomDrawer from '@main/components/Drawer/CustomDrawer'
 
-const DrawerCompanies: React.FC<IDrawerCompanies> = ({isOpen,toggleDrawer,estados, dispatch}) => {
+const DrawerCompanies: React.FC<IDrawerCompanies> = ({
+  isOpen,
+  toggleDrawer,
+  estados, 
+  dispatch, 
+  editCompany,
+  isOpenDrawer
+}) => {
   return (
     <CustomDrawer
       isOpen={isOpen}
@@ -14,6 +21,8 @@ const DrawerCompanies: React.FC<IDrawerCompanies> = ({isOpen,toggleDrawer,estado
         <FormCompanies
           estados={estados}
           dispatch={dispatch}
+          editCompany={editCompany}
+          isOpenDrawer={isOpenDrawer}
         />
     </CustomDrawer>
   )

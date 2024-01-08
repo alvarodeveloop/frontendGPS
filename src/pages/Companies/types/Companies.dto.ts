@@ -7,6 +7,15 @@ export interface IDrawerCompanies{
     toggleDrawer: () => void;
     estados: IEstadosResult[];
     dispatch:  (value: IActionReducer) => void
+    editCompany: ICompaniesTable
+    isOpenDrawer: boolean
+}
+
+export interface IDrawerCompaniesFilters{
+    isOpen : boolean;
+    toggleDrawer: () => void;
+    estados: IEstadosResult[];
+    dispatch:  (value: IActionReducer) => void
 }
 
 export interface ICompaniesForm{
@@ -30,7 +39,8 @@ export interface ICompaniesTable{
 }
 
 export interface IFilterCompaniesParams{
-    estados: IEstadosResult[]
+    estados: IEstadosResult[],
+    dispatch: (value: IActionReducer) => void
 }
 
 export interface IFilterCompaniesValues{
@@ -44,17 +54,41 @@ export interface ICompaniesFormComponent{
     
     estados: IEstadosResult[]
     dispatch: (value: IActionReducer) => void
+    editCompany: ICompaniesTable
+    isOpenDrawer: boolean
 }
 
 export interface ICompaniesMobileView{
     toggleDrawer: () => void
     toggleDrawerFilter: () => void
+    dispatch: (value: IActionReducer) => void
+    openModalDeleteHandler: (company: IDeleteCompanyData) => void
+    state: IInitialStateReducer
+    handleChangePagination: (offset: number) => void
 }
 
 export interface ICompaniesDesktopView{
-    toggleDrawer?: () => void,
-    estados: IEstadosResult[],
+    toggleDrawer?: () => void
+    estados: IEstadosResult[]
     companies: ICompaniesTable[]
+    dispatch: (value: IActionReducer) => void
+    openModalDeleteHandler: (company: IDeleteCompanyData) => void
+    state: IInitialStateReducer
+    handleChangePagination: (offset: number) => void
+}
+
+export interface IDeleteCompanyData {
+    id: number;
+    razon_social: string
+}
+
+export interface ICompanyFilters{
+    razon_social: string;
+    rif: string;
+    id_estado: number;
+    id_municipio: number;
+    limit?: number;
+    offset?: number;
 }
 
 export interface IInitialStateReducer {
@@ -64,9 +98,25 @@ export interface IInitialStateReducer {
     companies: ICompaniesTable[];
     isLoading: boolean;
     fetchCompanies: boolean;
+    editCompany: ICompaniesTable;
+    isOpenModalDelete: boolean;
+    deleteCompanyData: IDeleteCompanyData
+    companyFilters: ICompanyFilters
+    totalCompanies: number;
 }
 
 export interface IActionReducer {
     type: CompaniesActions;
-    payload?: IInitialStateReducer;
+    payload?: Partial<IInitialStateReducer>;
+}
+export interface IModalDeleteCompany{
+    deleteCompany: IDeleteCompanyData,
+    isOpenModal: boolean;
+    deleteCompanyFunction: () => void;
+    onCloseModal: () => void;
+}
+
+export interface IGetCompaniesResult {
+  companies: ICompaniesTable[];
+  total: number;
 }
