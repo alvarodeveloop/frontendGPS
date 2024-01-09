@@ -78,5 +78,8 @@
     &:active{
         background-color: $slate-950;
     }
+    &:disabled{
+        background-color: $slate-950 !important;
+    }
 }
 

@@ -1,17 +1,18 @@
 /* eslint-disable no-debugger */
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { ICompaniesForm, ICompaniesFormComponent } from '../types/Companies.dto'
+import { ICompaniesForm, ICompaniesFormComponent, IRepresentantesLegal } from '../types/Companies.dto'
 import { displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
-import { Col, Row } from 'react-bootstrap'
-import Input from '@main/components/Input/Input'
-import SelectInput from '@main/components/SelectInput/SelectInput'
+import { Col, Row, Tab } from 'react-bootstrap'
 import CustomButton from '@main/components/Buttons/Button'
 import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react'
 import { IMunicipioResult } from '@main/common/estados.dto'
 import companiesRoutes from '@main/api/routes/companies.routes'
 import { CompaniesActions } from '../reducer/company.actions'
+import FormCompanyInfo from './FormCompanyInfo'
+import CustomTabs from '@main/components/Tabs/CustomTabs'
+import FormCompanyRRLL from './FormCompanyRRLL'
 
 const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     estados,
@@ -20,9 +21,10 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     isOpenDrawer
 }) => {
     const [municipios,setMunicipios] = useState<IMunicipioResult[]>([]);
+    const [representantesLegal,setRepresentantesLegal] = useState<IRepresentantesLegal[]>([]);
     
     const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset} = useForm<ICompaniesForm>({
-        mode:'onBlur',
+        mode: 'onBlur'
     })
 
     useEffect(() => {
@@ -32,8 +34,11 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
                 id_estado: 0,
                 razon_social: '',
                 rif: '',
-                id_municipio: 0
+                id_municipio: 0,
+                fecha_impositiva: new Date(),
+                contribuyente_especial: 0
             });
+            setRepresentantesLegal([]);
         }
     },[isOpenDrawer,reset])
 
@@ -79,6 +84,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
             
             data.id_municipio = Number(data.id_municipio);
             data.id_estado = Number(data.id_estado);
+            data.rrll = representantesLegal;
             let successWord = 'registrada';
             if(editCompany.id){
                 await companiesRoutes.updateCompany(data,editCompany.id);
@@ -108,72 +114,42 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
         })
     }
 
+    const handleSetRRLL = (rrll: IRepresentantesLegal) => {
+        setRepresentantesLegal(prevState => [...prevState,rrll]);
+    }
+
+    const handleRemoveRRLL = (rrll: IRepresentantesLegal) => {
+        const newRRLLArray = representantesLegal.filter(rrllTable => rrllTable.rif !== rrll.rif);
+        setRepresentantesLegal(newRRLLArray);
+    }
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
-            <Row className=''>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Razon Social'
-                        name='razon_social'
-                        required
-                        register={register}
-                        type='text'
-                    />
-                </Col>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Rif'
-                        name='rif'
-                        required
-                        register={register}
-                        type='text'
-                    />
-                </Col>
-            </Row>
-            <Row className=''>
-                <Col xs={12} md={12}>
-                    <Input 
-                        errors={errors}
-                        label='Direccion'
-                        name='direccion'
-                        required
-                        register={register}
-                        type='text'
-                    />
-                </Col>
-            </Row>
-            <Row>
-                <Col xs={12} md={6} lg={6}>
-                    <SelectInput 
-                        errors={errors}
-                        label='Estado'
-                        name='id_estado'
-                        required
-                        options={
-                            estados.map(estado => ({
-                                title: estado.estado,
-                                value: estado.id_estado
-                            }))
-                        }
-                        register={register}
-                        onChange={handleStateChange}
-                    />
-                </Col>
-                <Col xs={12} md={6}  lg={6}>
-                    <SelectInput 
-                        errors={errors}
-                        label='Municipio'
-                        name='id_municipio'
-                        required
-                        options={municipiosSelect ?? []}
-                        register={register}
-                    />
-                </Col>
-            </Row>
-            <Row className='justify-content-center mt-3'>
+            <CustomTabs
+                defaultActiveKey="info"
+                id="fill-tab-companies"
+                className="mb-3"
+                fill
+                >
+                    <Tab eventKey="info" title="Datos Empresa">
+                        <FormCompanyInfo 
+                            errors={errors}
+                            estados={estados}
+                            handleStateChange={handleStateChange}
+                            municipiosSelect={municipiosSelect}
+                            register={register}
+                        />
+                    </Tab>
+                    <Tab eventKey="rrll" title="Representantes Legales">
+                        <FormCompanyRRLL 
+                            representantesLegales={representantesLegal}
+                            setRepresentanteLegal={handleSetRRLL}
+                            removeRRLLHandler={handleRemoveRRLL}
+                        />
+                    </Tab>
+            </CustomTabs>
+
+            <Row className='justify-content-center mt-4'>
                 <Col xs={10} lg={6}>
                     <CustomButton 
                         color='main'

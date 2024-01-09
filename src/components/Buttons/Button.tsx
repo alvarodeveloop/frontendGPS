@@ -4,7 +4,7 @@ import './scss/Button.scss';
 
 export interface IButton{
     type: "button" | "submit" | "reset" | undefined;
-    size?: string;
+    size?: "sm" | "lg" | undefined;
     color: string; 
     rounded?: string;
     outlined? : boolean;
@@ -77,6 +77,7 @@ const CustomButton: React.FunctionComponent<IButton> = ({...props}) => {
                 ${props.className}
             `}
             onClick={props.onClick}
+            size={props.size ?? undefined}
         >
             {props.isLoading ? (
                 <>

@@ -15,8 +15,8 @@ export interface InputInterface<T extends FieldValues>{
     isDark?: boolean;
     minLength?: number;
     maxLength?: number;
-    min?: number;
-    max?: number;
+    min?: number | string;
+    max?: number | string;
     pattern?: ValidationRule<RegExp> | undefined;
     register: UseFormRegister<T>;
     errors: FieldErrors<T>;

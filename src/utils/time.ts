@@ -19,8 +19,8 @@ export const getCurrentDate = (): Date => {
 /**
    * Funcion para calcular la diferencia entre 2 fechas
    * y devolver el resultado en milisegundos
-   * @param { Date } a
-   * @param { Date } b
+   * @param { Date } a fecha que se utilizara para la resta
+   * @param { Date } b fecha actual
    * @returns { number }
    */
   export const dateDiffInDays = (a: Date, b: Date): number => {

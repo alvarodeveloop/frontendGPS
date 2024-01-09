@@ -1,6 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { IEstadosResult } from "@main/common/estados.dto";
 import { CompaniesActions } from "../reducer/company.actions";
+import { FieldErrors, FieldValues, UseFormRegister } from "react-hook-form";
+import { ChangeEvent } from "react";
+import { ISelectOptions } from "@main/components/SelectInput/css/types/SelectInput.dto";
 
 export interface IDrawerCompanies{
     isOpen : boolean;
@@ -24,6 +27,9 @@ export interface ICompaniesForm{
     rif: string;
     id_estado: number;
     id_municipio: number;
+    contribuyente_especial: number;
+    fecha_impositiva: Date;
+    rrll?: IRepresentantesLegal[] 
 }
 
 export interface ICompaniesTable{
@@ -119,4 +125,23 @@ export interface IModalDeleteCompany{
 export interface IGetCompaniesResult {
   companies: ICompaniesTable[];
   total: number;
+}
+
+export interface IRepresentantesLegal{
+    rif: string;
+    nombre: string;
+}
+
+export interface IFormCompanyInfo <T extends FieldValues>{
+    register: UseFormRegister<T>;
+    errors: FieldErrors<T>;
+    estados: IEstadosResult[]
+    handleStateChange: (event: ChangeEvent<HTMLSelectElement>) => void
+    municipiosSelect: ISelectOptions[]
+}
+
+export interface IFormCompanyRRLL{
+    setRepresentanteLegal: (param: IRepresentantesLegal) => void
+    representantesLegales: IRepresentantesLegal[]
+    removeRRLLHandler: (rrll: IRepresentantesLegal) => void
 }
