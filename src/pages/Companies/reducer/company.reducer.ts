@@ -10,7 +10,10 @@ const editCompanyInitialState = {
         id_municipio : 0,
         municipio: '',
         razon_social: '',
-        rif: '' 
+        rif: '' ,
+        fecha_impositiva: new Date(),
+        contribuyente_especial: 0,
+        rrll: []
 
 }
 

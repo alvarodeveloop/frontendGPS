@@ -8,7 +8,9 @@ const CustomTabs: React.FC<ICustomTabs> = ({
     defaultActiveKey,
     fill,
     id,
-    className
+    className,
+    activeKey,
+    onSelect
 }) => {
   return (
     <Tabs
@@ -16,6 +18,8 @@ const CustomTabs: React.FC<ICustomTabs> = ({
         id={id}
         className={`mb-3 ${className} customTabsItems`}
         fill={fill}
+        activeKey={activeKey}
+        onSelect={onSelect}
     >
         {children}
     </Tabs>

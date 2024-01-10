@@ -30,6 +30,7 @@ const FormCompanyInfo: React.FC<IFormCompanyInfo<ICompaniesForm>> = ({
                     errors={errors}
                     label='Rif'
                     name='rif'
+                    maxLength={20}
                     required
                     register={register}
                     type='text'

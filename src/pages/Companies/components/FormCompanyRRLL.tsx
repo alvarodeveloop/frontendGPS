@@ -1,7 +1,7 @@
 import Input from '@main/components/Input/Input'
 import CustomTable from '@main/components/Table/Table'
 import { Col, Row } from 'react-bootstrap'
-import { IFormCompanyRRLL, IRepresentantesLegal } from '../types/Companies.dto'
+import { IFormCompanyRRLL, IRepresentantesLegalForm } from '../types/Companies.dto'
 import { useForm } from 'react-hook-form'
 import CustomButton from '@main/components/Buttons/Button'
 import { PersonAdd, Trash } from 'react-bootstrap-icons'
@@ -12,17 +12,22 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
     removeRRLLHandler
 }) => {
 
-    const {register, formState: { errors, isValid }, watch, reset} = useForm<IRepresentantesLegal>()
+    const {register, formState: { errors, isValid }, watch, reset} = useForm<IRepresentantesLegalForm>({
+        mode: 'onBlur'
+    })
 
     const onSubmit= async () => {
-        const nombre = watch('nombre');
-        const rif = watch('rif');       
+        const nombre = watch('nombre_rrll');
+        const rif = watch('rif_rrll');       
         setRepresentanteLegal({
             nombre,
             rif
         })
 
-        reset()
+        reset({
+            nombre_rrll: '',
+            rif_rrll: ''
+        })
     }
 
   return (
@@ -32,7 +37,7 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
                 <Input 
                     errors={errors}
                     label='Nombre'
-                    name='nombre'
+                    name='nombre_rrll'
                     required
                     register={register}
                     type='text'
@@ -42,7 +47,8 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
                 <Input 
                     errors={errors}
                     label='Rif'
-                    name='rif'
+                    name='rif_rrll'
+                    maxLength={20}
                     required
                     register={register}
                     type='text'

@@ -22,6 +22,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
 }) => {
     const [municipios,setMunicipios] = useState<IMunicipioResult[]>([]);
     const [representantesLegal,setRepresentantesLegal] = useState<IRepresentantesLegal[]>([]);
+    const [activeKey,setActiveKey] = useState<string>('info');
     
     const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset} = useForm<ICompaniesForm>({
         mode: 'onBlur'
@@ -38,7 +39,9 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
                 fecha_impositiva: new Date(),
                 contribuyente_especial: 0
             });
+
             setRepresentantesLegal([]);
+            setActiveKey('info');
         }
     },[isOpenDrawer,reset])
 
@@ -58,8 +61,12 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
                 id_estado: editCompany.id_estado,
                 razon_social: editCompany.razon_social,
                 rif: editCompany.rif,
-                id_municipio: editCompany.id_municipio
+                id_municipio: editCompany.id_municipio,
+                fecha_impositiva: editCompany.fecha_impositiva,
+                contribuyente_especial: editCompany.contribuyente_especial
             })
+
+            setRepresentantesLegal(editCompany.rrll);
 
             const id_estado = {
                 currentTarget : {
@@ -85,6 +92,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
             data.id_municipio = Number(data.id_municipio);
             data.id_estado = Number(data.id_estado);
             data.rrll = representantesLegal;
+            data.contribuyente_especial = Number(data.contribuyente_especial)
             let successWord = 'registrada';
             if(editCompany.id){
                 await companiesRoutes.updateCompany(data,editCompany.id);
@@ -93,7 +101,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
                 await companiesRoutes.storeCompany(data);
 
             }
-
+            setRepresentantesLegal([]);
             displayToastSuccessMessages(`La empresa ha sido ${successWord} con exito`)
             customToggleDrawer()
             
@@ -123,30 +131,39 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
         setRepresentantesLegal(newRRLLArray);
     }
 
+    const handleTabActiveKey = (tabActive : string | null) => {
+        if(!tabActive) return
+        setActiveKey(tabActive);
+    }
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <CustomTabs
-                defaultActiveKey="info"
+                defaultActiveKey='info'
                 id="fill-tab-companies"
                 className="mb-3"
                 fill
-                >
-                    <Tab eventKey="info" title="Datos Empresa">
-                        <FormCompanyInfo 
-                            errors={errors}
-                            estados={estados}
-                            handleStateChange={handleStateChange}
-                            municipiosSelect={municipiosSelect}
-                            register={register}
-                        />
-                    </Tab>
-                    <Tab eventKey="rrll" title="Representantes Legales">
-                        <FormCompanyRRLL 
-                            representantesLegales={representantesLegal}
-                            setRepresentanteLegal={handleSetRRLL}
-                            removeRRLLHandler={handleRemoveRRLL}
-                        />
-                    </Tab>
+                activeKey={activeKey}
+                onSelect={(k) => handleTabActiveKey(k)}
+            >
+                <Tab eventKey="info" title="Datos Empresa">
+                    <FormCompanyInfo 
+                        errors={errors}
+                        estados={estados}
+                        handleStateChange={handleStateChange}
+                        municipiosSelect={municipiosSelect}
+                        register={register}
+                    />
+                </Tab>
+                <Tab eventKey="rrll" title="Representantes Legales">
+                    <FormCompanyRRLL 
+                        representantesLegales={representantesLegal}
+                        setRepresentanteLegal={handleSetRRLL}
+                        removeRRLLHandler={handleRemoveRRLL}
+                    />
+                </Tab>
+                <Tab eventKey="periodo_fiscal" title="Periodos Fiscales">
+
+                </Tab>
             </CustomTabs>
 
             <Row className='justify-content-center mt-4'>

@@ -42,6 +42,9 @@ export interface ICompaniesTable{
     cedula: number;
     estado: string;
     municipio: string;
+    fecha_impositiva: Date;
+    contribuyente_especial: number;
+    rrll: IRepresentantesLegal[]
 }
 
 export interface IFilterCompaniesParams{
@@ -130,6 +133,17 @@ export interface IGetCompaniesResult {
 export interface IRepresentantesLegal{
     rif: string;
     nombre: string;
+}
+
+export interface IRepresentantesLegalForm{
+    rif_rrll: string;
+    nombre_rrll: string;
+}
+
+export interface ICompanyPeriodFiscal{
+    period: string;
+    id: number;
+    id_empresa: number;
 }
 
 export interface IFormCompanyInfo <T extends FieldValues>{
