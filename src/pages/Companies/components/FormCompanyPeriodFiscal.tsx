@@ -1,47 +1,91 @@
 import Input from '@main/components/Input/Input'
 import CustomTable from '@main/components/Table/Table'
 import { Col, Row } from 'react-bootstrap'
-import { ICompanyPeriodFiscal, IFormCompanyRRLL, IRepresentantesLegalForm } from '../types/Companies.dto'
+import { ICompanyFormPeriod, ICompanyPeriod } from '../types/Companies.dto'
 import { useForm } from 'react-hook-form'
 import CustomButton from '@main/components/Buttons/Button'
-import { PersonAdd, Trash } from 'react-bootstrap-icons'
+import { PencilFill, Trash } from 'react-bootstrap-icons'
+import { useEffect, useState } from 'react'
 
-const FormCompanyPeriodFiscal: React.FC<IFormCompanyRRLL> = ({
-    setRepresentanteLegal,
-    representantesLegales,
-    removeRRLLHandler
+const FormCompanyPeriodFiscal: React.FC<ICompanyFormPeriod> = ({
+    periodFiscal,
+    removePeriodFiscalHandler,
+    setPeriodFiscalHandler
 }) => {
 
-    const {register, formState: { errors, isValid }, watch, reset} = useForm<ICompanyPeriodFiscal>({
+    const [editPeriod, setEditPeriod] = useState< ICompanyPeriod & {index: number} | null>(null);
+
+    const {register, formState: { errors, isValid }, watch, reset} = useForm<ICompanyPeriod>({
         mode: 'onBlur'
     })
 
-    const onSubmit= async () => {
-        const period = watch('period');
-        setRepresentanteLegal({
-            nombre,
-            rif
-        })
+    useEffect(() => {
+        if(editPeriod){
+            reset({
+                period: editPeriod.period
+            });
+        }else{
+            reset({
+                period: ''
+            })
+        }
+    },[editPeriod]);
 
-        reset({
-            period: '',
-        })
+    const onSubmit= async () => {
+
+        const period = watch('period');
+        if(editPeriod){
+            setPeriodFiscalHandler({
+                id: editPeriod.id,
+                period,
+                id_empresa: editPeriod.id_empresa
+            },true, editPeriod.index)
+
+            setEditPeriod(null);
+        }else{
+            setPeriodFiscalHandler({
+                period,
+            })
+
+            reset({
+                period: '',
+            })
+        }
+
+    }
+
+    const editPeriodHandler = (editPeriodRegister: ICompanyPeriod, index: number) =>{
+        setEditPeriod({...editPeriodRegister, index});
+    }
+
+    const customRemovePeriodHandler = (period: ICompanyPeriod) => {
+        if(watch('period') === period.period && editPeriod){
+            setEditPeriod(null);
+        }
+
+        removePeriodFiscalHandler(period);
+    }
+
+    const cancelEditPeriod = () => {
+        setEditPeriod(null);
     }
 
   return (
     <>
-        <Row className='justify-content-center'>
-            <Col xs={12} md={6} lg={6}>
+        <Row className='justify-content-center align-items-center'>
+            <Col xs={12} md={6} lg={4}>
                 <Input 
                     errors={errors}
-                    label='Periodo'
+                    label='Agregar'
                     name='period'
                     required
-                    max={4}
+                    maxLength={4}
                     register={register}
-                    type='text'
+                    type='number'
                 />
             </Col>
+        </Row>
+        <Row className='justify-content-center mt-2 mb-2'>
             <Col xs={10} md={6} lg={3}>
                 <CustomButton 
                     type='button'
@@ -52,24 +96,39 @@ const FormCompanyPeriodFiscal: React.FC<IFormCompanyRRLL> = ({
                     onClick={onSubmit}
                 />
             </Col>
-        </Row>
-        <Row className='justify-content-center mt-2 mb-2'>
-            
+            {editPeriod && (
+                <Col xs={10} md={6} lg={3}>
+                    <CustomButton 
+                        type='button'
+                        block
+                        color='red'
+                        text={'Cancelar'}
+                        onClick={cancelEditPeriod}
+                    />
+                </Col>
+            )}
         </Row>
         <CustomTable
-            theads={['RIf', 'Nombre','']}
+            theads={['Periodo','']}
         >
-            {representantesLegales.map((rrll, index: number) => (
-                <tr key={`rrll-tr-${index}`}>
-                    <td>{rrll.nombre}</td>
-                    <td>{rrll.rif}</td>
+            {periodFiscal.map((periodFiscal, index: number) => (
+                <tr key={`periodFiscal-tr-${index}`}>
+                    <td>{periodFiscal.period}</td>
                     <td>
+                        <CustomButton
+                            type='button'
+                            color='secondary'
+                            className=''
+                            text={<PencilFill />}
+                            onClick={() => editPeriodHandler(periodFiscal, index)}
+                            size='sm'
+                        />
                         <CustomButton
                             type='button'
                             color='red'
                             className='actionButtonsTable'
                             text={<Trash />}
-                            onClick={() => removeRRLLHandler(rrll)}
+                            onClick={() => customRemovePeriodHandler(periodFiscal)}
                             size='sm'
                         />
                     </td>

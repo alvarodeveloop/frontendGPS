@@ -30,6 +30,7 @@ export interface ICompaniesForm{
     contribuyente_especial: number;
     fecha_impositiva: Date;
     rrll?: IRepresentantesLegal[] 
+    periodFiscal?: ICompanyPeriod[]
 }
 
 export interface ICompaniesTable{
@@ -140,12 +141,6 @@ export interface IRepresentantesLegalForm{
     nombre_rrll: string;
 }
 
-export interface ICompanyPeriodFiscal{
-    period: string;
-    id: number;
-    id_empresa: number;
-}
-
 export interface IFormCompanyInfo <T extends FieldValues>{
     register: UseFormRegister<T>;
     errors: FieldErrors<T>;
@@ -158,4 +153,16 @@ export interface IFormCompanyRRLL{
     setRepresentanteLegal: (param: IRepresentantesLegal) => void
     representantesLegales: IRepresentantesLegal[]
     removeRRLLHandler: (rrll: IRepresentantesLegal) => void
+}
+
+export interface ICompanyPeriod{
+    period: string;
+    id?: number;
+    id_empresa? : number;   
+}
+
+export interface ICompanyFormPeriod{
+    setPeriodFiscalHandler: (param: ICompanyPeriod, isUpdate?: boolean, index?: number) => void
+    periodFiscal: ICompanyPeriod[]
+    removePeriodFiscalHandler: (period: ICompanyPeriod) => void
 }

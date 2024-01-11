@@ -1,6 +1,5 @@
-/* eslint-disable no-debugger */
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { ICompaniesForm, ICompaniesFormComponent, IRepresentantesLegal } from '../types/Companies.dto'
+import { ICompaniesForm, ICompaniesFormComponent, ICompanyPeriod, IRepresentantesLegal } from '../types/Companies.dto'
 import { displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
@@ -13,6 +12,7 @@ import { CompaniesActions } from '../reducer/company.actions'
 import FormCompanyInfo from './FormCompanyInfo'
 import CustomTabs from '@main/components/Tabs/CustomTabs'
 import FormCompanyRRLL from './FormCompanyRRLL'
+import FormCompanyPeriodFiscal from './FormCompanyPeriodFiscal'
 
 const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     estados,
@@ -22,6 +22,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
 }) => {
     const [municipios,setMunicipios] = useState<IMunicipioResult[]>([]);
     const [representantesLegal,setRepresentantesLegal] = useState<IRepresentantesLegal[]>([]);
+    const [periodFiscal,setPeriodFiscal] = useState<ICompanyPeriod[]>([]);
     const [activeKey,setActiveKey] = useState<string>('info');
     
     const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset} = useForm<ICompaniesForm>({
@@ -41,6 +42,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
             });
 
             setRepresentantesLegal([]);
+            setPeriodFiscal([]);
             setActiveKey('info');
         }
     },[isOpenDrawer,reset])
@@ -66,7 +68,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
                 contribuyente_especial: editCompany.contribuyente_especial
             })
 
-            setRepresentantesLegal(editCompany.rrll);
+            getExtraInfoCompanyRequest(editCompany.id);
 
             const id_estado = {
                 currentTarget : {
@@ -86,6 +88,21 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     },[municipios])
 
 
+    const getExtraInfoCompanyRequest = async (idCompany: number) => {
+        try {
+            const result = await Promise.all([
+                companiesRoutes.getRrll(idCompany),
+                companiesRoutes.getPeriodFiscal(idCompany)
+            ]);
+
+            setRepresentantesLegal(result[0].data)
+            setPeriodFiscal(result[1].data)
+        } catch (error) {
+            console.log(error);
+            displayToastErrorMessages('Ha ocurrido un error buscando los datos de la empresa, contacte con soporte')
+        }
+    }
+
     const onSubmit : SubmitHandler<ICompaniesForm> = async data => {
         try {
             
@@ -93,6 +110,8 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
             data.id_estado = Number(data.id_estado);
             data.rrll = representantesLegal;
             data.contribuyente_especial = Number(data.contribuyente_especial)
+            data.periodFiscal = periodFiscal;
+
             let successWord = 'registrada';
             if(editCompany.id){
                 await companiesRoutes.updateCompany(data,editCompany.id);
@@ -123,12 +142,51 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     }
 
     const handleSetRRLL = (rrll: IRepresentantesLegal) => {
-        setRepresentantesLegal(prevState => [...prevState,rrll]);
+        rrll.rif = rrll.rif.trim();
+        rrll.nombre = rrll.nombre.trim();
+        const existRrll = representantesLegal.find(rrllExist => rrllExist.rif === rrll.rif)
+        if(!existRrll){
+            setRepresentantesLegal(prevState => [...prevState,rrll]);
+            return
+        } 
+
+        displayToastErrorMessages(`Ya existe un representante para el rif ${rrll.rif}`);
+        
     }
 
     const handleRemoveRRLL = (rrll: IRepresentantesLegal) => {
         const newRRLLArray = representantesLegal.filter(rrllTable => rrllTable.rif !== rrll.rif);
         setRepresentantesLegal(newRRLLArray);
+    }
+
+    const handleSetPeriodFiscal = (newPeriod: ICompanyPeriod, isUpdate = false, index = 0) => {
+        if(!isUpdate){
+            newPeriod.period = newPeriod.period.trim();
+            const existPeriod = periodFiscal.find(period => period.period === newPeriod.period);
+            if(!existPeriod){
+                setPeriodFiscal(prevState => [...prevState,newPeriod]);
+                return
+            } 
+            displayToastErrorMessages('Ya existe un periodo con la misma fecha');
+
+        }else{
+
+            setPeriodFiscal(prevState => {
+                return prevState.map((currentPeriod,currentIndex: number) => {
+                    if(currentIndex === index){
+                        currentPeriod.period = newPeriod.period
+                    }
+
+                    return currentPeriod;
+                })
+            });
+
+        }
+    }
+
+    const handleRemovePeriodFiscal = (period: ICompanyPeriod) => {
+        const newPeriodFiscalArray = periodFiscal.filter(periodFiscal => periodFiscal.period !== period.period);
+        setPeriodFiscal(newPeriodFiscalArray);
     }
 
     const handleTabActiveKey = (tabActive : string | null) => {
@@ -162,7 +220,11 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
                     />
                 </Tab>
                 <Tab eventKey="periodo_fiscal" title="Periodos Fiscales">
-
+                    <FormCompanyPeriodFiscal 
+                        periodFiscal={periodFiscal}
+                        removePeriodFiscalHandler={handleRemovePeriodFiscal}
+                        setPeriodFiscalHandler={handleSetPeriodFiscal}
+                    />  
                 </Tab>
             </CustomTabs>
 
