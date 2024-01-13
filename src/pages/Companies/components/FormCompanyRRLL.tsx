@@ -9,7 +9,9 @@ import { PersonAdd, Trash } from 'react-bootstrap-icons'
 const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
     setRepresentanteLegal,
     representantesLegales,
-    removeRRLLHandler
+    removeRRLLHandler,
+    stepFormHandler,
+    cancelToggleDrawer
 }) => {
 
     const {register, formState: { errors, isValid }, watch, reset} = useForm<IRepresentantesLegalForm>({
@@ -33,7 +35,7 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
   return (
     <>
         <Row className=''>
-            <Col xs={12} md={6} lg={6}>
+            <Col xs={12} sm={6}>
                 <Input 
                     errors={errors}
                     label='Nombre'
@@ -43,7 +45,7 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
                     type='text'
                 />
             </Col>
-            <Col xs={12} md={6} lg={6}>
+            <Col xs={12} sm={6}>
                 <Input 
                     errors={errors}
                     label='Rif'
@@ -87,6 +89,36 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
                 </tr>
             ))}
         </CustomTable>
+        <Row className='d-flex d-md-none justify-content-center align'>
+            <Col xs={6} className=''>
+                <CustomButton 
+                    type='button'
+                    color='secondary'
+                    text='Atrás'
+                    block
+                    onClick={() => stepFormHandler(1)}
+                />
+            </Col>
+            <Col xs={6}>
+                <CustomButton 
+                    type='button'
+                    color='main'
+                    text='Continuar'
+                    isDisabled={representantesLegales.length < 1}
+                    block
+                    onClick={() => stepFormHandler(3)}
+                />
+            </Col>
+            <Col xs={10} className='mt-2'>
+                <CustomButton 
+                    type='button'
+                    color='white'
+                    text='Cerrar'
+                    block
+                    onClick={cancelToggleDrawer}
+                />
+            </Col>
+        </Row>
     </>
     
   )

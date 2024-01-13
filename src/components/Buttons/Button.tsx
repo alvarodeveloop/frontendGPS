@@ -32,7 +32,11 @@ const CustomButton: React.FunctionComponent<IButton> = ({...props}) => {
             case "red":
                 color = 'redButton'
             break;
-    
+            
+            case "white":
+                color = 'whiteButton'
+            break;
+
             case "transparent":
                 color = 'transparentButton'
             break;

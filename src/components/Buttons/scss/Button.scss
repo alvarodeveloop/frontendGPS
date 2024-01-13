@@ -83,3 +83,22 @@
     }
 }
 
+.whiteButton{
+    background-color:  white !important;
+    border-color: $sky-400 !important;
+    color: $sky-400 !important;
+    &:hover{
+        color: white !important;
+        border-color: $sky-900 !important;
+        background-color: $sky-900 !important;
+    }
+    &:active{
+        color: white !important;
+        border-color: $sky-900 !important;
+        background-color: $sky-900 !important;
+    }
+    &:disabled{
+        color: $sky-400 !important;
+    }
+}
+

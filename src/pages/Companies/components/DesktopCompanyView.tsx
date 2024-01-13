@@ -95,7 +95,10 @@ const DesktopCompanyView: React.FC<ICompaniesDesktopView> = ({
                 </CustomTable>
             </Col>
         </Row>
-        <Row className='justify-content-end'>
+        <Row className='justify-content-between'>
+            <Col lg={2} className='text-center'>
+                Total de registros: <b>{state.totalCompanies}</b>
+            </Col>
             <Col xs={7} md={3} lg={2}>
                 <CustomPagination 
                     limit={state.companyFilters.limit as number}

@@ -71,7 +71,7 @@ const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
                 break;
 
                 case 'maxLength':
-                    errorMessage = 'La cantidad de caracteres es mayor al permitido'
+                    errorMessage = 'Cantidad de caracteres permitidos '+maxLength
                 break;
 
                 case 'min':

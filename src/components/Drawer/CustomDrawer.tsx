@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
 import Drawer from 'react-modern-drawer'
 import 'react-modern-drawer/dist/index.css'
-import { IDrawerCompanies, IDrawerCustomProperties } from './types/CustomDrawer'
+import { IDrawerCompanies, IDrawerCustomProperties } from './types/CustomDrawer.dto'
 import './css/CustomDrawer.scss';
 import { Col, Row } from 'react-bootstrap';
 import CustomButton from '../Buttons/Button';
@@ -14,13 +14,15 @@ const CustomDrawer: React.FC<IDrawerCompanies> = ({isOpen,toggleDrawer, children
     if(window && window.screen.width > 767){
       return {
         orientation : 'right',
-        class: 'customDrawerDimentionsDesktop'
+        class: 'customDrawerDimentionsDesktop',
+        lockScroll: true
       }
     }
 
     return {
       orientation : 'top',
-      class: 'customDrawerDimentionsPhone'
+      class: 'customDrawerDimentionsPhone',
+      lockScroll: false
     }
   },[]);
 
@@ -30,6 +32,7 @@ const CustomDrawer: React.FC<IDrawerCompanies> = ({isOpen,toggleDrawer, children
         onClose={toggleDrawer}
         direction={customDrawerProperties.orientation}
         className={customDrawerProperties.class} 
+        lockBackgroundScroll={customDrawerProperties.lockScroll}
     >
 
         <Row className='headerDrawer align-items-center g-0'>
@@ -45,7 +48,7 @@ const CustomDrawer: React.FC<IDrawerCompanies> = ({isOpen,toggleDrawer, children
             <h3>{title}</h3>
           </Col>
         </Row>
-        <Row className='bodyDrawer'>
+        <Row className='bodyDrawer g-0'>
           <Col>
             {children}      
           </Col>

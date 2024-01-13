@@ -3,16 +3,13 @@ import { ICompaniesForm, ICompaniesFormComponent, ICompanyPeriod, IRepresentante
 import { displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
-import { Col, Row, Tab } from 'react-bootstrap'
-import CustomButton from '@main/components/Buttons/Button'
-import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react'
+import { Container } from 'react-bootstrap'
+import React, { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react'
 import { IMunicipioResult } from '@main/common/estados.dto'
 import companiesRoutes from '@main/api/routes/companies.routes'
 import { CompaniesActions } from '../reducer/company.actions'
-import FormCompanyInfo from './FormCompanyInfo'
-import CustomTabs from '@main/components/Tabs/CustomTabs'
-import FormCompanyRRLL from './FormCompanyRRLL'
-import FormCompanyPeriodFiscal from './FormCompanyPeriodFiscal'
+import FormCompanyDesktop from './FormCompanyDesktop'
+import FormCompanyMobile from './FormCompanyMobile'
 
 const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     estados,
@@ -21,7 +18,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     isOpenDrawer
 }) => {
     const [municipios,setMunicipios] = useState<IMunicipioResult[]>([]);
-    const [representantesLegal,setRepresentantesLegal] = useState<IRepresentantesLegal[]>([]);
+    const [representantesLegales,setRepresentantesLegal] = useState<IRepresentantesLegal[]>([]);
     const [periodFiscal,setPeriodFiscal] = useState<ICompanyPeriod[]>([]);
     const [activeKey,setActiveKey] = useState<string>('info');
     
@@ -29,6 +26,11 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
         mode: 'onBlur'
     })
 
+    const isMobile = useMemo(() => {
+    if(window && window.screen.width > 767) return false
+
+    return true
+  },[]);
     useEffect(() => {
         if(!isOpenDrawer){
             reset({
@@ -54,7 +56,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
         }
         const municipios = estados.filter(estado => estado.id_estado === +id_estado)[0].municipios;
         setMunicipios(municipios);
-    },[estados])
+    },[estados, setMunicipios])
 
     useEffect(() => {
         if(editCompany.id > 0){
@@ -108,7 +110,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
             
             data.id_municipio = Number(data.id_municipio);
             data.id_estado = Number(data.id_estado);
-            data.rrll = representantesLegal;
+            data.rrll = representantesLegales;
             data.contribuyente_especial = Number(data.contribuyente_especial)
             data.periodFiscal = periodFiscal;
 
@@ -141,10 +143,10 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
         })
     }
 
-    const handleSetRRLL = (rrll: IRepresentantesLegal) => {
+    const handleSetRRLL = useCallback((rrll: IRepresentantesLegal) => {
         rrll.rif = rrll.rif.trim();
         rrll.nombre = rrll.nombre.trim();
-        const existRrll = representantesLegal.find(rrllExist => rrllExist.rif === rrll.rif)
+        const existRrll = representantesLegales.find(rrllExist => rrllExist.rif === rrll.rif)
         if(!existRrll){
             setRepresentantesLegal(prevState => [...prevState,rrll]);
             return
@@ -152,14 +154,14 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
 
         displayToastErrorMessages(`Ya existe un representante para el rif ${rrll.rif}`);
         
-    }
+    },[representantesLegales,setRepresentantesLegal])
 
-    const handleRemoveRRLL = (rrll: IRepresentantesLegal) => {
-        const newRRLLArray = representantesLegal.filter(rrllTable => rrllTable.rif !== rrll.rif);
+    const handleRemoveRRLL = useCallback((rrll: IRepresentantesLegal) => {
+        const newRRLLArray = representantesLegales.filter(rrllTable => rrllTable.rif !== rrll.rif);
         setRepresentantesLegal(newRRLLArray);
-    }
+    },[representantesLegales,setRepresentantesLegal])
 
-    const handleSetPeriodFiscal = (newPeriod: ICompanyPeriod, isUpdate = false, index = 0) => {
+    const handleSetPeriodFiscal = useCallback((newPeriod: ICompanyPeriod, isUpdate = false, index = 0) => {
         if(!isUpdate){
             newPeriod.period = newPeriod.period.trim();
             const existPeriod = periodFiscal.find(period => period.period === newPeriod.period);
@@ -182,73 +184,64 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
             });
 
         }
-    }
+    },[periodFiscal])
 
-    const handleRemovePeriodFiscal = (period: ICompanyPeriod) => {
+    const handleRemovePeriodFiscal = useCallback((period: ICompanyPeriod) => {
         const newPeriodFiscalArray = periodFiscal.filter(periodFiscal => periodFiscal.period !== period.period);
         setPeriodFiscal(newPeriodFiscalArray);
-    }
+    },[periodFiscal])
 
-    const handleTabActiveKey = (tabActive : string | null) => {
+    const handleTabActiveKey = useCallback((tabActive : string | null) => {
         if(!tabActive) return
         setActiveKey(tabActive);
-    }
+    },[]);
+    
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
-            <CustomTabs
-                defaultActiveKey='info'
-                id="fill-tab-companies"
-                className="mb-3"
-                fill
-                activeKey={activeKey}
-                onSelect={(k) => handleTabActiveKey(k)}
-            >
-                <Tab eventKey="info" title="Datos Empresa">
-                    <FormCompanyInfo 
+            {isMobile ? (
+                <Container fluid>
+                    <FormCompanyMobile
+                        cancelToggleDrawer={cancelToggleDrawer}
                         errors={errors}
                         estados={estados}
                         handleStateChange={handleStateChange}
+                        isSubmitting={isSubmitting}
+                        isValid={isValid}
                         municipiosSelect={municipiosSelect}
-                        register={register}
-                    />
-                </Tab>
-                <Tab eventKey="rrll" title="Representantes Legales">
-                    <FormCompanyRRLL 
-                        representantesLegales={representantesLegal}
-                        setRepresentanteLegal={handleSetRRLL}
-                        removeRRLLHandler={handleRemoveRRLL}
-                    />
-                </Tab>
-                <Tab eventKey="periodo_fiscal" title="Periodos Fiscales">
-                    <FormCompanyPeriodFiscal 
                         periodFiscal={periodFiscal}
+                        register={register}
                         removePeriodFiscalHandler={handleRemovePeriodFiscal}
+                        removeRRLLHandler={handleRemoveRRLL}
+                        representantesLegales={representantesLegales}
                         setPeriodFiscalHandler={handleSetPeriodFiscal}
-                    />  
-                </Tab>
-            </CustomTabs>
+                        setRepresentanteLegal={handleSetRRLL}
+                        isOpenDrawer={isOpenDrawer}
+                    />
+                </Container>
 
-            <Row className='justify-content-center mt-4'>
-                <Col xs={10} lg={6}>
-                    <CustomButton 
-                        color='main'
-                        text='Guardar Empresa'
-                        type='submit'
-                        block
-                        isDisabled={!isValid || isSubmitting}
-                        isLoading={isValid && isSubmitting}
+            ) : (
+                <Container fluid>
+                    <FormCompanyDesktop 
+                        activeKey={activeKey}
+                        cancelToggleDrawer={cancelToggleDrawer}
+                        errors={errors}
+                        estados={estados}
+                        handleStateChange={handleStateChange}
+                        handleTabActiveKey={handleTabActiveKey}
+                        isSubmitting={isSubmitting}
+                        isValid={isValid}
+                        municipiosSelect={municipiosSelect}
+                        periodFiscal={periodFiscal}
+                        register={register}
+                        removePeriodFiscalHandler={handleRemovePeriodFiscal}
+                        removeRRLLHandler={handleRemoveRRLL}
+                        representantesLegales={representantesLegales}
+                        setPeriodFiscalHandler={handleSetPeriodFiscal}
+                        setRepresentanteLegal={handleSetRRLL}
                     />
-                </Col>
-                <Col xs={10} lg={6} className='mt-2 mt-lg-0'>
-                    <CustomButton 
-                        color='secondary'
-                        text='Cancelar'
-                        type='button'
-                        block
-                        onClick={cancelToggleDrawer}
-                    />
-                </Col>
-            </Row>
+                </Container>
+            )}
+
         </form>
     )
 }

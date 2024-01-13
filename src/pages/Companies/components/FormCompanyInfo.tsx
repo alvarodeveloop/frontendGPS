@@ -4,13 +4,17 @@ import React from 'react'
 import { Col, Form, Row } from 'react-bootstrap'
 import { ICompaniesForm, IFormCompanyInfo } from '../types/Companies.dto'
 import { getCurrentDate } from '@main/utils/time'
+import CustomButton from '@main/components/Buttons/Button'
 
 const FormCompanyInfo: React.FC<IFormCompanyInfo<ICompaniesForm>> = ({
     errors,
     estados,
     handleStateChange,
     municipiosSelect,
-    register
+    register,
+    stepFormHandler,
+    isValidPrincipalForm,
+    cancelToggleDrawer
 }) => {
   return (
     <>
@@ -79,6 +83,17 @@ const FormCompanyInfo: React.FC<IFormCompanyInfo<ICompaniesForm>> = ({
         </Row>
         <Row className='mt-2'>
             <Col xs={12} lg={6}>
+                <Input 
+                    type='date'
+                    errors={errors}
+                    label='Fecha Impositiva'
+                    register={register}
+                    name='fecha_impositiva'
+                    required
+                    max={getCurrentDate().toDateString()}
+                />
+            </Col>
+            <Col xs={12} lg={6}>
                 <Row>
                     <Col>
                         <p className='text-center'>Tipo de Contribuyente</p>
@@ -106,19 +121,28 @@ const FormCompanyInfo: React.FC<IFormCompanyInfo<ICompaniesForm>> = ({
                     </Col>
                 </Row>
             </Col>
-            <Col xs={12} lg={6}>
-                <Input 
-                    type='date'
-                    errors={errors}
-                    label='Fecha Impositiva'
-                    register={register}
-                    name='fecha_impositiva'
-                    required
-                    max={getCurrentDate().toDateString()}
+        </Row>
+        <Row className='d-flex d-md-none justify-content-center mt-4'>
+            <Col xs={10} sm={6}>
+                <CustomButton 
+                    type='button'
+                    color='secondary'
+                    text='Cerrar'
+                    block
+                    onClick={cancelToggleDrawer}
+                />
+            </Col>
+            <Col xs={10} sm={6}>
+                <CustomButton 
+                    type='button'
+                    color='main'
+                    text='Continuar'
+                    block
+                    isDisabled={!isValidPrincipalForm}
+                    onClick={() => stepFormHandler(2)}
                 />
             </Col>
         </Row>
-            
     </>
   )
 }

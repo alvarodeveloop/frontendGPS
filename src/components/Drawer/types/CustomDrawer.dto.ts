@@ -8,4 +8,5 @@ export interface IDrawerCompanies{
 export interface IDrawerCustomProperties {
     orientation: "top" | "left" | "right" | "bottom";
     class: string;
+    lockScroll: boolean;
 }

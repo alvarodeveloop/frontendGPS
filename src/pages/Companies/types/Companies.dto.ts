@@ -147,12 +147,17 @@ export interface IFormCompanyInfo <T extends FieldValues>{
     estados: IEstadosResult[]
     handleStateChange: (event: ChangeEvent<HTMLSelectElement>) => void
     municipiosSelect: ISelectOptions[]
+    stepFormHandler: (param: number) => void 
+    isValidPrincipalForm: boolean
+    cancelToggleDrawer: () => void
 }
 
 export interface IFormCompanyRRLL{
     setRepresentanteLegal: (param: IRepresentantesLegal) => void
     representantesLegales: IRepresentantesLegal[]
     removeRRLLHandler: (rrll: IRepresentantesLegal) => void
+    stepFormHandler: (param: number) => void
+    cancelToggleDrawer: () => void 
 }
 
 export interface ICompanyPeriod{
@@ -165,4 +170,41 @@ export interface ICompanyFormPeriod{
     setPeriodFiscalHandler: (param: ICompanyPeriod, isUpdate?: boolean, index?: number) => void
     periodFiscal: ICompanyPeriod[]
     removePeriodFiscalHandler: (period: ICompanyPeriod) => void
+    stepFormHandler: (param: number) => void
+    isValidPrincipalForm: boolean
+    isSubmittingPrincipalForm: boolean
+    cancelToggleDrawer: () => void
+}
+
+export type IFormCompanyDesktop<T extends FieldValues> = 
+        Omit<IFormCompanyInfo<T>,'stepFormHandler' | 'isValidPrincipalForm'> & 
+        Omit<ICompanyFormPeriod,'stepFormHandler' | 'isValidPrincipalForm' | 'isSubmittingPrincipalForm'> & 
+        Omit<IFormCompanyRRLL,'stepFormHandler'> &
+    {
+    activeKey: string;
+    handleTabActiveKey: (tabActive : string | null) => void
+    setRepresentanteLegal: (param: IRepresentantesLegal) => void
+    representantesLegales: IRepresentantesLegal[]
+    setPeriodFiscalHandler: (param: ICompanyPeriod, isUpdate?: boolean, index?: number) => void
+    periodFiscal: ICompanyPeriod[]
+    removePeriodFiscalHandler: (period: ICompanyPeriod) => void
+    isValid: boolean;
+    isSubmitting: boolean;
+    cancelToggleDrawer: () => void;
+}
+
+export type IFormCompanyMobile<T extends FieldValues> = 
+        Omit<IFormCompanyInfo<T>,'stepFormHandler' | 'isValidPrincipalForm'> & 
+        Omit<ICompanyFormPeriod,'stepFormHandler' | 'isValidPrincipalForm' | 'isSubmittingPrincipalForm'> &  
+        Omit<IFormCompanyRRLL,'stepFormHandler'> &
+    {
+    setRepresentanteLegal: (param: IRepresentantesLegal) => void
+    representantesLegales: IRepresentantesLegal[]
+    setPeriodFiscalHandler: (param: ICompanyPeriod, isUpdate?: boolean, index?: number) => void
+    periodFiscal: ICompanyPeriod[]
+    removePeriodFiscalHandler: (period: ICompanyPeriod) => void
+    isValid: boolean;
+    isSubmitting: boolean;
+    cancelToggleDrawer: () => void;
+    isOpenDrawer: boolean
 }
