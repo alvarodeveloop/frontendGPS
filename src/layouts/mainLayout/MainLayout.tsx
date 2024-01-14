@@ -1,40 +1,46 @@
 import { Outlet } from 'react-router-dom'
 import './css/mainLayout.scss';
-import {Container, Row, Col} from 'react-bootstrap'
+import {Row, Col} from 'react-bootstrap'
 import NavbarComponent from './components/Navbar/Navbar';
 import GetResources from './hooks/MainLayout.hooks';
 import LoadingComponent from '@main/components/Loading/LoadingComponent';
-import { useNavigate } from 'react-router-dom';
 import InactivitySession from './components/InactivitySession/InactivitySession';
+import MainFooter from './components/Footer/MainFooter';
+import { closeSession } from '@main/utils/session.functions';
+import { useSelector } from 'react-redux';
+import AppStore from '@main/redux-store/appStore';
+import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto';
 
 const MainLayout = () => {
 
+  const companySelector: ICompaniesStoreSlice = useSelector(AppStore.getState).companyReducer;
 
-  const navigate = useNavigate()
   const {error,isLoading,resources} = GetResources();
   
   if(isLoading || error) return <LoadingComponent />
 
   if(error){
     setTimeout(() => {
-      navigate('/',{
-        replace: true
-      });
-    },2000)
+      closeSession();
+    },1350)
 
     localStorage.clear();
   }
 
   return (
-    <Container fluid className='mainContainer'>
-      <Row className='full-height'>
-        <NavbarComponent resources={resources}/>
-        <Col className='full-height full-width'>
+    <div className='mainContainer'>
+      <NavbarComponent resources={resources}/>
+      <Row className='g-0'>
+        <Col className=''>
           <Outlet />
         </Col>
       </Row>
       <InactivitySession />
-    </Container>
+      <MainFooter 
+        companies={companySelector.companies}
+        currentCompany={companySelector.currentCompany}
+      />
+    </div>
   )
 }
 

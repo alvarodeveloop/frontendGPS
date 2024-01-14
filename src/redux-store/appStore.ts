@@ -1,17 +1,17 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useDispatch } from 'react-redux';
 import {
 	combineReducers,
 	configureStore,
-	type PreloadedState,
 } from '@reduxjs/toolkit';
-import { NAV_SLICE } from './navItems/navSlice';
+import{ COMPANY_SLICE } from './companiesSlice/companies.slice';
 import { configureMiddleware } from './redux-middleware';
 
 const DEV =
 	import.meta.env.VITE_ENV !== 'test' && import.meta.env.VITE_ENV !== 'production';
 
 export const rootReducer = combineReducers({
-	[NAV_SLICE.name]: NAV_SLICE.reducer
+	[COMPANY_SLICE.name] : COMPANY_SLICE.reducer
 });
 
 /**
@@ -21,21 +21,18 @@ export const AppStore = configureStore({
 	middleware: configureMiddleware(DEV),
 	devTools: DEV,
 	reducer: {
-		[NAV_SLICE.name]: NAV_SLICE.reducer
-	},
+		[COMPANY_SLICE.name] : COMPANY_SLICE.reducer
+	}
 });
 
-export type AppState = ReturnType<typeof AppStore.getState>;
+export type RootState = ReturnType<typeof rootReducer>
 
-export const setupStore = (preloadedState?: PreloadedState<AppState>) => {
-	return configureStore({
-		reducer: rootReducer,
-		preloadedState,
-	});
-};
+export type AppDispatch = typeof AppStore.dispatch<any>;
 
-export type AppStoreType = ReturnType<typeof setupStore>;
+export const useAppDispatch = () => useDispatch()
 
-export type AppDispatch = typeof AppStore.dispatch;
 
-export const useAppDispatch = () => useDispatch();
+export default AppStore
+
+
+

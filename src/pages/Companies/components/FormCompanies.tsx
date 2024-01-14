@@ -108,6 +108,16 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     const onSubmit : SubmitHandler<ICompaniesForm> = async data => {
         try {
             
+            if(representantesLegales.length < 1){
+                displayToastErrorMessages('Debe ingresar al menos 1 representante legal')
+                return;
+            }
+
+            if(periodFiscal.length < 1){
+                displayToastErrorMessages('Debe ingresar al menos 1 periodo fiscal')
+                return;
+            }
+
             data.id_municipio = Number(data.id_municipio);
             data.id_estado = Number(data.id_estado);
             data.rrll = representantesLegales;

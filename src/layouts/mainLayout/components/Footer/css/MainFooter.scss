@@ -1,4 +1,26 @@
+@import '../../../../../assets/css/Colors.scss';
+
 .mainFooter{
     position: fixed;
-    bottom: 0;
+    bottom: 0; 
+    width: 100%;
+
+    >.divCompanyFooter{
+        background-color: $gray-400;
+        text-align: center;
+        color: white;
+        padding: 5px 0px 5px 0px;
+        border-radius: 5px;
+    }
+
+    >.divCopiright{
+        text-align: right;
+        padding-right: 10% !important;
+        font-weight: bold;
+    }
+}
+
+.divCompanyFooter:hover{
+    cursor: pointer;
+    background-color: $teal-500;
 }

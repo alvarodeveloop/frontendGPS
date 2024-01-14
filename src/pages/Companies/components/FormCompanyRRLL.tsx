@@ -34,8 +34,8 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
 
   return (
     <>
-        <Row className=''>
-            <Col xs={12} sm={6}>
+        <Row className='justify-content-center'>
+            <Col xs={10} sm={6}>
                 <Input 
                     errors={errors}
                     label='Nombre'
@@ -45,7 +45,7 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
                     type='text'
                 />
             </Col>
-            <Col xs={12} sm={6}>
+            <Col xs={10} sm={6}>
                 <Input 
                     errors={errors}
                     label='Rif'

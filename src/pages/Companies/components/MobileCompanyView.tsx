@@ -25,7 +25,7 @@ const MobileCompanyView: React.FC<ICompaniesMobileView> = ({
     }
 
   return (
-    <Container fluid className='d-md-none'>
+    <Container fluid className='d-md-none companyMobileMainContainer'>
         <Row className='justify-content-center d-md-none'>
             <Col xs={10} className='mt-4'>
                 <DropdownButton className='applyActionsMobileButton' title="Acciones">

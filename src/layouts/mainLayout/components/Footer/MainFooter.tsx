@@ -1,14 +1,38 @@
-import { Col, Row } from 'react-bootstrap'
+import { Col, OverlayTrigger, Row, Tooltip } from 'react-bootstrap'
 import './css/MainFooter.scss';
+import { useMemo } from 'react';
+import { getCurrentDate } from '@main/utils/time';
+import { IMainFooter } from './types/MainFooter.dto';
 
-const MainFooter = () => {
+const MainFooter: React.FC<IMainFooter> = ({
+  companies,
+  currentCompany
+}) => {
+
+  const currentYear = useMemo(() => { 
+    console.log(companies);
+    
+    return getCurrentDate().getFullYear();
+  },[]);
+
   return (
-    <Row className='mainFooter jsutify-content-between'>
-        <Col>
-            osea
-        </Col>
-        <Col>
-            osea
+    <Row className='mainFooter justify-content-between g-0'>
+      <OverlayTrigger
+          placement={'top'}
+          delay={{ show: 200, hide: 400 }}
+          overlay={
+              <Tooltip>
+                Haga click para cambiar su empresa o el periodo fiscal
+              </Tooltip>
+            }
+          trigger={['focus','hover']}
+      >
+          <Col xs={12} md={6} lg={4} className='divCompanyFooter'>
+              Empresa: {currentCompany.razon_social} - Periodo: {currentCompany.period}
+          </Col>
+        </OverlayTrigger>
+        <Col md={6} lg={8} className='d-none d-md-block divCopiright'>
+            @CopyRight {currentYear}
         </Col>
     </Row>
   )

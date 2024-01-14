@@ -77,13 +77,14 @@ const FormCompanyPeriodFiscal: React.FC<ICompanyFormPeriod> = ({
   return (
     <>
         <Row className='justify-content-center align-items-center'>
-            <Col xs={12} sm={6} lg={4}>
+            <Col xs={10} sm={6} lg={4}>
                 <Input 
                     errors={errors}
                     label='Periodo'
                     name='period'
                     required
                     maxLength={4}
+                    minLength={4}
                     register={register}
                     type='number'
                     customErrorMessage='Permitido máximo 4 caracteres'

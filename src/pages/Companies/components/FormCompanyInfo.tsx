@@ -126,20 +126,20 @@ const FormCompanyInfo: React.FC<IFormCompanyInfo<ICompaniesForm>> = ({
             <Col xs={10} sm={6}>
                 <CustomButton 
                     type='button'
-                    color='secondary'
-                    text='Cerrar'
-                    block
-                    onClick={cancelToggleDrawer}
-                />
-            </Col>
-            <Col xs={10} sm={6}>
-                <CustomButton 
-                    type='button'
                     color='main'
                     text='Continuar'
                     block
                     isDisabled={!isValidPrincipalForm}
                     onClick={() => stepFormHandler(2)}
+                />
+            </Col>
+            <Col xs={10} sm={6}>
+                <CustomButton 
+                    type='button'
+                    color='secondary'
+                    text='Cerrar'
+                    block
+                    onClick={cancelToggleDrawer}
                 />
             </Col>
         </Row>

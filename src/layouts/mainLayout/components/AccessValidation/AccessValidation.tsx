@@ -1,19 +1,39 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import MainLayout from '../../MainLayout';
-import { refreshTokenSession } from '@main/utils/session.functions';
+import { closeSession, refreshTokenSession } from '@main/utils/session.functions';
+import AppStore, { type AppDispatch, useAppDispatch } from '@main/redux-store/appStore';
+import { useSelector } from 'react-redux';
+import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto';
+import { getAllCompanies } from '@main/redux-store/companiesSlice/companies.slice';
 
 const AccessValidation: React.FunctionComponent = () => {
     
         const navigate = useNavigate();
+        
+        const dispatch: AppDispatch = useAppDispatch();
+
+        const companySelector : ICompaniesStoreSlice = useSelector(AppStore.getState).companyReducer;
+
         const [isValid, setIsValid] = useState<boolean>(false);
 
-        const checkIsAlreadyValid = useCallback((authToken: string) => {
+        useEffect(() => {
+            if(companySelector.error){
+                setTimeout(() => {
+                    closeSession();
+                },1350)
+            }
+        },[companySelector.error])
+
+
+        const checkIsAlreadyValid = useCallback(async (authToken: string) => {
             if(!isValid){
                 setIsValid(true);
                 refreshTokenSession(authToken)
+                dispatch(getAllCompanies())
             }
-        },[])
+        },[isValid,dispatch])
+
 
         useEffect(() => {
             const authToken = localStorage.getItem('Authorization');
@@ -29,7 +49,7 @@ const AccessValidation: React.FunctionComponent = () => {
              }
         },[navigate,checkIsAlreadyValid]);
 
-        if(!isValid) return <></>
+        if(!isValid || companySelector.loading || companySelector.error) return <></>
 
         return <MainLayout />
 }

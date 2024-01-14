@@ -1,9 +1,14 @@
+import { ICompaniesSlice } from "@main/redux-store/companiesSlice/companies.slice.dto";
 import AxiosInstance from "../axios.confg"
 import { ICompaniesForm, ICompanyFilters, ICompanyPeriod, IGetCompaniesResult, IRepresentantesLegal } from "@main/pages/Companies/types/Companies.dto";
 
 export default {
     getCompanies: (params: ICompanyFilters) => {
         return AxiosInstance.get<IGetCompaniesResult>(`companies?${buildQueryFilters(params)}`);
+    },
+
+    getAllCompanies: () => {
+        return AxiosInstance.get<ICompaniesSlice>(`companies/all`);
     },
 
     getRrll: (idCompany: number) => {

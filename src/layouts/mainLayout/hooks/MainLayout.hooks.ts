@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react';
 import { INavbarResources } from '../components/Navbar/types/Navbar.dto';
 import accesoRoutes from '@main/api/routes/acceso.routes';
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast';
-import { AxiosError } from 'axios';
-import { IErrorAxios } from '@main/common/errorAxios.dto';
 
 const GetResources = () => {
     
@@ -31,7 +29,7 @@ const GetResources = () => {
         } catch (error) {
             setError(true);
             setIsLoading(false);
-            displayToastErrorMessages(error as AxiosError<IErrorAxios>);
+            displayToastErrorMessages('Ha ocurrido un error buscando los permisos, contacte con el administrador');
         }
     }
     useEffect(() => {
