@@ -1,22 +1,14 @@
 @import '../../../assets/css/Colors.scss';
 
-.headerModal{
-    background-color: $slate-950;
-}
-
-.titleHeader{
-    color: white !important;
-}
-
 .btn-close {
     --bs-btn-close-color: $esmerald-600 !important;
 }
 
-.title1{
+.title1ModalInactivity{
     font-size: 20px !important;
 }
 
-.title2{
+.title2ModalInactivity{
 
     span{
         color: $teal-700;

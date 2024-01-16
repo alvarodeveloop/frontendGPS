@@ -5,29 +5,31 @@ import { getCurrentDate } from '@main/utils/time';
 import { IMainFooter } from './types/MainFooter.dto';
 
 const MainFooter: React.FC<IMainFooter> = ({
-  companies,
-  currentCompany
+  currentCompany,
+  toggleModalCompanies
 }) => {
 
   const currentYear = useMemo(() => { 
-    console.log(companies);
-    
+
     return getCurrentDate().getFullYear();
   },[]);
 
   return (
     <Row className='mainFooter justify-content-between g-0'>
       <OverlayTrigger
-          placement={'top'}
-          delay={{ show: 200, hide: 400 }}
-          overlay={
-              <Tooltip>
-                Haga click para cambiar su empresa o el periodo fiscal
-              </Tooltip>
-            }
-          trigger={['focus','hover']}
+        placement={'top'}
+        delay={{ show: 100, hide: 400 }}
+        overlay={
+            <Tooltip style={{position: 'fixed'}}>
+              {currentCompany.idPeriod > 0 ? 
+                'Haga click para cambiar su empresa o el periodo fiscal' : 
+                'No tiene empresas asociadas'
+              }
+            </Tooltip>
+          }
+        trigger={['focus','hover']}
       >
-          <Col xs={12} md={6} lg={4} className='divCompanyFooter'>
+          <Col xs={12} md={6} lg={4} className='divCompanyFooter' onClick={toggleModalCompanies}>
               Empresa: {currentCompany.razon_social} - Periodo: {currentCompany.period}
           </Col>
         </OverlayTrigger>

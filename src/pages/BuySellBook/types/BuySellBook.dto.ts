@@ -1,0 +1,1 @@
+export type MainTabsBuySellBook = 'compras' | 'ventas';

@@ -61,16 +61,16 @@ const ModalInactivity: React.FC<ModalInactivityProps> = ({ id, open, setOpen, re
 
   return (
 
-    <Modal show={open} centered onHide={handleSignOut}>
+    <Modal show={open} centered onHide={handleSignOut} className='modalInactividad'>
         <Modal.Header className='headerModal'>
           <Modal.Title className='titleHeader'>Aviso de Inactividad</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <p className='title1'>
+          <p className='title1ModalInactivity'>
             Tu sesión caducará en
           </p>
 
-          <p className='title2'>
+          <p className='title2ModalInactivity'>
             <span>{getTimerString(timer)}</span> segundos
           </p>
 

@@ -2,6 +2,8 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import companiesRoutes from '@main/api/routes/companies.routes';
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast';
 import { ICompaniesSlice, ICompaniesStoreSlice, ICompanySice, ICurrentCompanySlice } from './companies.slice.dto';
+import { AppDispatch } from '../appStore';
+import { type PayloadAction } from '@reduxjs/toolkit';
 
 
 export const getAllCompanies = createAsyncThunk('get/companies/all', async (): Promise<ICompaniesSlice> => {
@@ -32,6 +34,13 @@ export const COMPANY_SLICE = createSlice({
     initialState,
     name: 'companyReducer',
     reducers: {
+        setCurrentCompany : (state, action: PayloadAction<ICurrentCompanySlice> ) => {
+            state.currentCompany = {
+                idPeriod: action.payload.idPeriod,
+                period: action.payload.period,
+                razon_social: action.payload.razon_social
+            }
+        }
     },
     extraReducers(builder) {
         builder.addCase(getAllCompanies.pending, (state) => {
@@ -53,6 +62,10 @@ export const COMPANY_SLICE = createSlice({
     }
 });
 
+export const {
+    setCurrentCompany
+} = COMPANY_SLICE.actions
+
 const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
     if(companies.length > 0){
         return {
@@ -64,5 +77,14 @@ const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
 
     return initialCurrentCompanyState
 }
+
+export const setCurrentCompanyFC = (company:string , idPeriod: number, period: number) => 
+    (dispatch: AppDispatch) => {
+        dispatch(setCurrentCompany({
+            razon_social: company,
+            idPeriod,
+            period
+        }))
+    }
 
 export default COMPANY_SLICE.reducer;

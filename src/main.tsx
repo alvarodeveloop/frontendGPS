@@ -12,6 +12,7 @@ import { Provider } from 'react-redux'
 import 'react-toastify/dist/ReactToastify.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.scss';
+import './assets/css/Modal.scss'
 import { AppStore } from './redux-store/appStore.ts';
 
 const finalRoutes = PUBLIC_ROUTES.concat(PRIVATE_ROUTES);

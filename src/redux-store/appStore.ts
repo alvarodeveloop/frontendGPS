@@ -2,7 +2,7 @@
 import { useDispatch } from 'react-redux';
 import {
 	combineReducers,
-	configureStore,
+	configureStore
 } from '@reduxjs/toolkit';
 import{ COMPANY_SLICE } from './companiesSlice/companies.slice';
 import { configureMiddleware } from './redux-middleware';
@@ -27,10 +27,11 @@ export const AppStore = configureStore({
 
 export type RootState = ReturnType<typeof rootReducer>
 
+export type AppState = ReturnType<typeof AppStore.getState>;
+
 export type AppDispatch = typeof AppStore.dispatch<any>;
 
 export const useAppDispatch = () => useDispatch()
-
 
 export default AppStore
 
