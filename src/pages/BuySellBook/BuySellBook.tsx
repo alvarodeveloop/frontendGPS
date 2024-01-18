@@ -2,9 +2,9 @@ import CustomTabs from "@main/components/Tabs/CustomTabs"
 import { useState } from "react"
 import { Col, Container, Row, Tab } from "react-bootstrap"
 import { MainTabsBuySellBook } from "./types/BuySellBook.dto";
-import CustomTable from "@main/components/Table/Table";
+import BuyBookDesktopComponent from "./components/BuyBookDesktopComponent/BuyBookDesktopComponent";
 
-const theadOrdinaryTable = ['Fecha Factura','Nro de R.I.F','Razón Social','Factura','Nro.Control','Base','%','Impuesto Iva','Total Incluyendo Iva']
+
 const BuySellBook = () => {
   
   const [activeKey, setActiveKey] = useState<MainTabsBuySellBook>('compras');
@@ -28,22 +28,7 @@ const BuySellBook = () => {
 
           >
             <Tab eventKey="compras" title="Compras">
-              <CustomTable
-                theads={theadOrdinaryTable}
-              >
-                <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-
-              </CustomTable>
+              <BuyBookDesktopComponent />
             </Tab>
             <Tab eventKey="ventas" title="Ventas">
               reporte z

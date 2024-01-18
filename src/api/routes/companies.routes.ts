@@ -1,10 +1,11 @@
 import { ICompaniesSlice } from "@main/redux-store/companiesSlice/companies.slice.dto";
 import AxiosInstance from "../axios.confg"
 import { ICompaniesForm, ICompanyFilters, ICompanyPeriod, IGetCompaniesResult, IRepresentantesLegal } from "@main/pages/Companies/types/Companies.dto";
+import { buildQueryParams } from "@main/utils/buildQueryParams";
 
 export default {
     getCompanies: (params: ICompanyFilters) => {
-        return AxiosInstance.get<IGetCompaniesResult>(`companies?${buildQueryFilters(params)}`);
+        return AxiosInstance.get<IGetCompaniesResult>(`companies?${buildQueryParams<ICompanyFilters>(params)}`);
     },
 
     getAllCompanies: () => {
@@ -30,14 +31,4 @@ export default {
     removeCompany: (idCompany: number) => {
         return AxiosInstance.delete(`companies/${idCompany}`);
     }
-}
-
-const buildQueryFilters = (params: ICompanyFilters) => {
-    let queryString = '';
-    
-    Object.keys(params).forEach((key) => {
-        queryString+=`${key}=${params[key as keyof ICompanyFilters]}&`
-    });
-    
-    return queryString.substring(0, queryString.length - 1);
 }
