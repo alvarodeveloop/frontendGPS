@@ -1,0 +1,1 @@
+export const commonTypeTransactions = ['01-Reg','03-Reg'];

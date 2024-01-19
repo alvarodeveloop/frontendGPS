@@ -1,5 +1,5 @@
 import { ChangeEvent, useCallback, useMemo } from 'react'
-import { FieldErrors, FieldValues, Path, UseFormRegister, UseFormWatch, ValidationRule } from 'react-hook-form'
+import { FieldErrors, FieldValues, Path, PathValue, UseFormRegister, UseFormWatch, ValidationRule } from 'react-hook-form'
 import './css/Input.scss';
 
 export interface InputInterface<T extends FieldValues>{
@@ -27,6 +27,8 @@ export interface InputInterface<T extends FieldValues>{
     icon?: string;
     onClickIcon?: () => void;
     validate?: (value: string | number) => string | undefined
+    disabled?: boolean
+    defaultValue?: PathValue<T, Path<T>> | undefined
 }
 
 const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
@@ -118,7 +120,9 @@ const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
                             if(rest.onBlur){
                                 rest.onBlur(e);
                             }
-                        }
+                        },
+                        disabled: rest.disabled,
+                        value: rest.defaultValue
                     })}
                 />
                     {rest.icon && (

@@ -1,3 +1,7 @@
+/**
+ * Function to get the current timestamp through utc timezone
+ * @returns { Date }
+ */
 export const getCurrentDate = (): Date => {
   const timezoneDiff: number = import.meta.env.VITE_DIFF_TIME_VNZLA;
   const currentDate = new Date();
@@ -25,4 +29,13 @@ export const getCurrentDate = (): Date => {
    */
   export const dateDiffInDays = (a: Date, b: Date): number => {
     return b.getTime() - a.getTime(); // Diferencia en milisegundos
+  }
+
+  export const getValueDateToForms = (date: Date) => {
+    
+    const day = date.getDate().toString().padStart(2,'0');
+    const month = (date.getMonth() + 1).toString().padStart(2,'0');
+    const fullYear = date.getFullYear();
+
+    return `${fullYear}-${month}-${day}`;
   }

@@ -20,6 +20,8 @@ export interface GetPurchaseOperationsResult {
 export interface IInitalReducerPurchaseBook{
     purchases: GetPurchaseOperationsResult[];
     isLoading: boolean;
+    isOpenDrawePurchase: boolean;
+    shouldFetchPurchases: boolean
 }
 
 export interface IPurchaseBookActionReducer {

@@ -3,7 +3,9 @@ import { BUY_BOOK_ACTIONS } from "./buyBook.actions";
 
 export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
     isLoading: true,
-    purchases: []
+    purchases: [],
+    isOpenDrawePurchase: false,
+    shouldFetchPurchases: false
 } 
 
 export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: IPurchaseBookActionReducer): IInitalReducerPurchaseBook => {
@@ -13,10 +15,11 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
 
     switch (type) {
         case BUY_BOOK_ACTIONS.FETCH_PURCHASES:
-            return {...state}
+            return {...state, isLoading: true, isOpenDrawePurchase: false, shouldFetchPurchases: parsePayload.shouldFetchPurchases}
         case BUY_BOOK_ACTIONS.FETCHED_PURCHASES:
-            return {...state, isLoading: false, purchases: parsePayload.purchases}
-
+            return {...state, isLoading: false, purchases: parsePayload.purchases, shouldFetchPurchases: parsePayload.shouldFetchPurchases}
+        case BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE:
+            return {...state, isOpenDrawePurchase: !state.isOpenDrawePurchase}
         default: 
             return state
     }
