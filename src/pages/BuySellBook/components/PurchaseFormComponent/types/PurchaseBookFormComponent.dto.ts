@@ -20,4 +20,5 @@ export interface IPurchaseBookFormComponet{
   isOpenDrawer: boolean
   idPeriod: number
   dispatchPurchase: (action : IPurchaseBookActionReducer) => void
+  editPurchase: IFormPurchaseBook
 }

@@ -8,7 +8,8 @@ const DrawerPurchaseBook: React.FC<IDrawerPurchaseBook> = ({
     isOpen,
     toggleDrawer,
     idPeriod,
-    dispatchPurchase
+    dispatchPurchase,
+    editPurchase
 }) => {
   return (
     <CustomDrawer
@@ -21,6 +22,7 @@ const DrawerPurchaseBook: React.FC<IDrawerPurchaseBook> = ({
           isOpenDrawer={isOpen}
           idPeriod={idPeriod}
           dispatchPurchase={dispatchPurchase}
+          editPurchase={editPurchase}
         />
     </CustomDrawer>
   )

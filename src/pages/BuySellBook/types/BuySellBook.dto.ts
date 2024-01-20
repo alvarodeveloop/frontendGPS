@@ -1,3 +1,4 @@
+import { IFormPurchaseBook } from "../components/PurchaseFormComponent/types/PurchaseBookFormComponent.dto";
 import { BUY_BOOK_ACTIONS } from "../reducer/buyBook.actions";
 
 export type MainTabsBuySellBook = 'compras' | 'ventas';
@@ -21,7 +22,8 @@ export interface IInitalReducerPurchaseBook{
     purchases: GetPurchaseOperationsResult[];
     isLoading: boolean;
     isOpenDrawePurchase: boolean;
-    shouldFetchPurchases: boolean
+    shouldFetchPurchases: boolean;
+    editPurchaseRecord: IFormPurchaseBook
 }
 
 export interface IPurchaseBookActionReducer {

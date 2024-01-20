@@ -1,7 +1,13 @@
+@import '../../../../../assets/css/Colors.scss';
+
 .tdFlex{
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    justify-content: center;
+    >b{
+        margin-right: 5px;
+    }
+}
+
+.trExpansibleStyle{
+    background-color: $sky-100 !important;
+    color: black !important;
+    text-align: center;
 }

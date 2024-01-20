@@ -29,6 +29,7 @@ export interface InputInterface<T extends FieldValues>{
     validate?: (value: string | number) => string | undefined
     disabled?: boolean
     defaultValue?: PathValue<T, Path<T>> | undefined
+    step?: string
 }
 
 const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
@@ -103,6 +104,7 @@ const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
                     id={id ?? name}
                     className={`${inputColor} form-control customInput`} 
                     placeholder={placeholder ?? ''}
+                    step={rest.step ?? 0}
                     {...register(name, {
                         required,
                         min,
@@ -122,7 +124,7 @@ const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
                             }
                         },
                         disabled: rest.disabled,
-                        value: rest.defaultValue
+                        value: rest.defaultValue,
                     })}
                 />
                     {rest.icon && (

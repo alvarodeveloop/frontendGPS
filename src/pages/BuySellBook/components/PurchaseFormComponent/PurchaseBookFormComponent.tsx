@@ -16,7 +16,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     toggleDrawer,
     isOpenDrawer,
     idPeriod,
-    dispatchPurchase
+    dispatchPurchase,
+    editPurchase
 }) => {
 
     const currentDate = useMemo(() => {
@@ -35,18 +36,37 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     useEffect(() => {
         if(!isOpenDrawer){
             reset()
+        }else{
+            if(editPurchase.id && editPurchase.id > 0){
+                setValue('alicuota',editPurchase.alicuota);
+                setValue('base',editPurchase.base);
+                setValue('invoice_date',getValueDateToForms(editPurchase.invoice_date));
+                setValue('nro_control',editPurchase.nro_control);
+                setValue('nro_invoice_purchase',editPurchase.nro_invoice_purchase);
+                setValue('nro_rif',editPurchase.nro_rif);
+                setValue('purchases_without_credits_right',editPurchase.purchases_without_credits_right);
+                setValue('razon_social',editPurchase.razon_social);
+                setValue('tax_iva',editPurchase.tax_iva);
+                setValue('total_purchases_with_iva',editPurchase.total_purchases_with_iva);
+                setValue('type_transaction',editPurchase.type_transaction);
+            }
         }
-    },[isOpenDrawer,reset,currentDate])
+    },[isOpenDrawer,reset,editPurchase,setValue])
 
     const onSubmit : SubmitHandler<IFormPurchaseBook> = async data => {
         try {
             data.alicuota = data.alicuota ?? 16
             data.base = Number(data.base)
-            data.purchases_without_credits_right = Number(data.purchases_without_credits_right);
+            data.purchases_without_credits_right = Number(data.purchases_without_credits_right) ?? 0;
             data.tax_iva = Number(data.tax_iva);
             data.total_purchases_with_iva = Number(data.total_purchases_with_iva);
 
-            await buySellBookRoutes.storePurchase(idPeriod,data);
+            if(editPurchase.id && editPurchase.id > 0){
+                await buySellBookRoutes.updatePurchase(editPurchase.id,data);
+            }else{
+                await buySellBookRoutes.storePurchase(idPeriod,data);
+            }
+
             displayToastSuccessMessages('Compra guardada con éxito');
             dispatchPurchase({
                 type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,
@@ -67,11 +87,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
 
     const calculateTotalWithIva = useCallback((value: number) => {
         const totalIva = formatNumbersWithDecimas(+value * 16 /100);
-        const totalWithIva = formatNumbersWithDecimas(+value + totalIva);
+        let totalPurchaseWithoutIva = getValues('purchases_without_credits_right');
+        totalPurchaseWithoutIva = totalPurchaseWithoutIva ?? 0;
+        const totalWithIva = formatNumbersWithDecimas(+value + totalIva + totalPurchaseWithoutIva);
 
         setValue('tax_iva',totalIva);
         setValue('total_purchases_with_iva',totalWithIva);
-    },[setValue])
+    },[setValue, getValues])
 
     const setTotalIvaByPurchaseWithoutCredit = useCallback((event: ChangeEvent<HTMLInputElement>) =>{
         const value =  event.target.value ?? 0;
@@ -171,6 +193,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                         register={register}
                         type='number'
                         min={0}
+                        step='0.01'
                         onChange={changeBaseHandler}
                     />
                 </Col>
@@ -179,6 +202,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                         errors={errors}
                         label='Compras sin derecho a Crédito'
                         name='purchases_without_credits_right'
+                        step='0.01'
                         register={register}
                         type='number'
                         min={0}

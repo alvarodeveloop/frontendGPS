@@ -1,7 +1,7 @@
 import CustomTabs from "@main/components/Tabs/CustomTabs"
-import { useReducer, useState } from "react"
+import { useCallback, useReducer, useState } from "react"
 import { Col, Container, Row, Tab } from "react-bootstrap"
-import { MainTabsBuySellBook } from "./types/BuySellBook.dto";
+import { GetPurchaseOperationsResult, MainTabsBuySellBook } from "./types/BuySellBook.dto";
 import PurchaseBookDesktopComponent from "./components/BuyBookDesktopComponent/PurchaseBookDesktopComponent";
 import DrawerPurchaseBook from "./components/DrawerPurchasesBook/DrawerPurchaseBook";
 import { BookPurchaseReducer, BookPurchaseReducerInitialState } from "./reducer/buyBook.reducer";
@@ -24,11 +24,33 @@ const BuySellBook = () => {
     setActiveKey(tab);
   }
 
-  const toggleDrawerPurchase = () => {
+  const toggleDrawerPurchase = useCallback(() => {
     dispatchPurchase({
       type: BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE
     })
-  }
+  },[])
+
+  const editPurchase = useCallback((purchaseEdit: GetPurchaseOperationsResult) => {
+    dispatchPurchase({
+      type: BUY_BOOK_ACTIONS.EDIT_PURCHASE,
+      payload:{
+        editPurchaseRecord: {
+          alicuota: purchaseEdit.alicuota,
+          base: purchaseEdit.base,
+          invoice_date: purchaseEdit.invoice_date,
+          nro_control: purchaseEdit.nro_control,
+          nro_invoice_purchase: purchaseEdit.nro_invoice_purchase,
+          nro_rif: purchaseEdit.nro_rif,
+          purchases_without_credits_right: purchaseEdit.purchases_without_credits_right,
+          razon_social: purchaseEdit.razon_social,
+          tax_iva: purchaseEdit.tax_iva,
+          total_purchases_with_iva: purchaseEdit.total_purchases_with_iva,
+          type_transaction: purchaseEdit.type_transaction,
+          id: purchaseEdit.id
+        }
+      }
+    })
+  },[])
 
   return (
     <Container fluid>
@@ -49,6 +71,7 @@ const BuySellBook = () => {
                 idPeriod={companySelector.currentCompany.idPeriod}
                 state={statePurchase}
                 toggleDrawer={toggleDrawerPurchase}
+                editPurchase={editPurchase}
               />
             </Tab>
             <Tab eventKey="ventas" title="Ventas">
@@ -62,6 +85,7 @@ const BuySellBook = () => {
         isOpen={statePurchase.isOpenDrawePurchase}
         idPeriod={companySelector.currentCompany.idPeriod}
         dispatchPurchase={dispatchPurchase}
+        editPurchase={statePurchase.editPurchaseRecord}
       />
     </Container>
   )

@@ -9,4 +9,8 @@ export default {
     storePurchase: (idPeriod: number, body: IFormPurchaseBook) => {
         return AxiosInstance.post(`buySellBook/${idPeriod}`,body);
     },
+
+    updatePurchase: (id: number, body: IFormPurchaseBook) => {
+        return AxiosInstance.patch(`buySellBook/${id}`,body);
+    },
 }
