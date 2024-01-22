@@ -30,6 +30,7 @@ export interface InputInterface<T extends FieldValues>{
     disabled?: boolean
     defaultValue?: PathValue<T, Path<T>> | undefined
     step?: string
+    readonly?: boolean
 }
 
 const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
@@ -123,9 +124,10 @@ const Input = <T extends FieldValues>(parameters:InputInterface<T>) => {
                                 rest.onBlur(e);
                             }
                         },
-                        disabled: rest.disabled,
                         value: rest.defaultValue,
+                        disabled: rest.disabled
                     })}
+                    readOnly={rest.readonly}
                 />
                     {rest.icon && (
                         <span className="toggle-icon" onClick={rest.onClickIcon}>

@@ -1,5 +1,5 @@
 import { IFormPurchaseBook } from "../components/PurchaseFormComponent/types/PurchaseBookFormComponent.dto";
-import { IInitalReducerPurchaseBook, IPurchaseBookActionReducer } from "../types/BuySellBook.dto";
+import { ICustomFiltersPurchaseBook, IInitalReducerPurchaseBook, IPurchaseBookActionReducer } from "../types/BuySellBook.dto";
 import { BUY_BOOK_ACTIONS } from "./buyBook.actions";
 
 const initialEditPurchaseRecord: IFormPurchaseBook = {
@@ -17,12 +17,31 @@ const initialEditPurchaseRecord: IFormPurchaseBook = {
     id: 0
 }
 
+const initialCustomFiltersPurchaseBook : ICustomFiltersPurchaseBook = {
+    fromDate: '',
+    limit: 6,
+    nroControl: '',
+    nroInvoice: '',
+    offset: 1,
+    toDate: '',
+    isFullFetched: 1,
+    type_transaction: ''
+}
+
 export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
     isLoading: true,
     purchases: [],
     isOpenDrawePurchase: false,
-    shouldFetchPurchases: false,
-    editPurchaseRecord: initialEditPurchaseRecord
+    isOpenDrawerFilterPurchase: false,
+    shouldFetchPurchases: true,
+    editPurchaseRecord: initialEditPurchaseRecord,
+    customFilters: initialCustomFiltersPurchaseBook,
+    totalPurchases: 0,
+    graphicResults: {
+        total_iva: 0,
+        total_base: 0,
+        total_without_iva: 0
+    }
 } 
 
 export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: IPurchaseBookActionReducer): IInitalReducerPurchaseBook => {
@@ -32,16 +51,77 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
 
     switch (type) {
         case BUY_BOOK_ACTIONS.FETCH_PURCHASES:
-            return {...state, isLoading: true, isOpenDrawePurchase: false, shouldFetchPurchases: parsePayload.shouldFetchPurchases}
+            return {
+                ...state, 
+                isLoading: true, 
+                isOpenDrawePurchase: false, 
+                shouldFetchPurchases: !state.shouldFetchPurchases,
+                customFilters: {
+                    ...state.customFilters,
+                    offset: 1,
+                    isFullFetched: parsePayload?.customFilters.isFullFetched ?? 1
+                }
+            }
         case BUY_BOOK_ACTIONS.FETCHED_PURCHASES:
-            return {...state, isLoading: false, purchases: parsePayload.purchases, shouldFetchPurchases: parsePayload.shouldFetchPurchases}
+            return {
+                ...state, 
+                isLoading: false, 
+                purchases: parsePayload.purchases, 
+                totalPurchases: parsePayload.totalPurchases ?? state.totalPurchases,
+                graphicResults: parsePayload.graphicResults ?? state.graphicResults
+            }
         case BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE:
             if(state.isOpenDrawePurchase) {
-                return {...state, isOpenDrawePurchase: !state.isOpenDrawePurchase, editPurchaseRecord: initialEditPurchaseRecord} 
+                return {
+                    ...state, 
+                    isOpenDrawePurchase: !state.isOpenDrawePurchase, 
+                    editPurchaseRecord: initialEditPurchaseRecord
+                } 
             }
-            return {...state, isOpenDrawePurchase: !state.isOpenDrawePurchase} 
+            return {
+                ...state, 
+                isOpenDrawePurchase: !state.isOpenDrawePurchase
+            }
+        case BUY_BOOK_ACTIONS.OPEN_DRAWER_FILTER_PURCHASE:
+            return {
+                ...state, 
+                isOpenDrawerFilterPurchase: !state.isOpenDrawerFilterPurchase
+            }
+        case BUY_BOOK_ACTIONS.CLEAR_DRAWER_FILTER_PURCHASE:
+            return {
+                ...state, 
+                isOpenDrawerFilterPurchase: !state.isOpenDrawerFilterPurchase,
+                customFilters: initialCustomFiltersPurchaseBook,
+            } 
+        case BUY_BOOK_ACTIONS.APPLY_FILTER_PURCHASE:
+            return {
+                ...state, 
+                isOpenDrawerFilterPurchase: !state.isOpenDrawerFilterPurchase,
+                customFilters: {
+                    ...state.customFilters,
+                    fromDate: parsePayload.customFilters.fromDate,
+                    nroControl: parsePayload.customFilters.nroControl,
+                    nroInvoice: parsePayload.customFilters.nroInvoice,
+                    toDate: parsePayload.customFilters.toDate,
+                    type_transaction: parsePayload.customFilters.type_transaction
+                }
+            } 
         case BUY_BOOK_ACTIONS.EDIT_PURCHASE:
-            return {...state, isOpenDrawePurchase: !state.isOpenDrawePurchase, editPurchaseRecord: parsePayload.editPurchaseRecord}
+            return {
+                ...state, 
+                isOpenDrawePurchase: !state.isOpenDrawePurchase, 
+                editPurchaseRecord: parsePayload.editPurchaseRecord
+            }
+        case BUY_BOOK_ACTIONS.FETCH_PURCHASES_BY_PAGINATION:
+            return {
+                ...state, 
+                customFilters: {
+                    ...state.customFilters,
+                    offset: parsePayload.customFilters.offset,
+                    isFullFetched: 0
+                }, 
+                shouldFetchPurchases: !state.shouldFetchPurchases
+            }
         default: 
             return state
     }

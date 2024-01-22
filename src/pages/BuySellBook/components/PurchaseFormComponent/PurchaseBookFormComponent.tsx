@@ -57,12 +57,12 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         try {
             data.alicuota = data.alicuota ?? 16
             data.base = Number(data.base)
-            data.purchases_without_credits_right = Number(data.purchases_without_credits_right) ?? 0;
+            data.purchases_without_credits_right = Number(data.purchases_without_credits_right ?? 0);
             data.tax_iva = Number(data.tax_iva);
             data.total_purchases_with_iva = Number(data.total_purchases_with_iva);
-
-            if(editPurchase.id && editPurchase.id > 0){
-                await buySellBookRoutes.updatePurchase(editPurchase.id,data);
+            const isUpdate = !!(editPurchase.id && editPurchase.id > 0); 
+            if(isUpdate){
+                await buySellBookRoutes.updatePurchase(Number(editPurchase.id),data);
             }else{
                 await buySellBookRoutes.storePurchase(idPeriod,data);
             }
@@ -70,9 +70,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             displayToastSuccessMessages('Compra guardada con éxito');
             dispatchPurchase({
                 type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,
-                payload:{
-                    shouldFetchPurchases: true
-                }
             });
         } catch (error) {
             displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE)
@@ -100,7 +97,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         if(value){
             const totalBase = getValues('base');
             const totalBaseFormat = totalBase ?? 0;
-            const totalIva = formatNumbersWithDecimas(totalBaseFormat * 16 /100);
+            const totalIva = formatNumbersWithDecimas(totalBaseFormat * 16 / 100);
             const totalWithIva = formatNumbersWithDecimas(Number(totalBaseFormat) + Number(totalIva) + Number(value));
             setValue('total_purchases_with_iva',totalWithIva)
         }else{
@@ -219,7 +216,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                         required
                         register={register}
                         type='number'
-                        disabled
+                        readonly
                     />
                 </Col>
                 <Col xs={12} md={6} lg={6}>
@@ -230,7 +227,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                         required
                         register={register}
                         type='number'
-                        disabled
+                        readonly
                     />
                 </Col>
             </Row>
@@ -243,7 +240,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                         required
                         register={register}
                         type='number'
-                        disabled
+                        readonly
                     />
                 </Col>
             </Row>

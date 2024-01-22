@@ -3,7 +3,12 @@ import { BUY_BOOK_ACTIONS } from "../reducer/buyBook.actions";
 
 export type MainTabsBuySellBook = 'compras' | 'ventas';
 
-export interface GetPurchaseOperationsResult {
+
+export interface GetPurchaseOperationsResult{
+  purchases: IPurchaseOperationsResult[],
+  total?: number
+}
+export interface IPurchaseOperationsResult {
   id: number;
   invoice_date: string;
   nro_rif: string;
@@ -18,12 +23,33 @@ export interface GetPurchaseOperationsResult {
   type_transaction: string;
 }
 
+export interface ICustomFiltersPurchaseBook{
+  offset: number;
+  limit: number;
+  nroInvoice: string;
+  nroControl: string;
+  fromDate: string;
+  toDate: string;
+  isFullFetched: number;
+  type_transaction: string;
+}
+
+export interface ITotalSUmPurchaseBook{
+  total_without_iva: number;
+  total_base: number;
+  total_iva: number;
+}
+
 export interface IInitalReducerPurchaseBook{
-    purchases: GetPurchaseOperationsResult[];
+    purchases: IPurchaseOperationsResult[];
     isLoading: boolean;
     isOpenDrawePurchase: boolean;
     shouldFetchPurchases: boolean;
-    editPurchaseRecord: IFormPurchaseBook
+    editPurchaseRecord: IFormPurchaseBook;
+    customFilters: ICustomFiltersPurchaseBook;
+    totalPurchases: number;
+    graphicResults : ITotalSUmPurchaseBook
+    isOpenDrawerFilterPurchase: boolean
 }
 
 export interface IPurchaseBookActionReducer {

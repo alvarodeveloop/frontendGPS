@@ -1,7 +1,7 @@
 import CustomTabs from "@main/components/Tabs/CustomTabs"
 import { useCallback, useReducer, useState } from "react"
 import { Col, Container, Row, Tab } from "react-bootstrap"
-import { GetPurchaseOperationsResult, MainTabsBuySellBook } from "./types/BuySellBook.dto";
+import { IPurchaseOperationsResult, MainTabsBuySellBook } from "./types/BuySellBook.dto";
 import PurchaseBookDesktopComponent from "./components/BuyBookDesktopComponent/PurchaseBookDesktopComponent";
 import DrawerPurchaseBook from "./components/DrawerPurchasesBook/DrawerPurchaseBook";
 import { BookPurchaseReducer, BookPurchaseReducerInitialState } from "./reducer/buyBook.reducer";
@@ -9,6 +9,7 @@ import { ICompaniesStoreSlice } from "@main/redux-store/companiesSlice/companies
 import { AppState } from "@main/redux-store/appStore";
 import { useSelector } from "react-redux";
 import { BUY_BOOK_ACTIONS } from "./reducer/buyBook.actions";
+import DrawerPurchaseFilterBook from "./components/DrawerPurchaseFilterBook/DrawerPurchaseFilterBook";
 
 
 const BuySellBook = () => {
@@ -30,7 +31,13 @@ const BuySellBook = () => {
     })
   },[])
 
-  const editPurchase = useCallback((purchaseEdit: GetPurchaseOperationsResult) => {
+  const toggleDrawerFilterPurchase = useCallback(() => {
+    dispatchPurchase({
+      type: BUY_BOOK_ACTIONS.OPEN_DRAWER_FILTER_PURCHASE
+    })
+  },[])
+
+  const editPurchase = useCallback((purchaseEdit: IPurchaseOperationsResult) => {
     dispatchPurchase({
       type: BUY_BOOK_ACTIONS.EDIT_PURCHASE,
       payload:{
@@ -71,6 +78,7 @@ const BuySellBook = () => {
                 idPeriod={companySelector.currentCompany.idPeriod}
                 state={statePurchase}
                 toggleDrawer={toggleDrawerPurchase}
+                toggleDrawerFilterPurchase={toggleDrawerFilterPurchase}
                 editPurchase={editPurchase}
               />
             </Tab>
@@ -86,6 +94,11 @@ const BuySellBook = () => {
         idPeriod={companySelector.currentCompany.idPeriod}
         dispatchPurchase={dispatchPurchase}
         editPurchase={statePurchase.editPurchaseRecord}
+      />
+      <DrawerPurchaseFilterBook
+        toggleDrawer={toggleDrawerFilterPurchase}
+        dispatchPurchase={dispatchPurchase}
+        state={statePurchase}
       />
     </Container>
   )

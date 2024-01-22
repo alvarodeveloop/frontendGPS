@@ -4,6 +4,7 @@ import { IModalCompanies } from './types/ModalCompanies.dto';
 import CustomButton from '@main/components/Buttons/Button';
 import { AppDispatch, useAppDispatch } from '@main/redux-store/appStore';
 import { setCurrentCompanyFC } from '@main/redux-store/companiesSlice/companies.slice';
+import { APPLY_FULL_CHANGE } from '@main/utils/constants';
 
 const ModalCompanies: React.FC<IModalCompanies> = ({
     companies,
@@ -41,6 +42,7 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
     const applyChangesHandler = () => {
       const currentPeriod = currentPeriods?.find(period => period.id === selectedPeriod);
       if(currentPeriod){
+        localStorage.setItem(APPLY_FULL_CHANGE,selectedPeriod.toString());
         dispatch(setCurrentCompanyFC(selectedCompany,selectedPeriod,currentPeriod.period));
       }
       toggleModalCompanies();

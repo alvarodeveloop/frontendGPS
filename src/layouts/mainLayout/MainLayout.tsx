@@ -38,7 +38,7 @@ const MainLayout = () => {
   return (
     <div className='mainContainer'>
       <NavbarComponent resources={resources}/>
-      <Row className='g-0'>
+      <Row className='g-0 mainContentDiv'>
         <Col className=''>
           <Outlet />
         </Col>
