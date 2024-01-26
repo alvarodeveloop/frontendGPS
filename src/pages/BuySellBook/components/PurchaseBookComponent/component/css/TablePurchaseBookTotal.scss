@@ -1,0 +1,17 @@
+@import '../../../../../../assets/css/Colors.scss';
+
+.divTotalPurchaseBookMobileTotal{
+    margin-bottom: 25px !important;
+    text-align: center;
+}
+
+.mainWordPurchaseBookMobileTotal{
+    font-weight: bold;
+}
+
+.totalPurchaseBookMobileTotal{
+    background-color: $red-100;
+    padding: 10px;
+    border-radius: 10px;
+    color: black;
+}

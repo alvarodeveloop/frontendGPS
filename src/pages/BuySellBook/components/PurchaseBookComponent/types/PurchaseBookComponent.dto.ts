@@ -8,3 +8,7 @@ export interface IPurchaseBookDesktopComponent{
     toggleDrawer: () => void
     editPurchase: (param : IPurchaseOperationsResult) => void; 
 }
+
+export interface ITablePurchaseBookTotalComponent{
+    state: IInitalReducerPurchaseBook;
+}

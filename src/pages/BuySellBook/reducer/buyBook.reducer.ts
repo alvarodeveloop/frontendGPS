@@ -1,5 +1,5 @@
 import { IFormPurchaseBook } from "../components/PurchaseFormComponent/types/PurchaseBookFormComponent.dto";
-import { ICustomFiltersPurchaseBook, IInitalReducerPurchaseBook, IPurchaseBookActionReducer } from "../types/BuySellBook.dto";
+import { ICustomFiltersPurchaseBook, IDeleteRecordPurchaseBook, IInitalReducerPurchaseBook, IPurchaseBookActionReducer } from "../types/BuySellBook.dto";
 import { BUY_BOOK_ACTIONS } from "./buyBook.actions";
 
 const initialEditPurchaseRecord: IFormPurchaseBook = {
@@ -28,6 +28,11 @@ const initialCustomFiltersPurchaseBook : ICustomFiltersPurchaseBook = {
     type_transaction: ''
 }
 
+const InitialDeleteRecord : IDeleteRecordPurchaseBook = {
+    id: 0,
+    nroInvoice: ''
+}
+
 export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
     isLoading: true,
     purchases: [],
@@ -41,7 +46,8 @@ export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
         total_iva: 0,
         total_base: 0,
         total_without_iva: 0
-    }
+    },
+    deleteRecord: InitialDeleteRecord
 } 
 
 export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: IPurchaseBookActionReducer): IInitalReducerPurchaseBook => {
@@ -68,7 +74,8 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
                 isLoading: false, 
                 purchases: parsePayload.purchases, 
                 totalPurchases: parsePayload.totalPurchases ?? state.totalPurchases,
-                graphicResults: parsePayload.graphicResults ?? state.graphicResults
+                graphicResults: parsePayload.graphicResults ?? state.graphicResults,
+                deleteRecord: InitialDeleteRecord,
             }
         case BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE:
             if(state.isOpenDrawePurchase) {
@@ -121,6 +128,15 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
                     isFullFetched: 0
                 }, 
                 shouldFetchPurchases: !state.shouldFetchPurchases
+            }
+
+        case BUY_BOOK_ACTIONS.DELETE_PURCHASE_RECORD:
+            return {
+                ...state, 
+                deleteRecord: {
+                    id: parsePayload.deleteRecord.id,
+                    nroInvoice: parsePayload.deleteRecord.nroInvoice,
+                }, 
             }
         default: 
             return state

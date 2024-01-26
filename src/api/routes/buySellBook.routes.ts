@@ -5,7 +5,8 @@ import { buildQueryParams } from "@main/utils/buildQueryParams";
 
 export default {
     getPurchases: (idPeriod: number, customFilters: ICustomFiltersPurchaseBook) => {
-        const buildParams = buildQueryParams(customFilters);
+        const copyFilters: ICustomFiltersPurchaseBook = JSON.parse(JSON.stringify(customFilters));
+        const buildParams = buildQueryParams(copyFilters);
         return AxiosInstance.get<GetPurchaseOperationsResult>(`buySellBook/getPurchases/${idPeriod}?${buildParams}`);
     },
     storePurchase: (idPeriod: number, body: IFormPurchaseBook) => {
@@ -14,6 +15,10 @@ export default {
 
     updatePurchase: (id: number, body: IFormPurchaseBook) => {
         return AxiosInstance.patch(`buySellBook/${id}`,body);
+    },
+
+    deletePurchase: (id: number) => {
+        return AxiosInstance.delete(`buySellBook/${id}`);
     },
 
     getSumTotalPurchase: (id: number, customFilters: ICustomFiltersPurchaseBook) => {

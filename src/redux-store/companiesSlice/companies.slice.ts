@@ -8,7 +8,13 @@ import { type PayloadAction } from '@reduxjs/toolkit';
 
 export const getAllCompanies = createAsyncThunk('get/companies/all', async (): Promise<ICompaniesSlice> => {
     try {
+        
+        const currentCompaniesStorage = localStorage.getItem('currentUserCompanies');
+        if(currentCompaniesStorage) return JSON.parse(currentCompaniesStorage);
+
         const resources = await companiesRoutes.getAllCompanies();
+        localStorage.setItem('currentUserCompanies',JSON.stringify(resources.data));
+        
         return resources.data;
     } catch (error: unknown) {
         displayToastErrorMessages('Ha ocurrido un error buscando las empresas , contacte con el administrador');
@@ -67,12 +73,20 @@ export const {
 } = COMPANY_SLICE.actions
 
 const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
+
+    const commonKey = 'currentCompany';
+    const getCurrentCompanyStorage = localStorage.getItem(commonKey);
+    
+    if(getCurrentCompanyStorage) return JSON.parse(getCurrentCompanyStorage);
+
     if(companies.length > 0){
-        return {
+        const currentCompanyToStorage = {
             idPeriod: companies[0].periods[0].id,
             razon_social: companies[0].razon_social,
             period: companies[0].periods[0].period
         }
+        localStorage.setItem(commonKey, JSON.stringify(currentCompanyToStorage));
+        return currentCompanyToStorage;
     }
 
     return initialCurrentCompanyState

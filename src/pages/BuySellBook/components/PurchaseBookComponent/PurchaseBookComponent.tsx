@@ -1,24 +1,28 @@
 /* eslint-disable no-debugger */
-import React, { useCallback, useEffect } from "react"
+import React, { useCallback, useEffect, useState } from "react"
 import LoadingComponent from "@main/components/Loading/LoadingComponent"
 import buySellBookRoutes from "@main/api/routes/buySellBook.routes"
-import { displayToastErrorMessages } from "@main/utils/generalConfigsToast"
+import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from "@main/utils/generalConfigsToast"
 import { BUY_BOOK_ACTIONS } from "../../reducer/buyBook.actions"
-import { Col, Row, Table } from "react-bootstrap"
+import { Col, Row } from "react-bootstrap"
 import CustomButton from "@main/components/Buttons/Button"
 import { CartPlus } from "react-bootstrap-icons"
 import './css/PurchaseBookDesktopComponents.scss'
-import { IPurchaseBookDesktopComponent } from "./types/PurchaseBookDesktopComponent.dto"
+import { IPurchaseBookDesktopComponent } from "./types/PurchaseBookComponent.dto"
 import CustomPagination from "@main/components/Pagination/CustomPagination"
 import { Doughnut } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import TablePurchasesBookComponent from "../TablePurchasesBookComponent/TablePurchasesBookComponent"
 import { APPLY_FULL_CHANGE } from "@main/utils/constants"
+import { PurchaseAccordionMobileBookComponent } from "../PurchaseAccordionMobileBookComponent/PurchaseAccordionMobileBookComponent"
+import TablePurchaseBookTotal from "./component/TablePurchaseBookTotal"
+import ModalDeletePurchaseBookComponent from "../ModalDeletePurchase/ModalDeletePurchaseBook.component"
+import { IDeleteRecordPurchaseBook } from "../../types/BuySellBook.dto"
 
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-const PurchaseBookDesktopComponent: React.FC<IPurchaseBookDesktopComponent> = ({
+const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     dispatchPurchase,
     idPeriod,
     state,
@@ -27,14 +31,16 @@ const PurchaseBookDesktopComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     toggleDrawerFilterPurchase
 }) => {
 
+    const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
+
     const fetchData = useCallback(async (idPeriod: number) => {
         try {
+
             const result = await buySellBookRoutes.getPurchases(idPeriod, state.customFilters);
             let sumGraphics = undefined;
             
-            const isApplyFullChange = localStorage.getItem(APPLY_FULL_CHANGE);
 
-            if(state.customFilters.isFullFetched || isApplyFullChange){
+            if(state.customFilters.isFullFetched){
                 const totalSumGraphics = await buySellBookRoutes.getSumTotalPurchase(idPeriod,state.customFilters);
                 sumGraphics = totalSumGraphics.data
             }
@@ -45,7 +51,7 @@ const PurchaseBookDesktopComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                     purchases: result.data.purchases,
                     shouldFetchPurchases: false,
                     totalPurchases: result.data.total,
-                    graphicResults: sumGraphics
+                    graphicResults: sumGraphics,
                 }
             })
         } catch (error) {
@@ -60,9 +66,6 @@ const PurchaseBookDesktopComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         fetchData(idPeriod);
     },[state.shouldFetchPurchases, fetchData,idPeriod])
 
-
-    
-
     const handleChangePagination = (offset: number) => {
             dispatchPurchase({
                 type: BUY_BOOK_ACTIONS.FETCH_PURCHASES_BY_PAGINATION,
@@ -75,52 +78,47 @@ const PurchaseBookDesktopComponent: React.FC<IPurchaseBookDesktopComponent> = ({
             })
     }
 
+    const displayModalDeleteHandler = () => {
+        setIsOpenModal(!isOpenModal);
+    }
+
+    const deletePurchaseHandler = (param: IDeleteRecordPurchaseBook) => {
+        dispatchPurchase({
+            type: BUY_BOOK_ACTIONS.DELETE_PURCHASE_RECORD,
+            payload: {
+                deleteRecord: param
+            }
+        })
+
+        displayModalDeleteHandler()
+    }
+
+    const deletePurchaseActionHandler = async (id: number) => {
+        try {
+            await buySellBookRoutes.deletePurchase(id);
+            displayToastSuccessMessages('Compra eliminada con exito');
+            displayModalDeleteHandler()
+            dispatchPurchase({
+                type: BUY_BOOK_ACTIONS.FETCH_PURCHASES
+            })
+        } catch (error) {
+            displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE)
+        }
+    }
+
     return (
         <>
             {state.isLoading && <LoadingComponent />}
             <Row className='justify-content-between mt-4 align-items-center g-0'>
-                <Col className="d-lg-block d-none" lg={6}>
-                    <Table bordered hover>
-                        <thead className='customHeaderTotalTable'>
-                            <tr>
-                                <th colSpan={3}>Totales</th>
-                            </tr>
-                            <tr>
-                                <th>RESUMEN</th>
-                                <th>BASE IMPONIBLE</th>
-                                <th>IMPUESTO</th>
-                            </tr>
-                        </thead>
-                        <tbody className='text-center'>
-                            <tr>
-                                <td>COMPRAS INTERNAS NO GRAVADAS</td>
-                                <td>{state.graphicResults.total_without_iva}</td>
-                                <td>0</td>
-                            </tr>
-                            <tr>
-                                <td>COMPRAS INTERNAS GRAVADAS POR ALICUOTA GENERAL</td>
-                                <td>{state.graphicResults.total_base}</td>
-                                <td>{state.graphicResults.total_iva}</td>
-                            </tr>
-                            <tr>
-                                <td>TOTAL CREDITO FISCAL</td>
-                                <td>{
-                                        state.graphicResults.total_without_iva
-                                        +
-                                        state.graphicResults.total_base
-                                    }
-                                </td>
-                                <td>{state.graphicResults.total_iva}</td>
-                            </tr>
-                        </tbody>
-                    </Table>
-                </Col>
-                <Col lg={3} md={6} className="graphicDoughnutContainer">
+                <TablePurchaseBookTotal 
+                    state={state}
+                />
+                <Col xl={3} className="graphicDoughnutContainer d-none d-xl-flex justify-content-center">
                     <Doughnut
                         data={{
                             labels: [
                                 'COMPRAS INTERNAS NO GRAVADAS',
-                                'COMPRAS INTERNAS GRAVADAS POR ALICUOTA GENERAL',
+                                'COMPRAS CON ALICUOTA GENERAL',
                                 'TOTAL IVA'
                             ],
                             datasets: [{
@@ -166,12 +164,18 @@ const PurchaseBookDesktopComponent: React.FC<IPurchaseBookDesktopComponent> = ({
             <TablePurchasesBookComponent 
                 editPurchase={editPurchase}
                 state={state}
+                deletePurchaseHandler={deletePurchaseHandler}
             />
-            <Row className='justify-content-between'>
-                <Col lg={2} md={3} className='text-center'>
+            <PurchaseAccordionMobileBookComponent 
+                editPurchase={editPurchase}
+                state={state}
+                deletePurchaseHandler={deletePurchaseHandler}
+            />
+            <Row className='justify-content-center justify-content-md-between p-4 pd-lg-0'>
+                <Col xs={12} lg={2} md={3} className='text-center mt-2 mt-md-4 mt-lg-0'>
                     Total de registros: <b>{state.totalPurchases}</b>
                 </Col>
-                <Col xs={7} md={2} lg={2}>
+                <Col xs={8} md={2} lg={2} className="mt-4 mt-lg-0 d-flex justify-content-center">
                     <CustomPagination 
                         limit={state.customFilters.limit}
                         onPageChange={handleChangePagination}
@@ -180,8 +184,14 @@ const PurchaseBookDesktopComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                     />
                 </Col>
             </Row>
+            <ModalDeletePurchaseBookComponent 
+                onCloseModal={displayModalDeleteHandler}
+                deleteRecord={state.deleteRecord}
+                deleteFunction={deletePurchaseActionHandler}
+                isOpenModal={isOpenModal}
+            />
         </>
     )
 }
 
-export default PurchaseBookDesktopComponent
+export default PurchaseBookComponent

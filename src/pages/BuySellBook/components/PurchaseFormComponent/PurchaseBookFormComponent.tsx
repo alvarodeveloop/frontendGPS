@@ -248,7 +248,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             <Col xs={10} lg={6}>
                 <CustomButton 
                     color='main'
-                    text='Guardar Empresa'
+                    text='Guardar Compra'
                     type='submit'
                     block
                     isDisabled={!isValid || isSubmitting}

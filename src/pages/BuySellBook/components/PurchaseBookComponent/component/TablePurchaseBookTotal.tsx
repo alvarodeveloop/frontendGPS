@@ -1,0 +1,92 @@
+import React from 'react'
+import { Col, Row, Table } from 'react-bootstrap'
+import { ITablePurchaseBookTotalComponent } from '../types/PurchaseBookComponent.dto'
+import './css/TablePurchaseBookTotal.scss';
+
+const TablePurchaseBookTotal: React.FC<ITablePurchaseBookTotalComponent> = ({state}) => {
+
+    const renderTotalAmounts = (text:string , total: number) => (
+        <Col>
+            <p className='mainWordPurchaseBookMobileTotal'>{text}</p> 
+            <span className='totalPurchaseBookMobileTotal'>{total}</span>
+        </Col>
+    )
+
+  return (
+    <>
+        <Col className="d-none d-sm-block" lg={8} xl={6} md={7} sm={12}>
+            <Table bordered hover>
+                <thead className='customHeaderTotalTable'>
+                    <tr>
+                        <th colSpan={3}>Totales</th>
+                    </tr>
+                    <tr>
+                        <th>RESUMEN</th>
+                        <th>BASE IMPONIBLE</th>
+                        <th>IMPUESTO</th>
+                    </tr>
+                </thead>
+                <tbody className='text-center'>
+                    <tr>
+                        <td>COMPRAS INTERNAS NO GRAVADAS</td>
+                        <td>{state.graphicResults.total_without_iva}</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>COMPRAS INTERNAS GRAVADAS POR ALICUOTA GENERAL</td>
+                        <td>{state.graphicResults.total_base}</td>
+                        <td>{state.graphicResults.total_iva}</td>
+                    </tr>
+                    <tr>
+                        <td>TOTAL CREDITO FISCAL</td>
+                        <td>
+                            {
+                                state.graphicResults.total_without_iva
+                                +
+                                state.graphicResults.total_base
+                            }
+                        </td>
+                        <td>{state.graphicResults.total_iva}</td>
+                    </tr>
+                </tbody>
+            </Table>
+        </Col>
+        <Col className='d-block d-sm-none'>
+            <Row className='divTotalPurchaseBookMobileTotal'>
+                {renderTotalAmounts(
+                    'COMPRAS INTERNAS NO GRAVADA:',
+                    state.graphicResults.total_without_iva
+                )}
+                {renderTotalAmounts(
+                    'IMPUESTO:',
+                    0
+                )}
+            </Row>
+            <Row className='divTotalPurchaseBookMobileTotal'>
+                {renderTotalAmounts(
+                    'COMPRAS INTERNAS GRAVADAS:',
+                    state.graphicResults.total_base
+                )}
+                {renderTotalAmounts(
+                    'IMPUESTO:',
+                    state.graphicResults.total_iva
+                )}
+            </Row>
+            <Row className='divTotalPurchaseBookMobileTotal'>
+                {renderTotalAmounts(
+                    'TOTAL CREDITO FISCAL:',
+                    state.graphicResults.total_without_iva
+                    +
+                    state.graphicResults.total_base
+                )}
+                {renderTotalAmounts(
+                    'TOTAL IMPUESTO:',
+                    state.graphicResults.total_iva
+                )}
+            </Row>
+        </Col>
+    </>
+  )
+}
+
+export default TablePurchaseBookTotal

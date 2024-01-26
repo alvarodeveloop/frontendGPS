@@ -2,9 +2,6 @@ import React, { ChangeEvent, useMemo, useState } from 'react'
 import { Col, Form, Modal, Row } from 'react-bootstrap'
 import { IModalCompanies } from './types/ModalCompanies.dto';
 import CustomButton from '@main/components/Buttons/Button';
-import { AppDispatch, useAppDispatch } from '@main/redux-store/appStore';
-import { setCurrentCompanyFC } from '@main/redux-store/companiesSlice/companies.slice';
-import { APPLY_FULL_CHANGE } from '@main/utils/constants';
 
 const ModalCompanies: React.FC<IModalCompanies> = ({
     companies,
@@ -15,11 +12,10 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
 
     const [selectedCompany, setSelectedCompany] = useState<string>(currentCompany.razon_social);
     const [selectedPeriod, setSelectedPeriod] = useState<number>(currentCompany.idPeriod);
-    const dispatch : AppDispatch = useAppDispatch();
 
     const currentPeriods = useMemo(() => {
         const periods = companies.find(company => company.razon_social === selectedCompany)?.periods;
-        if(periods?.length){
+        if(periods?.length && currentCompany.razon_social !== selectedCompany){
           setSelectedPeriod(periods[0].id);
         }
 
@@ -42,10 +38,15 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
     const applyChangesHandler = () => {
       const currentPeriod = currentPeriods?.find(period => period.id === selectedPeriod);
       if(currentPeriod){
-        localStorage.setItem(APPLY_FULL_CHANGE,selectedPeriod.toString());
-        dispatch(setCurrentCompanyFC(selectedCompany,selectedPeriod,currentPeriod.period));
+        
+        const currentPeriodSelected = JSON.stringify({
+          idPeriod: selectedPeriod,
+          razon_social: selectedCompany,
+          period:  currentPeriod.period
+        })
+        localStorage.setItem('currentCompany',currentPeriodSelected);
+        window.location.reload();
       }
-      toggleModalCompanies();
     }
 
   return (
@@ -74,6 +75,7 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
                     aria-label="Companias"
                     onChange={periodsChangeHandler}
                     value={selectedPeriod}
+                    defaultValue={selectedPeriod}
                 >
                     {currentPeriods?.map((period,index: number) => (
                         <option key={`${index}-periods_modal_select`} value={period.id}>{period.period}</option>

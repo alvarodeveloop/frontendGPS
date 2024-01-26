@@ -40,6 +40,11 @@ export interface ITotalSUmPurchaseBook{
   total_iva: number;
 }
 
+export interface IDeleteRecordPurchaseBook{
+  id: number;
+  nroInvoice: string;
+}
+
 export interface IInitalReducerPurchaseBook{
     purchases: IPurchaseOperationsResult[];
     isLoading: boolean;
@@ -50,6 +55,7 @@ export interface IInitalReducerPurchaseBook{
     totalPurchases: number;
     graphicResults : ITotalSUmPurchaseBook
     isOpenDrawerFilterPurchase: boolean
+    deleteRecord: IDeleteRecordPurchaseBook
 }
 
 export interface IPurchaseBookActionReducer {

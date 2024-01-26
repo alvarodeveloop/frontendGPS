@@ -2,7 +2,6 @@ import CustomTabs from "@main/components/Tabs/CustomTabs"
 import { useCallback, useReducer, useState } from "react"
 import { Col, Container, Row, Tab } from "react-bootstrap"
 import { IPurchaseOperationsResult, MainTabsBuySellBook } from "./types/BuySellBook.dto";
-import PurchaseBookDesktopComponent from "./components/BuyBookDesktopComponent/PurchaseBookDesktopComponent";
 import DrawerPurchaseBook from "./components/DrawerPurchasesBook/DrawerPurchaseBook";
 import { BookPurchaseReducer, BookPurchaseReducerInitialState } from "./reducer/buyBook.reducer";
 import { ICompaniesStoreSlice } from "@main/redux-store/companiesSlice/companies.slice.dto";
@@ -10,6 +9,7 @@ import { AppState } from "@main/redux-store/appStore";
 import { useSelector } from "react-redux";
 import { BUY_BOOK_ACTIONS } from "./reducer/buyBook.actions";
 import DrawerPurchaseFilterBook from "./components/DrawerPurchaseFilterBook/DrawerPurchaseFilterBook";
+import PurchaseBookComponent from "./components/PurchaseBookComponent/PurchaseBookComponent";
 
 
 const BuySellBook = () => {
@@ -73,7 +73,7 @@ const BuySellBook = () => {
 
           >
             <Tab eventKey="compras" title="Compras">
-              <PurchaseBookDesktopComponent 
+              <PurchaseBookComponent
                 dispatchPurchase={dispatchPurchase}
                 idPeriod={companySelector.currentCompany.idPeriod}
                 state={statePurchase}
