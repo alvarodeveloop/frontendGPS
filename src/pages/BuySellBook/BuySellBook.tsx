@@ -1,20 +1,24 @@
 import CustomTabs from "@main/components/Tabs/CustomTabs"
 import { useCallback, useReducer, useState } from "react"
 import { Col, Container, Row, Tab } from "react-bootstrap"
-import { IPurchaseOperationsResult, MainTabsBuySellBook } from "./types/BuySellBook.dto";
-import DrawerPurchaseBook from "./components/DrawerPurchasesBook/DrawerPurchaseBook";
+import { IPurchaseOperationsResult, ISaleOperationsResult, MainTabsBuySellBook } from "./types/BuySellBook.dto";
 import { BookPurchaseReducer, BookPurchaseReducerInitialState } from "./reducer/buyBook.reducer";
 import { ICompaniesStoreSlice } from "@main/redux-store/companiesSlice/companies.slice.dto";
 import { AppState } from "@main/redux-store/appStore";
 import { useSelector } from "react-redux";
 import { BUY_BOOK_ACTIONS } from "./reducer/buyBook.actions";
-import DrawerPurchaseFilterBook from "./components/DrawerPurchaseFilterBook/DrawerPurchaseFilterBook";
-import PurchaseBookComponent from "./components/PurchaseBookComponent/PurchaseBookComponent";
+import PurchaseBookComponent from "./components/purchase/PurchaseBookComponent/PurchaseBookComponent";
+import DrawerPurchaseBook from "./components/purchase/DrawerPurchasesBook/DrawerPurchaseBook";
+import DrawerPurchaseFilterBook from "./components/purchase/DrawerPurchaseFilterBook/DrawerPurchaseFilterBook";
+import SaleBookComponent from "./components/sale/SaleBookComponent/SaleBookComponent";
+import { BookSaleReducerInitialState, SalePurchaseReducer } from "./reducer/sellBook.reducer";
+import { SELL_BOOK_ACTIONS } from "./reducer/sellBook.actions";
 
 
 const BuySellBook = () => {
   
   const [statePurchase, dispatchPurchase] = useReducer(BookPurchaseReducer,BookPurchaseReducerInitialState);
+  const [stateSale, dispatchSale] = useReducer(SalePurchaseReducer,BookSaleReducerInitialState);
   
   const companySelector : ICompaniesStoreSlice = useSelector((state: AppState) => state.companyReducer);
 
@@ -28,6 +32,18 @@ const BuySellBook = () => {
   const toggleDrawerPurchase = useCallback(() => {
     dispatchPurchase({
       type: BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE
+    })
+  },[])
+
+  const toggleDrawerSale = useCallback(() => {
+    dispatchSale({
+      type: SELL_BOOK_ACTIONS.OPEN_DRAWER_SALES
+    })
+  },[])
+
+  const toggleDrawerFilterSale = useCallback(() => {
+    dispatchSale({
+      type: SELL_BOOK_ACTIONS.OPEN_DRAWER_FILTER_SALES
     })
   },[])
 
@@ -59,6 +75,30 @@ const BuySellBook = () => {
     })
   },[])
 
+  const editSale = useCallback((purchaseEdit: ISaleOperationsResult) => {
+    dispatchSale({
+      type: SELL_BOOK_ACTIONS.EDIT_SALES,
+      payload:{
+        editSaleRecord: {
+          alicuota: purchaseEdit.alicuota,
+          base: purchaseEdit.base,
+          invoice_date: purchaseEdit.invoice_date,
+          nro_control: purchaseEdit.nro_control,
+          nro_invoice_sale: purchaseEdit.nro_invoice_sale,
+          nro_rif: purchaseEdit.nro_rif,
+          exempt_sales: purchaseEdit.exempt_sales,
+          razon_social: purchaseEdit.razon_social,
+          tax_iva: purchaseEdit.tax_iva,
+          total_sales_with_iva: purchaseEdit.total_sales_with_iva,
+          islr_retained_buyer: purchaseEdit.islr_retained_buyer,
+          iva_retained_buyer: purchaseEdit.iva_retained_buyer,
+          type_transaction: purchaseEdit.type_transaction,
+          id: purchaseEdit.id
+        }
+      }
+    })
+  },[])
+
   return (
     <Container fluid>
       <Row className="mt-4">
@@ -83,7 +123,14 @@ const BuySellBook = () => {
               />
             </Tab>
             <Tab eventKey="ventas" title="Ventas">
-              reporte z
+              <SaleBookComponent
+                editSale={editSale}
+                dispatchSale={dispatchSale}
+                idPeriod={companySelector.currentCompany.idPeriod}
+                state={stateSale}
+                toggleDrawer={toggleDrawerSale}
+                toggleDrawerFilterSale={toggleDrawerFilterSale}
+              />
             </Tab>
           </CustomTabs>
         </Col>

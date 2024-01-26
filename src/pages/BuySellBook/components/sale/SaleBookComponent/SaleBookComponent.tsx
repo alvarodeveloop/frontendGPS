@@ -3,32 +3,31 @@ import React, { useCallback, useEffect, useState } from "react"
 import LoadingComponent from "@main/components/Loading/LoadingComponent"
 import buySellBookRoutes from "@main/api/routes/buySellBook.routes"
 import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from "@main/utils/generalConfigsToast"
-import { BUY_BOOK_ACTIONS } from "../../reducer/buyBook.actions"
 import { Col, Row } from "react-bootstrap"
 import CustomButton from "@main/components/Buttons/Button"
-import { CartPlus } from "react-bootstrap-icons"
-import './css/PurchaseBookDesktopComponents.scss'
-import { IPurchaseBookDesktopComponent } from "./types/PurchaseBookComponent.dto"
+import { CurrencyDollar } from "react-bootstrap-icons"
+import './css/SaleBookDesktopComponents.scss'
+import { ISaleBookDesktopComponent } from "./types/SaleBookComponent.dto"
 import CustomPagination from "@main/components/Pagination/CustomPagination"
 import { Doughnut } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
-import TablePurchasesBookComponent from "../TablePurchasesBookComponent/TablePurchasesBookComponent"
-import { APPLY_FULL_CHANGE } from "@main/utils/constants"
-import { PurchaseAccordionMobileBookComponent } from "../PurchaseAccordionMobileBookComponent/PurchaseAccordionMobileBookComponent"
-import TablePurchaseBookTotal from "./component/TablePurchaseBookTotal"
-import ModalDeletePurchaseBookComponent from "../ModalDeletePurchase/ModalDeletePurchaseBook.component"
-import { IDeleteRecordPurchaseBook } from "../../types/BuySellBook.dto"
+import ModalDeleteSaleBookComponent from "../ModalDeleteSale/ModalDeleteSaleBook"
+import { SELL_BOOK_ACTIONS } from "@main/pages/BuySellBook/reducer/sellBook.actions"
+import { IDeleteRecordPurchaseBook } from "@main/pages/BuySellBook/types/BuySellBook.dto"
+import TableSalesBookComponent from "../TableSalesBookComponent/TableSalePurchasesBookComponent"
+import { SaleAccordionMobileBookComponent } from "../SaleAccordionMobileBookComponent/SaleAccordionMobileBookComponent"
+import TableSaleBookTotal from "./component/TableSaleBookTotal"
 
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
-    dispatchPurchase,
+const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
+    dispatchSale,
     idPeriod,
     state,
     toggleDrawer,
-    editPurchase,
-    toggleDrawerFilterPurchase
+    editSale,
+    toggleDrawerFilterSale
 }) => {
 
     const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
@@ -36,39 +35,37 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     const fetchData = useCallback(async (idPeriod: number) => {
         try {
 
-            const result = await buySellBookRoutes.getPurchases(idPeriod, state.customFilters);
+            const result = await buySellBookRoutes.getSales(idPeriod, state.customFilters);
             let sumGraphics = undefined;
             
 
             if(state.customFilters.isFullFetched){
-                const totalSumGraphics = await buySellBookRoutes.getSumTotalPurchase(idPeriod,state.customFilters);
+                const totalSumGraphics = await buySellBookRoutes.getSumTotalSales(idPeriod,state.customFilters);
                 sumGraphics = totalSumGraphics.data
             }
-            dispatchPurchase({
-                type: BUY_BOOK_ACTIONS.FETCHED_PURCHASES,
+            dispatchSale({
+                type: SELL_BOOK_ACTIONS.FETCHED_SALES,
                 payload: {
                     isLoading: false,
-                    purchases: result.data.purchases,
-                    shouldFetchPurchases: false,
-                    totalPurchases: result.data.total,
-                    graphicResults: sumGraphics,
+                    sales: result.data.sales,
+                    shouldFetchSales: false,
+                    totalSales: result.data.total,
+                    graphicResults: sumGraphics
                 }
             })
         } catch (error) {
-            displayToastErrorMessages('Ha ocurrido un error buscando las compras, contacte con el administrador');
-        }finally{
-            localStorage.removeItem(APPLY_FULL_CHANGE);
+            displayToastErrorMessages('Ha ocurrido un error buscando las ventas, contacte con el administrador');
         }
-    },[dispatchPurchase, state.customFilters]);
+    },[dispatchSale, state.customFilters]);
 
     useEffect(() => {
         
         fetchData(idPeriod);
-    },[state.shouldFetchPurchases, fetchData,idPeriod])
+    },[state.shouldFetchSales, fetchData,idPeriod])
 
     const handleChangePagination = (offset: number) => {
-            dispatchPurchase({
-                type: BUY_BOOK_ACTIONS.FETCH_PURCHASES_BY_PAGINATION,
+            dispatchSale({
+                type: SELL_BOOK_ACTIONS.FETCH_SALES_BY_PAGINATION,
                 payload:{
                     customFilters: {
                         ...state.customFilters,
@@ -82,9 +79,9 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         setIsOpenModal(!isOpenModal);
     }
 
-    const deletePurchaseHandler = (param: IDeleteRecordPurchaseBook) => {
-        dispatchPurchase({
-            type: BUY_BOOK_ACTIONS.DELETE_PURCHASE_RECORD,
+    const deleteSaleHandler = (param: IDeleteRecordPurchaseBook) => {
+        dispatchSale({
+            type: SELL_BOOK_ACTIONS.DELETE_SALES_RECORD,
             payload: {
                 deleteRecord: param
             }
@@ -93,13 +90,13 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         displayModalDeleteHandler()
     }
 
-    const deletePurchaseActionHandler = async (id: number) => {
+    const deleteSaleActionHandler = async (id: number) => {
         try {
-            await buySellBookRoutes.deletePurchase(id);
+            await buySellBookRoutes.deleteSales(id);
             displayToastSuccessMessages('Compra eliminada con exito');
             displayModalDeleteHandler()
-            dispatchPurchase({
-                type: BUY_BOOK_ACTIONS.FETCH_PURCHASES
+            dispatchSale({
+                type: SELL_BOOK_ACTIONS.FETCH_SALES
             })
         } catch (error) {
             displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE)
@@ -110,15 +107,15 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         <>
             {state.isLoading && <LoadingComponent />}
             <Row className='justify-content-between mt-4 align-items-center g-0'>
-                <TablePurchaseBookTotal 
+                <TableSaleBookTotal 
                     state={state}
                 />
                 <Col xl={3} className="graphicDoughnutContainer d-none d-xl-flex justify-content-center">
                     <Doughnut
                         data={{
                             labels: [
-                                'COMPRAS INTERNAS NO GRAVADAS',
-                                'COMPRAS CON ALICUOTA GENERAL',
+                                'VENTAS INTERNAS NO GRAVADAS',
+                                'GENERAL',
                                 'TOTAL IVA'
                             ],
                             datasets: [{
@@ -144,7 +141,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                     <CustomButton
                         size="sm"
                         color='main'
-                        text={<span>Crear nueva compra <CartPlus /></span>}
+                        text={<span>Crear nueva Venta <CurrencyDollar /></span>}
                         type='button'
                         block
                         onClick={toggleDrawer} 
@@ -156,42 +153,42 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                         className="mt-2"
                         type='button'
                         block
-                        onClick={toggleDrawerFilterPurchase} 
+                        onClick={toggleDrawerFilterSale} 
                     />
                 </Col>
             </Row>
             <br/>
-            <TablePurchasesBookComponent 
-                editPurchase={editPurchase}
+            <TableSalesBookComponent 
+                editSale={editSale}
                 state={state}
-                deletePurchaseHandler={deletePurchaseHandler}
+                deleteSaleHandler={deleteSaleHandler}
             />
-            <PurchaseAccordionMobileBookComponent 
-                editPurchase={editPurchase}
+            <SaleAccordionMobileBookComponent
+                editSale={editSale}
                 state={state}
-                deletePurchaseHandler={deletePurchaseHandler}
+                deleteSaleHandler={deleteSaleHandler}
             />
             <Row className='justify-content-center justify-content-md-between p-4 pd-lg-0'>
                 <Col xs={12} lg={2} md={3} className='text-center mt-2 mt-md-4 mt-lg-0'>
-                    Total de registros: <b>{state.totalPurchases}</b>
+                    Total de registros: <b>{state.totalSales}</b>
                 </Col>
                 <Col xs={8} md={2} lg={2} className="mt-4 mt-lg-0 d-flex justify-content-center">
                     <CustomPagination 
                         limit={state.customFilters.limit}
                         onPageChange={handleChangePagination}
-                        totalRecords={state.totalPurchases}
+                        totalRecords={state.totalSales}
                         currentPage={state.customFilters.offset}
                     />
                 </Col>
             </Row>
-            <ModalDeletePurchaseBookComponent 
+            <ModalDeleteSaleBookComponent 
                 onCloseModal={displayModalDeleteHandler}
                 deleteRecord={state.deleteRecord}
-                deleteFunction={deletePurchaseActionHandler}
+                deleteFunction={deleteSaleActionHandler}
                 isOpenModal={isOpenModal}
             />
         </>
     )
 }
 
-export default PurchaseBookComponent
+export default SaleBookComponent
