@@ -7,9 +7,9 @@ import { Col, Row } from 'react-bootstrap'
 import Input from '@main/components/Input/Input'
 import { getCurrentDate, getValueDateToForms } from '@main/utils/time'
 import CustomButton from '@main/components/Buttons/Button'
-import { BUY_BOOK_ACTIONS } from '../../reducer/buyBook.actions'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
 import SelectInput from '@main/components/SelectInput/SelectInput'
+import { BUY_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/buyBook.actions'
 
 const DrawerPurchaseFilterBook: React.FC<IDrawerPurchaseFilterBook> = ({
     state,

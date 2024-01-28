@@ -96,7 +96,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     const deletePurchaseActionHandler = async (id: number) => {
         try {
             await buySellBookRoutes.deletePurchase(id);
-            displayToastSuccessMessages('Compra eliminada con exito');
+            displayToastSuccessMessages('Compra anulada con éxito');
             displayModalDeleteHandler()
             dispatchPurchase({
                 type: BUY_BOOK_ACTIONS.FETCH_PURCHASES

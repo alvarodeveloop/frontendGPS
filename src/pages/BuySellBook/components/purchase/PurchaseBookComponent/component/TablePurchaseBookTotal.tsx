@@ -30,7 +30,7 @@ const TablePurchaseBookTotal: React.FC<ITablePurchaseBookTotalComponent> = ({sta
                     <tr>
                         <td>COMPRAS INTERNAS NO GRAVADAS</td>
                         <td>{state.graphicResults.total_without_iva}</td>
-                        <td>0</td>
+                        <td></td>
                     </tr>
                     <tr>
                         <td>COMPRAS INTERNAS GRAVADAS POR ALICUOTA GENERAL</td>

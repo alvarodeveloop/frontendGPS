@@ -1,3 +1,5 @@
+import { IInitalReducerSaleBook, ISaleBookActionReducer } from "@main/pages/BuySellBook/types/BuySellBook.dto";
+
 export interface IDrawerSaleFilterBook{
     toggleDrawer: () => void;
     state: IInitalReducerSaleBook;

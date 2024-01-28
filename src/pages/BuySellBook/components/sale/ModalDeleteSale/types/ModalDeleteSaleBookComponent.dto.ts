@@ -1,5 +1,7 @@
+import { IDeleteRecordPurchaseBook } from "@main/pages/BuySellBook/types/BuySellBook.dto";
+
 export interface IModalDeleteSaleBookComponent{
-    deleteRecord: IDeleteRecordSaleBook,
+    deleteRecord: IDeleteRecordPurchaseBook,
     deleteFunction : (id: number) => void,
     isOpenModal : boolean,
     onCloseModal: () => void ,

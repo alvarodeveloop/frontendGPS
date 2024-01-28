@@ -27,10 +27,9 @@ export const PurchaseAccordionMobileBookComponent: React.FC<IPurchaseAccordionMo
                             eventKey={`${index.toString()}-purchase`} 
                             key={`${index}-${purchase.nro_invoice_purchase}`}
                         >
-                            <Accordion.Header className='headerCompanyAccordion'>
-                                {purchase.nro_invoice_purchase} 
-                                -
-                                {purchase.nro_control} 
+                            <Accordion.Header className='headerPurchaseBuySellBookAccordion'>
+                                <span>Factura: {purchase.nro_invoice_purchase}</span>
+                                <span>Empresa: {purchase.razon_social}</span> 
                             </Accordion.Header>
                             <Accordion.Body className='accordionCompanyBody'>
                                 <Row>

@@ -1,4 +1,4 @@
-@import "../../../../../assets/css/Colors.scss";
+@import "../../../../../../assets/css/Colors.scss";
 
 .accordionPurchaseBookAnulated{
     >h2{
@@ -6,5 +6,17 @@
             background-color: $red-100 !important;
             font-size: 16px !important;
         }
+    }
+}
+
+.headerPurchaseBuySellBookAccordion > button > span{
+    width: 50%;
+    &:first-child{
+        text-align: left;
+    }
+
+    &:last-child{
+        text-align: right;
+        padding-right: 10px;
     }
 }

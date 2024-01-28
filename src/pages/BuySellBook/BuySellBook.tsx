@@ -13,6 +13,8 @@ import DrawerPurchaseFilterBook from "./components/purchase/DrawerPurchaseFilter
 import SaleBookComponent from "./components/sale/SaleBookComponent/SaleBookComponent";
 import { BookSaleReducerInitialState, SalePurchaseReducer } from "./reducer/sellBook.reducer";
 import { SELL_BOOK_ACTIONS } from "./reducer/sellBook.actions";
+import DrawerSaleBook from "./components/sale/DrawerSaleBook/DrawerSaleBook";
+import DrawerSalesFilterBook from "./components/sale/DrawerSalesFilterBook/DrawerSalesFilterBook";
 
 
 const BuySellBook = () => {
@@ -113,24 +115,28 @@ const BuySellBook = () => {
 
           >
             <Tab eventKey="compras" title="Compras">
-              <PurchaseBookComponent
-                dispatchPurchase={dispatchPurchase}
-                idPeriod={companySelector.currentCompany.idPeriod}
-                state={statePurchase}
-                toggleDrawer={toggleDrawerPurchase}
-                toggleDrawerFilterPurchase={toggleDrawerFilterPurchase}
-                editPurchase={editPurchase}
-              />
+              {activeKey === 'compras' && (
+                <PurchaseBookComponent
+                  dispatchPurchase={dispatchPurchase}
+                  idPeriod={companySelector.currentCompany.idPeriod}
+                  state={statePurchase}
+                  toggleDrawer={toggleDrawerPurchase}
+                  toggleDrawerFilterPurchase={toggleDrawerFilterPurchase}
+                  editPurchase={editPurchase}
+                />
+              )}
             </Tab>
             <Tab eventKey="ventas" title="Ventas">
-              <SaleBookComponent
-                editSale={editSale}
-                dispatchSale={dispatchSale}
-                idPeriod={companySelector.currentCompany.idPeriod}
-                state={stateSale}
-                toggleDrawer={toggleDrawerSale}
-                toggleDrawerFilterSale={toggleDrawerFilterSale}
-              />
+              {activeKey === 'ventas' && (
+                <SaleBookComponent
+                  editSale={editSale}
+                  dispatchSale={dispatchSale}
+                  idPeriod={companySelector.currentCompany.idPeriod}
+                  state={stateSale}
+                  toggleDrawer={toggleDrawerSale}
+                  toggleDrawerFilterSale={toggleDrawerFilterSale}
+                />
+              )}
             </Tab>
           </CustomTabs>
         </Col>
@@ -146,6 +152,19 @@ const BuySellBook = () => {
         toggleDrawer={toggleDrawerFilterPurchase}
         dispatchPurchase={dispatchPurchase}
         state={statePurchase}
+      />
+      <DrawerSaleBook 
+        dispatchSale={dispatchSale}
+        editSale={stateSale.editSaleRecord}
+        idPeriod={companySelector.currentCompany.idPeriod}
+        isOpen={stateSale.isOpenDrawerSale}
+        toggleDrawer={toggleDrawerSale}
+      />
+
+      <DrawerSalesFilterBook
+        dispatchSale={dispatchSale}
+        state={stateSale}
+        toggleDrawer={toggleDrawerFilterSale} 
       />
     </Container>
   )

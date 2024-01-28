@@ -5,10 +5,11 @@ import { RenderTooltip } from '@main/utils/tooltip'
 import CustomButton from '@main/components/Buttons/Button'
 import { PencilFill, XCircle } from 'react-bootstrap-icons'
 import { ITableSaleBookComponent } from './types/TableSaleBookComponent.dto'
-import './css/TablePurchaseBookComponent.scss'
+import './css/TableSaleBookComponent.scss'
 import { Col, Row } from 'react-bootstrap'
 import RenderExpansibleBottonPurchaseBook from '../../purchase/PurchaseBookComponent/component/RenderExpansibleBottonTable'
 import { RowExpansiblePurchaseBookComponent } from '../../purchase/PurchaseBookComponent/component/RowExpansiblePurchaseBookComponent'
+import { ISaleOperationsResult } from '@main/pages/BuySellBook/types/BuySellBook.dto'
 
 const theadOrdinaryTable = ['#','Fecha','Tipo','empresa','Factura','Nro Orden','Base','Iva','Total','']
 
@@ -28,6 +29,11 @@ const TableSalesBookComponent: React.FC<ITableSaleBookComponent> = ({
 
         setExpandedRows(newExpandedRows);
     };
+
+    const isAbleToDisplayHiddenRow = (sale: ISaleOperationsResult) => {
+        if(sale.islr_retained_buyer > 0 || sale.iva_retained_buyer > 0 || sale.exempt_sales > 0) return true
+        return false
+    }
     
     return (
         <Row className='g-0 d-none d-lg-flex'>
@@ -40,7 +46,7 @@ const TableSalesBookComponent: React.FC<ITableSaleBookComponent> = ({
                             <tr className={sale.type_transaction === "03-Reg" ? 'anulatePurchase' : ''} key={`${sale.nro_invoice_sale}-sale-${index}`}>
                                 <td className="tdFlex">
                                     <b>{index + 1}</b>
-                                    {sale.exempt_sales > 0 && (
+                                    {isAbleToDisplayHiddenRow(sale) && (
                                         <RenderExpansibleBottonPurchaseBook
                                             index={index}
                                             isOpen={expandedRows.includes(index)}
@@ -108,6 +114,8 @@ const TableSalesBookComponent: React.FC<ITableSaleBookComponent> = ({
                             >
                                 <td className="trExpansibleStyle"></td>
                                 <td className="trExpansibleStyle">Ventas Excentas: <b>{sale.exempt_sales}</b></td>
+                                <td className="trExpansibleStyle">Islr Retenido (Comprador): <b>{sale.islr_retained_buyer}</b></td>
+                                <td className="trExpansibleStyle">Iva Retenido (Comprador): <b>{sale.iva_retained_buyer}</b></td>
                                 <td colSpan={7} className="trExpansibleStyle"></td>
                             </RowExpansiblePurchaseBookComponent>
                         </React.Fragment>

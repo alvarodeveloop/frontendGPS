@@ -5,7 +5,6 @@ import buySellBookRoutes from "@main/api/routes/buySellBook.routes"
 import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from "@main/utils/generalConfigsToast"
 import { Col, Row } from "react-bootstrap"
 import CustomButton from "@main/components/Buttons/Button"
-import { CurrencyDollar } from "react-bootstrap-icons"
 import './css/SaleBookDesktopComponents.scss'
 import { ISaleBookDesktopComponent } from "./types/SaleBookComponent.dto"
 import CustomPagination from "@main/components/Pagination/CustomPagination"
@@ -93,7 +92,7 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
     const deleteSaleActionHandler = async (id: number) => {
         try {
             await buySellBookRoutes.deleteSales(id);
-            displayToastSuccessMessages('Compra eliminada con exito');
+            displayToastSuccessMessages('Venta anulada con éxito');
             displayModalDeleteHandler()
             dispatchSale({
                 type: SELL_BOOK_ACTIONS.FETCH_SALES
@@ -141,7 +140,7 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
                     <CustomButton
                         size="sm"
                         color='main'
-                        text={<span>Crear nueva Venta <CurrencyDollar /></span>}
+                        text={<span>Crear nueva Venta</span>}
                         type='button'
                         block
                         onClick={toggleDrawer} 

@@ -1,4 +1,4 @@
-import { IFormPurchaseBook } from "../components/PurchaseFormComponent/types/PurchaseBookFormComponent.dto";
+import { IFormPurchaseBook } from "../components/purchase/PurchaseFormComponent/types/PurchaseBookFormComponent.dto";
 import { IFormSaleBook } from "../components/sale/SaleFormComponent/types/SaleBookFormComponent.dto";
 import { BUY_BOOK_ACTIONS } from "../reducer/buyBook.actions";
 import { SELL_BOOK_ACTIONS } from "../reducer/sellBook.actions";

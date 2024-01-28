@@ -2,14 +2,14 @@ import CustomButton from '@main/components/Buttons/Button'
 import React from 'react'
 import { Accordion, Col, Row } from 'react-bootstrap'
 import { PencilFill, XCircle } from 'react-bootstrap-icons'
-import { IPurchaseAccordionMobileBookComponent } from './types/SaleAccordionMobileBookComponent.dto'
+import { ISaleAccordionMobileBookComponent } from './types/SaleAccordionMobileBookComponent.dto'
 import { getValueDateToDisplay } from '@main/utils/time'
 import './css/SaleAccordionMobileBookComponent.scss';
 
-export const SaleAccordionMobileBookComponent: React.FC<IPurchaseAccordionMobileBookComponent> = ({
-    editPurchase,
+export const SaleAccordionMobileBookComponent: React.FC<ISaleAccordionMobileBookComponent> = ({
+    editSale,
     state,
-    deletePurchaseHandler
+    deleteSaleHandler
 }) => {
 
     const getAccordionClass = (typeTransaction: string) => {
@@ -20,53 +20,62 @@ export const SaleAccordionMobileBookComponent: React.FC<IPurchaseAccordionMobile
     return (
         <Row className='justify-content-center mt-4 d-flex d-lg-none'>
             <Col xs={12}>
-                <Accordion defaultActiveKey="0-purchase">
-                    {state.purchases.map((purchase, index: number) => (
+                <Accordion defaultActiveKey="0-sale">
+                    {state.sales.map((sale, index: number) => (
                         <Accordion.Item 
-                            className={getAccordionClass(purchase.type_transaction)} 
-                            eventKey={`${index.toString()}-purchase`} 
-                            key={`${index}-${purchase.nro_invoice_purchase}`}
+                            className={getAccordionClass(sale.type_transaction)} 
+                            eventKey={`${index.toString()}-sale`} 
+                            key={`${index}-${sale.nro_invoice_sale}`}
                         >
-                            <Accordion.Header className='headerCompanyAccordion'>
-                                {purchase.nro_invoice_purchase} 
-                                -
-                                {purchase.nro_control} 
+                            <Accordion.Header className='headerSaleBuySellBookAccordion'>
+                                <span className='separateHeaderTextSaleInvoiceMobile'>Factura: {sale.nro_invoice_sale}</span> 
+                                <span>Empresa: {sale.razon_social}</span>
                             </Accordion.Header>
                             <Accordion.Body className='accordionCompanyBody'>
                                 <Row>
                                     <Col className='text-center'>
                                         <p className='labelInfoAccordion'>Fecha</p>
-                                        {getValueDateToDisplay(purchase.invoice_date)}
+                                        {getValueDateToDisplay(sale.invoice_date)}
                                     </Col>
                                     <Col className='text-center'>
                                         <p className='labelInfoAccordion'>Tipo Transacción</p>
-                                        {purchase.type_transaction}
+                                        {sale.type_transaction}
                                     </Col>
                                 </Row>
                                 <Row className='mt-4'>
                                     <Col className='text-center' xs={6}>
-                                        <p className='labelInfoAccordion'>Empresa</p>
-                                        {purchase.razon_social} - {purchase.nro_rif}
+                                        <p className='labelInfoAccordion'>Nro Rif</p>
+                                        {sale.nro_rif}
+                                    </Col>
+                                </Row>
+                                <Row className='mt-4'>
+                                    <Col className='text-center'>
+                                        <p className='labelInfoAccordion'>Islr retenido (Comprador)</p>
+                                        {sale.islr_retained_buyer}
+                                    </Col>
+                                    <Col className='text-center'>
+                                        <p className='labelInfoAccordion'>Iva retenido (Comprador)</p>
+                                        {sale.iva_retained_buyer}
                                     </Col>
                                 </Row>
                                 <Row className='mt-4'>
                                     <Col className='text-center'>
                                         <p className='labelInfoAccordion'>Base</p>
-                                        {purchase.base}
+                                        {sale.base}
                                     </Col>
                                     <Col className='text-center'>
                                         <p className='labelInfoAccordion'>Iva - Alicuota</p>
-                                        {purchase.tax_iva} - {purchase.alicuota}%
+                                        {sale.tax_iva} - {sale.alicuota}%
                                     </Col>
                                 </Row>
                                 <Row className='mt-4'>
                                     <Col className='text-center'>
-                                        <p className='labelInfoAccordion'>Total sin derecho Iva</p>
-                                        {purchase.purchases_without_credits_right}
+                                        <p className='labelInfoAccordion'>Ventas excentas</p>
+                                        {sale.exempt_sales}
                                     </Col>
                                     <Col className='text-center'>
                                         <p className='labelInfoAccordion'>Total con Iva</p>
-                                        {purchase.total_purchases_with_iva}
+                                        {sale.total_sales_with_iva}
                                     </Col>
                                 </Row>
                                 <Row className='mt-4 justify-content-center'>
@@ -75,7 +84,7 @@ export const SaleAccordionMobileBookComponent: React.FC<IPurchaseAccordionMobile
                                             type='button'
                                             color='secondary'
                                             text={<span>Editar <PencilFill /></span>}
-                                            onClick={() => editPurchase(purchase)}
+                                            onClick={() => editSale(sale)}
                                             block
                                         />
                                     </Col>
@@ -84,9 +93,9 @@ export const SaleAccordionMobileBookComponent: React.FC<IPurchaseAccordionMobile
                                             type='button'
                                             color='red'
                                             text={<span>Eliminar <XCircle /></span>}
-                                            onClick={() => deletePurchaseHandler({
-                                                id: purchase.id,
-                                                nroInvoice: purchase.nro_invoice_purchase
+                                            onClick={() => deleteSaleHandler({
+                                                id: sale.id,
+                                                nroInvoice: sale.nro_invoice_sale
                                             })}
                                             block
                                         />

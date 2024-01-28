@@ -14,7 +14,7 @@ const DrawerSaleBook: React.FC<IDrawerSaleBook> = ({
   return (
     <CustomDrawer
       isOpen={isOpen}
-      title='Registro de Compras'
+      title='Registro de Ventas'
       toggleDrawer={toggleDrawer}
     >
         <SaleBookFormComponent 

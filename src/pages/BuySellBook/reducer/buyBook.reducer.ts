@@ -1,4 +1,5 @@
-import { IFormPurchaseBook } from "../components/PurchaseFormComponent/types/PurchaseBookFormComponent.dto";
+
+import { IFormPurchaseBook } from "../components/purchase/PurchaseFormComponent/types/PurchaseBookFormComponent.dto";
 import { ICustomFiltersPurchaseBook, IDeleteRecordPurchaseBook, IInitalReducerPurchaseBook, IPurchaseBookActionReducer } from "../types/BuySellBook.dto";
 import { BUY_BOOK_ACTIONS } from "./buyBook.actions";
 

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Col, Row, Table } from 'react-bootstrap'
-import './css/TableSaleBookTotal.scss';
+import '../../../purchase/PurchaseBookComponent/component/css/TablePurchaseBookTotal.scss';
 import { ITableSaleBookTotalComponent } from '../types/SaleBookComponent.dto';
 
 const TableSaleBookTotal: React.FC<ITableSaleBookTotalComponent> = ({state}) => {
@@ -30,7 +30,7 @@ const TableSaleBookTotal: React.FC<ITableSaleBookTotalComponent> = ({state}) => 
                     <tr>
                         <td>VENTAS INTERNAS NO GRAVADAS</td>
                         <td>{state.graphicResults.total_without_iva}</td>
-                        <td>0</td>
+                        <td></td>
                     </tr>
                     <tr>
                         <td>GENERAL</td>

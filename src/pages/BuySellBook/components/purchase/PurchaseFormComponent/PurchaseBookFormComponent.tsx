@@ -9,8 +9,8 @@ import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContad
 import CustomButton from '@main/components/Buttons/Button'
 import { formatNumbersWithDecimas } from '@main/utils/numbers'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
-import { BUY_BOOK_ACTIONS } from '../../reducer/buyBook.actions'
 import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
+import { BUY_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/buyBook.actions'
 
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     toggleDrawer,

@@ -2,26 +2,26 @@ import React, { useMemo } from 'react'
 import 'react-modern-drawer/dist/index.css'
 import CustomDrawer from '@main/components/Drawer/CustomDrawer'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { IDrawerPurchaseFilterBook, IDrawerPurchaseFilterFormBook } from './types/DrawerSalesFilterBook.dto'
+import { IDrawerSaleFilterBook,IDrawerSaleFilterFormBook } from './types/DrawerSalesFilterBook.dto'
 import { Col, Row } from 'react-bootstrap'
 import Input from '@main/components/Input/Input'
 import { getCurrentDate, getValueDateToForms } from '@main/utils/time'
 import CustomButton from '@main/components/Buttons/Button'
-import { BUY_BOOK_ACTIONS } from '../../reducer/buyBook.actions'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
 import SelectInput from '@main/components/SelectInput/SelectInput'
+import { SELL_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/sellBook.actions'
 
-const DrawerSalesFilterBook: React.FC<IDrawerPurchaseFilterBook> = ({
+const DrawerSalesFilterBook: React.FC<IDrawerSaleFilterBook> = ({
     state,
     toggleDrawer,
-    dispatchPurchase
+    dispatchSale
 }) => {
 
     const currentDate = useMemo(() => {
         return getCurrentDate();
     },[]);
 
-    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset} = useForm<IDrawerPurchaseFilterFormBook>({
+    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset} = useForm<IDrawerSaleFilterFormBook>({
         mode: 'onBlur',
         defaultValues: {
             fromDate: state.customFilters.fromDate,
@@ -32,9 +32,9 @@ const DrawerSalesFilterBook: React.FC<IDrawerPurchaseFilterBook> = ({
         }
     })
 
-    const onSubmitHandler : SubmitHandler<IDrawerPurchaseFilterFormBook> = async data => {
-        dispatchPurchase({
-            type: BUY_BOOK_ACTIONS.APPLY_FILTER_PURCHASE,
+    const onSubmitHandler : SubmitHandler<IDrawerSaleFilterFormBook> = async data => {
+        dispatchSale({
+            type: SELL_BOOK_ACTIONS.APPLY_FILTER_SALES,
             payload: {
                 customFilters: {
                     ...state.customFilters,
@@ -50,15 +50,15 @@ const DrawerSalesFilterBook: React.FC<IDrawerPurchaseFilterBook> = ({
 
     const customToggleDrawer = () => {
         reset()
-        dispatchPurchase({
-            type: BUY_BOOK_ACTIONS.CLEAR_DRAWER_FILTER_PURCHASE
+        dispatchSale({
+            type: SELL_BOOK_ACTIONS.CLEAR_DRAWER_FILTER_SALES
         })
     }
 
     return (
         <CustomDrawer
-        isOpen={state.isOpenDrawerFilterPurchase}
-        title='Filtro de Compras'
+        isOpen={state.isOpenDrawerFilterSale}
+        title='Filtro de Ventas'
         toggleDrawer={toggleDrawer}
         >
             <form onSubmit={handleSubmit(onSubmitHandler)}>
@@ -101,8 +101,7 @@ const DrawerSalesFilterBook: React.FC<IDrawerPurchaseFilterBook> = ({
                             label='Nro de Factura'
                             name='nroInvoice'
                             register={register}
-                            type='string'
-                            minLength={3}
+                            type='number'
                         />
                     </Col>
                 </Row>

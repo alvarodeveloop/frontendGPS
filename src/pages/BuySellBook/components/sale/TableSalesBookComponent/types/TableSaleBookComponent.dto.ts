@@ -1,7 +1,7 @@
-import { IDeleteRecordSaleBook, IInitalReducerSaleBook, ISaleOperationsResult } from "@main/pages/BuySellBook/types/BuySellBook.dto";
+import { IDeleteRecordPurchaseBook, IInitalReducerSaleBook, ISaleOperationsResult } from "@main/pages/BuySellBook/types/BuySellBook.dto";
 
 export interface ITableSaleBookComponent{
     state: IInitalReducerSaleBook;
     editSale: (param : ISaleOperationsResult) => void; 
-    deleteSaleHandler: (record: IDeleteRecordSaleBook) => void
+    deleteSaleHandler: (record: IDeleteRecordPurchaseBook) => void
 }
