@@ -40,7 +40,7 @@ export const BookSaleReducerInitialState: IInitalReducerSaleBook = {
     sales: [],
     isOpenDrawerSale: false,
     isOpenDrawerFilterSale: false,
-    shouldFetchSales: true,
+    shouldFetchSales: false,
     editSaleRecord: initialEditSaleRecord,
     customFilters: initialCustomFiltersPurchaseBook,
     totalSales: 0,
@@ -63,7 +63,7 @@ export const SalePurchaseReducer =  (state: IInitalReducerSaleBook,action: ISale
                 ...state, 
                 isLoading: true, 
                 isOpenDrawerSale: false, 
-                shouldFetchSales: !state.shouldFetchSales,
+                shouldFetchSales: true,
                 customFilters: {
                     ...state.customFilters,
                     offset: 1,
@@ -78,6 +78,7 @@ export const SalePurchaseReducer =  (state: IInitalReducerSaleBook,action: ISale
                 totalSales: parsePayload.totalSales ?? state.totalSales,
                 graphicResults: parsePayload.graphicResults ?? state.graphicResults,
                 deleteRecord: InitialDeleteRecord,
+                shouldFetchSales: false
             }
         case SELL_BOOK_ACTIONS.OPEN_DRAWER_SALES:
             if(state.isOpenDrawerSale) {
@@ -101,6 +102,7 @@ export const SalePurchaseReducer =  (state: IInitalReducerSaleBook,action: ISale
                 ...state, 
                 isOpenDrawerFilterSale: !state.isOpenDrawerFilterSale,
                 customFilters: initialCustomFiltersPurchaseBook,
+                shouldFetchSales: true
             } 
         case SELL_BOOK_ACTIONS.APPLY_FILTER_SALES:
             return {
@@ -113,7 +115,8 @@ export const SalePurchaseReducer =  (state: IInitalReducerSaleBook,action: ISale
                     nroInvoice: parsePayload.customFilters.nroInvoice,
                     toDate: parsePayload.customFilters.toDate,
                     type_transaction: parsePayload.customFilters.type_transaction
-                }
+                },
+                shouldFetchSales: true
             } 
         case SELL_BOOK_ACTIONS.EDIT_SALES:
             return {
@@ -129,9 +132,8 @@ export const SalePurchaseReducer =  (state: IInitalReducerSaleBook,action: ISale
                     offset: parsePayload.customFilters.offset,
                     isFullFetched: 0
                 }, 
-                shouldFetchSales: !state.shouldFetchSales
+                shouldFetchSales: true
             }
-
         case SELL_BOOK_ACTIONS.DELETE_SALES_RECORD:
             return {
                 ...state, 

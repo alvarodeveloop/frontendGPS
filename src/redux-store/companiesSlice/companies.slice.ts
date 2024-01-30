@@ -74,21 +74,15 @@ export const {
 
 const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
 
-    const commonKey = 'currentCompany';
-    const getCurrentCompanyStorage = localStorage.getItem(commonKey);
-    
-    if(getCurrentCompanyStorage) return JSON.parse(getCurrentCompanyStorage);
-
     if(companies.length > 0){
         const currentCompanyToStorage = {
             idPeriod: companies[0].periods[0].id,
             razon_social: companies[0].razon_social,
             period: companies[0].periods[0].period
-        }
-        localStorage.setItem(commonKey, JSON.stringify(currentCompanyToStorage));
+        };
+        localStorage.setItem(import.meta.env.VITE_ID_PERIOD_COMPANY,companies[0].periods[0].id.toString());
         return currentCompanyToStorage;
     }
-
     return initialCurrentCompanyState
 }
 

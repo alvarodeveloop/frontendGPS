@@ -1,4 +1,3 @@
-/* eslint-disable no-debugger */
 import React, { useCallback, useEffect, useState } from "react"
 import LoadingComponent from "@main/components/Loading/LoadingComponent"
 import buySellBookRoutes from "@main/api/routes/buySellBook.routes"
@@ -33,17 +32,17 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
 
     const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
 
-    const fetchData = useCallback(async (idPeriod: number) => {
+    const fetchData = useCallback(async () => {
         try {
-
+        
             const result = await buySellBookRoutes.getPurchases(idPeriod, state.customFilters);
             let sumGraphics = undefined;
-            
-
+        
             if(state.customFilters.isFullFetched){
                 const totalSumGraphics = await buySellBookRoutes.getSumTotalPurchase(idPeriod,state.customFilters);
                 sumGraphics = totalSumGraphics.data
             }
+
             dispatchPurchase({
                 type: BUY_BOOK_ACTIONS.FETCHED_PURCHASES,
                 payload: {
@@ -51,7 +50,11 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                     purchases: result.data.purchases,
                     shouldFetchPurchases: false,
                     totalPurchases: result.data.total,
-                    graphicResults: sumGraphics
+                    graphicResults: sumGraphics,
+                    customFilters: {
+                        ...state.customFilters,
+                        offset: APPLY_FULL_CHANGE ? 1 : state.customFilters.offset
+                    }
                 }
             })
         } catch (error) {
@@ -59,12 +62,29 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         }finally{
             localStorage.removeItem(APPLY_FULL_CHANGE);
         }
-    },[dispatchPurchase, state.customFilters]);
+    },[dispatchPurchase, state.customFilters, idPeriod]);
+    
 
     useEffect(() => {
-        
-        fetchData(idPeriod);
-    },[state.shouldFetchPurchases, fetchData,idPeriod])
+        dispatchPurchase({
+            type: BUY_BOOK_ACTIONS.FETCH_PURCHASES
+        })
+    },[dispatchPurchase]);
+
+    useEffect(() => {
+        if(state.shouldFetchPurchases){
+            fetchData();
+        }
+    },[state.shouldFetchPurchases, fetchData])
+
+    useEffect(() =>{
+        const currentIdPeriod = localStorage.getItem(import.meta.env.VITE_ID_PERIOD_COMPANY_KEY) as string;    
+        if(idPeriod !== +currentIdPeriod){
+            dispatchPurchase({
+                type: BUY_BOOK_ACTIONS.FETCH_PURCHASES
+            });
+        }
+    },[dispatchPurchase,idPeriod])
 
     const handleChangePagination = (offset: number) => {
             dispatchPurchase({

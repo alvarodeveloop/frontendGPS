@@ -1,4 +1,3 @@
-/* eslint-disable no-debugger */
 import React, { useCallback, useEffect, useState } from "react"
 import LoadingComponent from "@main/components/Loading/LoadingComponent"
 import buySellBookRoutes from "@main/api/routes/buySellBook.routes"
@@ -31,12 +30,10 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
 
     const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
 
-    const fetchData = useCallback(async (idPeriod: number) => {
+    const fetchData = useCallback(async () => {
         try {
-
             const result = await buySellBookRoutes.getSales(idPeriod, state.customFilters);
             let sumGraphics = undefined;
-            
 
             if(state.customFilters.isFullFetched){
                 const totalSumGraphics = await buySellBookRoutes.getSumTotalSales(idPeriod,state.customFilters);
@@ -55,12 +52,28 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
         } catch (error) {
             displayToastErrorMessages('Ha ocurrido un error buscando las ventas, contacte con el administrador');
         }
-    },[dispatchSale, state.customFilters]);
+    },[dispatchSale,state.customFilters,idPeriod]);
 
     useEffect(() => {
-        
-        fetchData(idPeriod);
-    },[state.shouldFetchSales, fetchData,idPeriod])
+        dispatchSale({
+                type: SELL_BOOK_ACTIONS.FETCH_SALES
+        })
+    },[dispatchSale]);
+
+    useEffect(() => {
+        if(state.shouldFetchSales){
+            fetchData();
+        }
+    },[state.shouldFetchSales, fetchData])
+
+    useEffect(() => {
+        const currentPeriod = localStorage.getItem(import.meta.env.VITE_ID_PERIOD_COMPANY_KEY) as string;
+        if(idPeriod !== +currentPeriod){
+            dispatchSale({
+                type: SELL_BOOK_ACTIONS.FETCH_SALES
+            })
+        }
+    },[idPeriod,dispatchSale])
 
     const handleChangePagination = (offset: number) => {
             dispatchSale({
@@ -73,6 +86,7 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
                 }
             })
     }
+
 
     const displayModalDeleteHandler = () => {
         setIsOpenModal(!isOpenModal);

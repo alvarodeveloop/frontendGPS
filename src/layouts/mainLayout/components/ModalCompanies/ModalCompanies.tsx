@@ -2,6 +2,8 @@ import React, { ChangeEvent, useMemo, useState } from 'react'
 import { Col, Form, Modal, Row } from 'react-bootstrap'
 import { IModalCompanies } from './types/ModalCompanies.dto';
 import CustomButton from '@main/components/Buttons/Button';
+import { setCurrentCompanyFC } from '@main/redux-store/companiesSlice/companies.slice';
+import { AppDispatch, useAppDispatch } from '@main/redux-store/appStore';
 
 const ModalCompanies: React.FC<IModalCompanies> = ({
     companies,
@@ -9,6 +11,8 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
     toggleModalCompanies,
     currentCompany
 }) => {
+
+    const dispatch: AppDispatch = useAppDispatch();
 
     const [selectedCompany, setSelectedCompany] = useState<string>(currentCompany.razon_social);
     const [selectedPeriod, setSelectedPeriod] = useState<number>(currentCompany.idPeriod);
@@ -21,7 +25,7 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
 
         return periods;
 
-    },[companies,selectedCompany])
+    },[companies,selectedCompany,currentCompany.razon_social])
 
     const companiesChangeHandler = (e: ChangeEvent<HTMLSelectElement>) => {
         setSelectedCompany(e.target.value);
@@ -32,20 +36,22 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
     }
 
     const isAbleToApplyChanges = useMemo(() => {
-      return !!(selectedCompany === currentCompany.razon_social) && (+selectedPeriod === +currentCompany.idPeriod);
+      return selectedCompany === currentCompany.razon_social && +selectedPeriod === +currentCompany.idPeriod;
     },[selectedCompany,selectedPeriod,currentCompany])
 
     const applyChangesHandler = () => {
       const currentPeriod = currentPeriods?.find(period => period.id === selectedPeriod);
       if(currentPeriod){
-        
-        const currentPeriodSelected = JSON.stringify({
-          idPeriod: selectedPeriod,
-          razon_social: selectedCompany,
-          period:  currentPeriod.period
-        })
-        localStorage.setItem('currentCompany',currentPeriodSelected);
-        window.location.reload();
+        dispatch(setCurrentCompanyFC(
+          selectedCompany,
+          selectedPeriod,
+          currentPeriod.period
+        ));
+        setTimeout(() =>{
+          localStorage.setItem(import.meta.env.VITE_ID_PERIOD_COMPANY_KEY,selectedPeriod.toString());
+        },500)
+
+        toggleModalCompanies()
       }
     }
 

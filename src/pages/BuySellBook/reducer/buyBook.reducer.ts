@@ -39,7 +39,7 @@ export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
     purchases: [],
     isOpenDrawePurchase: false,
     isOpenDrawerFilterPurchase: false,
-    shouldFetchPurchases: true,
+    shouldFetchPurchases: false,
     editPurchaseRecord: initialEditPurchaseRecord,
     customFilters: initialCustomFiltersPurchaseBook,
     totalPurchases: 0,
@@ -62,7 +62,7 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
                 ...state, 
                 isLoading: true, 
                 isOpenDrawePurchase: false, 
-                shouldFetchPurchases: !state.shouldFetchPurchases,
+                shouldFetchPurchases: true,
                 customFilters: {
                     ...state.customFilters,
                     offset: 1,
@@ -77,6 +77,7 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
                 totalPurchases: parsePayload.totalPurchases ?? state.totalPurchases,
                 graphicResults: parsePayload.graphicResults ?? state.graphicResults,
                 deleteRecord: InitialDeleteRecord,
+                shouldFetchPurchases: !state.shouldFetchPurchases
             }
         case BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE:
             if(state.isOpenDrawePurchase) {
@@ -100,6 +101,7 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
                 ...state, 
                 isOpenDrawerFilterPurchase: !state.isOpenDrawerFilterPurchase,
                 customFilters: initialCustomFiltersPurchaseBook,
+                shouldFetchPurchases: !state.shouldFetchPurchases
             } 
         case BUY_BOOK_ACTIONS.APPLY_FILTER_PURCHASE:
             return {
@@ -112,7 +114,8 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
                     nroInvoice: parsePayload.customFilters.nroInvoice,
                     toDate: parsePayload.customFilters.toDate,
                     type_transaction: parsePayload.customFilters.type_transaction
-                }
+                },
+                shouldFetchPurchases: !state.shouldFetchPurchases,
             } 
         case BUY_BOOK_ACTIONS.EDIT_PURCHASE:
             return {
