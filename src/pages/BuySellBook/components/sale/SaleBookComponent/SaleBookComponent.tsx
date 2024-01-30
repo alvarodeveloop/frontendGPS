@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react"
+import React, { useCallback, useEffect, useRef, useState } from "react"
 import LoadingComponent from "@main/components/Loading/LoadingComponent"
 import buySellBookRoutes from "@main/api/routes/buySellBook.routes"
 import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from "@main/utils/generalConfigsToast"
@@ -29,6 +29,8 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
 }) => {
 
     const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
+    
+    const idPeriodRef = useRef(idPeriod);
 
     const fetchData = useCallback(async () => {
         try {
@@ -56,7 +58,7 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
 
     useEffect(() => {
         dispatchSale({
-                type: SELL_BOOK_ACTIONS.FETCH_SALES
+            type: SELL_BOOK_ACTIONS.FETCH_SALES
         })
     },[dispatchSale]);
 
@@ -67,11 +69,11 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
     },[state.shouldFetchSales, fetchData])
 
     useEffect(() => {
-        const currentPeriod = localStorage.getItem(import.meta.env.VITE_ID_PERIOD_COMPANY_KEY) as string;
-        if(idPeriod !== +currentPeriod){
+        if(idPeriod !== idPeriodRef.current){
             dispatchSale({
                 type: SELL_BOOK_ACTIONS.FETCH_SALES
             })
+            idPeriodRef.current = idPeriod
         }
     },[idPeriod,dispatchSale])
 

@@ -80,7 +80,6 @@ const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
             razon_social: companies[0].razon_social,
             period: companies[0].periods[0].period
         };
-        localStorage.setItem(import.meta.env.VITE_ID_PERIOD_COMPANY,companies[0].periods[0].id.toString());
         return currentCompanyToStorage;
     }
     return initialCurrentCompanyState

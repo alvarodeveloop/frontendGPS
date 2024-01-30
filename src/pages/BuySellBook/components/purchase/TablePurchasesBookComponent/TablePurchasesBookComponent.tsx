@@ -108,7 +108,7 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
                             >
                                 <td className="trExpansibleStyle"></td>
                                 <td className="trExpansibleStyle">Compras Excentas de Iva: <b>{purchase.purchases_without_credits_right}</b></td>
-                                <td colSpan={7} className="trExpansibleStyle"></td>
+                                <td colSpan={8} className="trExpansibleStyle"></td>
                             </RowExpansiblePurchaseBookComponent>
                         </React.Fragment>
                     ))}

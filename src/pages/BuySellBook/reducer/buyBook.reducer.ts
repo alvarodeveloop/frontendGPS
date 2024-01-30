@@ -35,7 +35,7 @@ const InitialDeleteRecord : IDeleteRecordPurchaseBook = {
 }
 
 export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
-    isLoading: true,
+    isLoading: false,
     purchases: [],
     isOpenDrawePurchase: false,
     isOpenDrawerFilterPurchase: false,

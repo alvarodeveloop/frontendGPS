@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react"
+import React, { useCallback, useEffect, useRef, useState } from "react"
 import LoadingComponent from "@main/components/Loading/LoadingComponent"
 import buySellBookRoutes from "@main/api/routes/buySellBook.routes"
 import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from "@main/utils/generalConfigsToast"
@@ -31,6 +31,8 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
 }) => {
 
     const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
+    
+    const idPeriodRef = useRef(idPeriod);
 
     const fetchData = useCallback(async () => {
         try {
@@ -78,11 +80,12 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     },[state.shouldFetchPurchases, fetchData])
 
     useEffect(() =>{
-        const currentIdPeriod = localStorage.getItem(import.meta.env.VITE_ID_PERIOD_COMPANY_KEY) as string;    
-        if(idPeriod !== +currentIdPeriod){
+
+        if(idPeriod !== idPeriodRef.current){
             dispatchPurchase({
                 type: BUY_BOOK_ACTIONS.FETCH_PURCHASES
             });
+            idPeriodRef.current = idPeriod;
         }
     },[dispatchPurchase,idPeriod])
 
