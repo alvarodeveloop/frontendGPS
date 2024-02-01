@@ -52,15 +52,11 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                     purchases: result.data.purchases,
                     shouldFetchPurchases: false,
                     totalPurchases: result.data.total,
-                    graphicResults: sumGraphics,
-                    customFilters: {
-                        ...state.customFilters,
-                        offset: APPLY_FULL_CHANGE ? 1 : state.customFilters.offset
-                    }
+                    graphicResults: sumGraphics
                 }
             })
         } catch (error) {
-            displayToastErrorMessages('Ha ocurrido un error buscando las compras, contacte con el administrador');
+            displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE);
         }finally{
             localStorage.removeItem(APPLY_FULL_CHANGE);
         }

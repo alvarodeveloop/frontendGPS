@@ -5,7 +5,7 @@ import AccessValidation from "@main/layouts/mainLayout/components/AccessValidati
 import Configuracion from "@main/pages/Configuracion/Configuracion";
 import Companies from "@main/pages/Companies/Companies";
 import BuySellBook from "@main/pages/BuySellBook/BuySellBook";
-import { BuySellBookZ } from "@main/pages/BuySellBookZ/BuySellBookZ";
+import { ReportZ } from "@main/pages/ReportZ/ReportZ";
 
 const PRIVATE_ROUTES : RouteObject[] =  [
     {
@@ -31,7 +31,7 @@ const PRIVATE_ROUTES : RouteObject[] =  [
                     element: <BuySellBook />,
                     path: 'compra_venta'
                 },{
-                    element: <BuySellBookZ />,
+                    element: <ReportZ />,
                     path: 'compra_venta_z'
                 }]
             }
