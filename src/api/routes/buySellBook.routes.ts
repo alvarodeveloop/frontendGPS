@@ -5,13 +5,13 @@ import { IFormSaleBook } from "@main/pages/BuySellBook/components/sale/SaleFormC
 import { IFormPurchaseBook } from "@main/pages/BuySellBook/components/purchase/PurchaseFormComponent/types/PurchaseBookFormComponent.dto";
 
 export default {
-    getPurchases: (idPeriod: number, customFilters: ICustomFiltersPurchaseBook) => {
+    getPurchases: (customFilters: ICustomFiltersPurchaseBook) => {
         const copyFilters: ICustomFiltersPurchaseBook = JSON.parse(JSON.stringify(customFilters));
         const buildParams = buildQueryParams(copyFilters);
-        return AxiosInstance.get<GetPurchaseOperationsResult>(`buySellBook/getPurchases/${idPeriod}?${buildParams}`);
+        return AxiosInstance.get<GetPurchaseOperationsResult>(`buySellBook/getPurchases?${buildParams}`);
     },
-    storePurchase: (idPeriod: number, body: IFormPurchaseBook) => {
-        return AxiosInstance.post(`buySellBook/${idPeriod}`,body);
+    storePurchase: (body: IFormPurchaseBook) => {
+        return AxiosInstance.post(`buySellBook`,body);
     },
 
     updatePurchase: (id: number, body: IFormPurchaseBook) => {
@@ -22,18 +22,18 @@ export default {
         return AxiosInstance.delete(`buySellBook/${id}`);
     },
 
-    getSumTotalPurchase: (id: number, customFilters: ICustomFiltersPurchaseBook) => {
+    getSumTotalPurchase: (customFilters: ICustomFiltersPurchaseBook) => {
         const buildParams = buildQueryParams(customFilters);
-        return AxiosInstance.get<ITotalSUmPurchaseBook>(`buySellBook/getPurchases/totalSumados/${id}?${buildParams}`);
+        return AxiosInstance.get<ITotalSUmPurchaseBook>(`buySellBook/getPurchases/totalSumados?${buildParams}`);
     },
 
-    getSales: (idPeriod: number, customFilters: ICustomFiltersPurchaseBook) => {
+    getSales: (customFilters: ICustomFiltersPurchaseBook) => {
         const copyFilters: ICustomFiltersPurchaseBook = JSON.parse(JSON.stringify(customFilters));
         const buildParams = buildQueryParams(copyFilters);
-        return AxiosInstance.get<GetSaleOperationsResult>(`buySellBook/getSales/${idPeriod}?${buildParams}`);
+        return AxiosInstance.get<GetSaleOperationsResult>(`buySellBook/getSales?${buildParams}`);
     },
-    storeSales: (idPeriod: number, body: IFormSaleBook) => {
-        return AxiosInstance.post(`buySellBook/sales/${idPeriod}`,body);
+    storeSales: (body: IFormSaleBook) => {
+        return AxiosInstance.post(`buySellBook/sales`,body);
     },
 
     updateSales: (id: number, body: IFormSaleBook) => {
@@ -44,8 +44,8 @@ export default {
         return AxiosInstance.delete(`buySellBook/sales/${id}`);
     },
 
-    getSumTotalSales: (id: number, customFilters: ICustomFiltersPurchaseBook) => {
+    getSumTotalSales: (customFilters: ICustomFiltersPurchaseBook) => {
         const buildParams = buildQueryParams(customFilters);
-        return AxiosInstance.get<ITotalSUmPurchaseBook>(`buySellBook/getSales/totalSumados/${id}?${buildParams}`);
+        return AxiosInstance.get<ITotalSUmPurchaseBook>(`buySellBook/getSales/totalSumados?${buildParams}`);
     },
 }

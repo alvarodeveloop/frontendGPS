@@ -11,10 +11,10 @@ const PurchaseReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod
 
     const fetchData = useCallback(async () => {
         try {
-            const result = await reportZRoutes.getPurchases(idPeriod,state.customFilters);
+            const result = await reportZRoutes.getPurchases(state.customFilters);
 
             if(state.customFilters.isFullFetched){
-                const totalSumGraphics = await reportZRoutes.getSumPurchases(idPeriod,state.customFilters);
+                const totalSumGraphics = await reportZRoutes.getSumPurchases(state.customFilters);
                 console.log(totalSumGraphics);
             }
 
@@ -30,7 +30,7 @@ const PurchaseReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod
         } catch (error) {
             displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE);
         }
-    },[idPeriod,state.customFilters])
+    },[state.customFilters])
     
     useEffect(() => {
         if(state.shouldFetchPurchases){

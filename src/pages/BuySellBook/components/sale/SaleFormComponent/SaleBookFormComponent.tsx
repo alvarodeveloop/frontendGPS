@@ -16,7 +16,6 @@ import CustomTabs from '@main/components/Tabs/CustomTabs'
 const SaleBookFormComponent: React.FC<ISaleBookFormComponet> = ({
     toggleDrawer,
     isOpenDrawer,
-    idPeriod,
     dispatchSale,
     editSale
 }) => {
@@ -73,7 +72,7 @@ const SaleBookFormComponent: React.FC<ISaleBookFormComponet> = ({
                 wordOperation = 'modificada';
                 await buySellBookRoutes.updateSales(Number(editSale.id),data);
             }else{
-                await buySellBookRoutes.storeSales(idPeriod,data);
+                await buySellBookRoutes.storeSales(data);
             }
 
             displayToastSuccessMessages(`Venta ${wordOperation} con éxito`);

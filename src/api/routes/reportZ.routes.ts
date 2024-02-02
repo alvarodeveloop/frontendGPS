@@ -4,12 +4,12 @@ import { buildQueryParams } from "@main/utils/buildQueryParams";
 import { ICustomFiltersPurchaseReportZ, IGetPurchaseReportZResult } from "@main/pages/ReportZ/components/PurchaseReportZComponent/types/PurchaseReportZComponent.dto";
 
 export default {
-    getPurchases: (idPeriod: number, customFilters: ICustomFiltersPurchaseReportZ) => {
+    getPurchases: (customFilters: ICustomFiltersPurchaseReportZ) => {
         const buildParams = buildQueryParams(customFilters);
-        return AxiosInstance.get<IGetPurchaseReportZResult>(`reportZ/getPurchases/${idPeriod}?${buildParams}`);
+        return AxiosInstance.get<IGetPurchaseReportZResult>(`report-z/getPurchases?${buildParams}`);
     },
-    getSumPurchases: (idPeriod: number, customFilters: ICustomFiltersPurchaseReportZ) => {
+    getSumPurchases: (customFilters: ICustomFiltersPurchaseReportZ) => {
         const buildParams = buildQueryParams(customFilters);
-        return AxiosInstance.get<GetPurchaseOperationsResult>(`reportZ/getPurchases/totalSumados/${idPeriod}?${buildParams}`);
+        return AxiosInstance.get<GetPurchaseOperationsResult>(`report-z/getPurchases/totalSumados?${buildParams}`);
     }
 }

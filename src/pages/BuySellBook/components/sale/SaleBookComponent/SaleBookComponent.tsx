@@ -34,11 +34,11 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
 
     const fetchData = useCallback(async () => {
         try {
-            const result = await buySellBookRoutes.getSales(idPeriod, state.customFilters);
+            const result = await buySellBookRoutes.getSales(state.customFilters);
             let sumGraphics = undefined;
 
             if(state.customFilters.isFullFetched){
-                const totalSumGraphics = await buySellBookRoutes.getSumTotalSales(idPeriod,state.customFilters);
+                const totalSumGraphics = await buySellBookRoutes.getSumTotalSales(state.customFilters);
                 sumGraphics = totalSumGraphics.data
             }
             dispatchSale({

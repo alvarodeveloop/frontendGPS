@@ -20,7 +20,6 @@ export interface IFormSaleBook {
 export interface ISaleBookFormComponet{
   toggleDrawer: () => void
   isOpenDrawer: boolean
-  idPeriod: number
   dispatchSale: (action : ISaleBookActionReducer) => void
   editSale: IFormSaleBook
 }

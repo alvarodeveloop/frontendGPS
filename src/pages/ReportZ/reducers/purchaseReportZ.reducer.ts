@@ -65,7 +65,7 @@ export const PurchaseReportZReducer =  (state: IInitalReducerPurchaseReportZ,act
                 ...state, 
                 isLoading: true, 
                 isOpenDrawePurchase: false, 
-                shouldFetchPurchases: !state.shouldFetchPurchases,
+                shouldFetchPurchases: true,
                 customFilters: {
                     ...state.customFilters,
                     offset: 1,
@@ -80,7 +80,7 @@ export const PurchaseReportZReducer =  (state: IInitalReducerPurchaseReportZ,act
                 totalPurchases: parsePayload.totalPurchases ?? state.totalPurchases,
                 graphicResults: parsePayload.graphicResults ?? state.graphicResults,
                 deleteRecord: InitialDeleteRecord,
-                shouldFetchPurchases: !state.shouldFetchPurchases
+                shouldFetchPurchases: false
             }
         case PURCHASE_REPORT_Z_ACTIONS.OPEN_DRAWER_PURCHASE:
             if(state.isOpenDrawePurchase) {
@@ -104,7 +104,7 @@ export const PurchaseReportZReducer =  (state: IInitalReducerPurchaseReportZ,act
                 ...state, 
                 isOpenDrawerFilterPurchase: !state.isOpenDrawerFilterPurchase,
                 customFilters: initialCustomFiltersPurchaseBook,
-                shouldFetchPurchases: !state.shouldFetchPurchases
+                shouldFetchPurchases: true
             } 
         case PURCHASE_REPORT_Z_ACTIONS.APPLY_FILTER_PURCHASE:
             return {
@@ -118,7 +118,7 @@ export const PurchaseReportZReducer =  (state: IInitalReducerPurchaseReportZ,act
                     toDate: parsePayload.customFilters.toDate,
                     type_transaction: parsePayload.customFilters.type_transaction
                 },
-                shouldFetchPurchases: !state.shouldFetchPurchases,
+                shouldFetchPurchases: true
             } 
         case PURCHASE_REPORT_Z_ACTIONS.EDIT_PURCHASE:
             return {
@@ -134,7 +134,7 @@ export const PurchaseReportZReducer =  (state: IInitalReducerPurchaseReportZ,act
                     offset: parsePayload.customFilters.offset,
                     isFullFetched: 0
                 }, 
-                shouldFetchPurchases: !state.shouldFetchPurchases
+                shouldFetchPurchases: true
             }
 
         case PURCHASE_REPORT_Z_ACTIONS.DELETE_PURCHASE_RECORD:

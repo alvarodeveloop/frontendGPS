@@ -4,7 +4,6 @@ import { IFormPurchaseBook } from "../../PurchaseFormComponent/types/PurchaseBoo
 export interface IDrawerPurchaseBook{
     isOpen: boolean;
     toggleDrawer: () => void
-    idPeriod: number
     dispatchPurchase:  (value: IPurchaseBookActionReducer) => void;
     editPurchase: IFormPurchaseBook
 }

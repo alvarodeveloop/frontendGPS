@@ -144,7 +144,6 @@ const BuySellBook = () => {
       <DrawerPurchaseBook 
         toggleDrawer={toggleDrawerPurchase}
         isOpen={statePurchase.isOpenDrawePurchase}
-        idPeriod={companySelector.currentCompany.idPeriod}
         dispatchPurchase={dispatchPurchase}
         editPurchase={statePurchase.editPurchaseRecord}
       />
@@ -156,7 +155,6 @@ const BuySellBook = () => {
       <DrawerSaleBook 
         dispatchSale={dispatchSale}
         editSale={stateSale.editSaleRecord}
-        idPeriod={companySelector.currentCompany.idPeriod}
         isOpen={stateSale.isOpenDrawerSale}
         toggleDrawer={toggleDrawerSale}
       />

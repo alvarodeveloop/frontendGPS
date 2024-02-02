@@ -4,6 +4,7 @@ import { ICompaniesStoreSlice } from "@main/redux-store/companiesSlice/companies
 import { useState } from "react";
 import { Col, Container, Row, Tab } from "react-bootstrap";
 import { useSelector } from "react-redux";
+import PurchaseReportZComponent from "./components/PurchaseReportZComponent/PurchaseReportZComponent";
 
 export const ReportZ = () => {
 
@@ -30,7 +31,9 @@ export const ReportZ = () => {
 
           >
             <Tab eventKey="compras" title="Compras">
-              Compras z {companySelector.companies[0].razon_social}
+              <PurchaseReportZComponent 
+                idPeriod={companySelector.currentCompany.idPeriod}
+              />
             </Tab>
             <Tab eventKey="ventas" title="Ventas">
               Ventas z

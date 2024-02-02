@@ -7,7 +7,6 @@ import PurchaseBookFormComponent from '../PurchaseFormComponent/PurchaseBookForm
 const DrawerPurchaseBook: React.FC<IDrawerPurchaseBook> = ({
     isOpen,
     toggleDrawer,
-    idPeriod,
     dispatchPurchase,
     editPurchase
 }) => {
@@ -20,7 +19,6 @@ const DrawerPurchaseBook: React.FC<IDrawerPurchaseBook> = ({
         <PurchaseBookFormComponent 
           toggleDrawer={toggleDrawer}
           isOpenDrawer={isOpen}
-          idPeriod={idPeriod}
           dispatchPurchase={dispatchPurchase}
           editPurchase={editPurchase}
         />

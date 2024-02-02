@@ -15,7 +15,6 @@ import { BUY_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/buyBook.action
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     toggleDrawer,
     isOpenDrawer,
-    idPeriod,
     dispatchPurchase,
     editPurchase
 }) => {
@@ -64,7 +63,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             if(isUpdate){
                 await buySellBookRoutes.updatePurchase(Number(editPurchase.id),data);
             }else{
-                await buySellBookRoutes.storePurchase(idPeriod,data);
+                await buySellBookRoutes.storePurchase(data);
             }
 
             displayToastSuccessMessages('Compra guardada con éxito');
