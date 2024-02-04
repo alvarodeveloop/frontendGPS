@@ -1,3 +1,5 @@
+import { IPurchaseReportZActionReducer } from "@main/pages/ReportZ/reducers/purchaseReportZ.reducer";
+
 export interface ICustomFiltersPurchaseReportZ{
     fromDate: string;
     limit: number;
@@ -11,7 +13,6 @@ export interface ICustomFiltersPurchaseReportZ{
 
 export interface IDeleteRecordPurchaseReportZ{
     id: number;
-    nroInvoice: string;
 }
 
 export interface IFormPurchaseReportZ{
@@ -38,7 +39,7 @@ export interface IInitalReducerPurchaseReportZ{
     editPurchaseRecord: IFormPurchaseReportZ;
     customFilters: ICustomFiltersPurchaseReportZ;
     totalPurchases: number;
-    graphicResults?: {
+    graphicResults: {
         total_iva: 0,
         total_base: 0,
         total_without_iva: 0
@@ -53,4 +54,42 @@ export interface IPurchaseReportZComponent{
 export interface IGetPurchaseReportZResult{
   purchases: Required<IFormPurchaseReportZ>[],
   total?: number
+}
+
+export interface ITablePurchaseReportZTotalComponent{
+    state: IInitalReducerPurchaseReportZ
+}
+
+export interface ITablePurchaseReportZComponent{
+    state: IInitalReducerPurchaseReportZ;
+    editPurchase: (param : IFormPurchaseReportZ) => void; 
+    deletePurchaseHandler: (record: number) => void
+}
+
+export interface IDrawerPurchaseReportZ{
+    isOpen: boolean;
+    toggleDrawer: () => void
+    dispatchPurchase:  (value: IPurchaseReportZActionReducer) => void;
+    editPurchase: IFormPurchaseReportZ
+}
+
+export interface IPurchaseReportZFormComponet{
+  toggleDrawer: () => void
+  isOpenDrawer: boolean
+  dispatchPurchase: (action : IPurchaseReportZActionReducer) => void
+  editPurchase: IFormPurchaseReportZ
+}
+
+export interface IDrawerPurchaseReportZFilter{
+    toggleDrawer: () => void;
+    state: IInitalReducerPurchaseReportZ;
+    dispatchPurchase: (action : IPurchaseReportZActionReducer) => void
+}
+
+export interface IDrawerPurchaseReportZFilterForm{
+    fromDate: string;
+    toDate: string;
+    nroControl: string;
+    nroInvoice: number | null;
+    type_transaction: string;
 }

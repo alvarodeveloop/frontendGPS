@@ -1,14 +1,13 @@
 import React from 'react'
 import { Col, Row, Table } from 'react-bootstrap'
-import '../../../purchase/PurchaseBookComponent/component/css/TablePurchaseBookTotal.scss';
 import { ITableSaleBookTotalComponent } from '../types/SaleBookComponent.dto';
 
 const TableSaleBookTotal: React.FC<ITableSaleBookTotalComponent> = ({state}) => {
 
     const renderTotalAmounts = (text:string , total: number) => (
         <Col>
-            <p className='mainWordPurchaseBookMobileTotal'>{text}</p> 
-            <span className='totalPurchaseBookMobileTotal'>{total}</span>
+            <p className='mainWordMobileTotal'>{text}</p> 
+            <span className='totalMobileTotalTable'>{total}</span>
         </Col>
     )
 
@@ -52,7 +51,7 @@ const TableSaleBookTotal: React.FC<ITableSaleBookTotalComponent> = ({state}) => 
             </Table>
         </Col>
         <Col className='d-block d-sm-none'>
-            <Row className='divTotalPurchaseBookMobileTotal'>
+            <Row className='divTotalTableTotalMobile'>
                 {renderTotalAmounts(
                     'VENTAS INTERNAS NO GRAVADA:',
                     state.graphicResults.total_without_iva
@@ -62,7 +61,7 @@ const TableSaleBookTotal: React.FC<ITableSaleBookTotalComponent> = ({state}) => 
                     0
                 )}
             </Row>
-            <Row className='divTotalPurchaseBookMobileTotal'>
+            <Row className='divTotalTableTotalMobile'>
                 {renderTotalAmounts(
                     'GENERAL:',
                     state.graphicResults.total_base
@@ -72,7 +71,7 @@ const TableSaleBookTotal: React.FC<ITableSaleBookTotalComponent> = ({state}) => 
                     state.graphicResults.total_iva
                 )}
             </Row>
-            <Row className='divTotalPurchaseBookMobileTotal'>
+            <Row className='divTotalTableTotalMobile'>
                 {renderTotalAmounts(
                     'TOTAL DEBITO FISCAL:',
                     state.graphicResults.total_without_iva

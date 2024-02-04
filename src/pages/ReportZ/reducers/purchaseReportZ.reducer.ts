@@ -34,7 +34,6 @@ const initialCustomFiltersPurchaseBook : ICustomFiltersPurchaseReportZ = {
 
 const InitialDeleteRecord : IDeleteRecordPurchaseReportZ = {
     id: 0,
-    nroInvoice: ''
 }
 
 export const PurchaseReportZInitialState: IInitalReducerPurchaseReportZ = {
@@ -141,8 +140,7 @@ export const PurchaseReportZReducer =  (state: IInitalReducerPurchaseReportZ,act
             return {
                 ...state, 
                 deleteRecord: {
-                    id: parsePayload.deleteRecord.id,
-                    nroInvoice: parsePayload.deleteRecord.nroInvoice,
+                    id: parsePayload.deleteRecord.id
                 }, 
             }
         default: 

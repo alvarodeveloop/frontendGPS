@@ -6,6 +6,7 @@ interface ImportMetaEnv {
   readonly VITE_HOST_API : string;
   readonly VITE_ENV: 'development' | 'staging' | 'production' | 'test'
   readonly VITE_DIFF_TIME_VNZLA : number;
+  readonly VITE_ID_PERIOD_COMPANY_KEY: string;
   // more env variables...
 }
 

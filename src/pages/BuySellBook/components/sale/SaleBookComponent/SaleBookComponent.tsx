@@ -54,7 +54,7 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
         } catch (error) {
             displayToastErrorMessages('Ha ocurrido un error buscando las ventas, contacte con el administrador');
         }
-    },[dispatchSale,state.customFilters,idPeriod]);
+    },[dispatchSale,state.customFilters]);
 
     useEffect(() => {
         dispatchSale({

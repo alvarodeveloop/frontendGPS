@@ -1,3 +1,5 @@
+@import "./assets/css/Colors.scss";
+
 :root{
     --bs-font-sans-serif: 'Roboto', sans-serif;
 }
@@ -12,4 +14,20 @@
 
 .full-width{
     width: 100%;
+}
+
+.divTotalTableTotalMobile{
+    margin-bottom: 25px !important;
+    text-align: center;
+}
+
+.mainWordMobileTotal{
+    font-weight: bold;
+}
+
+.totalMobileTotalTable{
+    background-color: $red-100;
+    padding: 10px;
+    border-radius: 10px;
+    color: black;
 }

@@ -47,9 +47,6 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
           selectedPeriod,
           currentPeriod.period
         ));
-        setTimeout(() =>{
-          localStorage.setItem(import.meta.env.VITE_ID_PERIOD_COMPANY_KEY,selectedPeriod.toString());
-        },500)
 
         toggleModalCompanies()
       }

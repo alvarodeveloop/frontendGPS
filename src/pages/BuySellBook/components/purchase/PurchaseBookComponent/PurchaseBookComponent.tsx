@@ -60,7 +60,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         }finally{
             localStorage.removeItem(APPLY_FULL_CHANGE);
         }
-    },[dispatchPurchase, state.customFilters, idPeriod]);
+    },[dispatchPurchase, state.customFilters]);
     
 
     useEffect(() => {

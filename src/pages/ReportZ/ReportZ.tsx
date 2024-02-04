@@ -31,9 +31,11 @@ export const ReportZ = () => {
 
           >
             <Tab eventKey="compras" title="Compras">
-              <PurchaseReportZComponent 
-                idPeriod={companySelector.currentCompany.idPeriod}
-              />
+              {activeKey === "compras" && (
+                <PurchaseReportZComponent 
+                  idPeriod={companySelector.currentCompany.idPeriod}
+                />
+              )}
             </Tab>
             <Tab eventKey="ventas" title="Ventas">
               Ventas z

@@ -88,6 +88,7 @@ const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
 
 export const setCurrentCompanyFC = (company:string , idPeriod: number, period: number) => 
     (dispatch: AppDispatch) => {
+        localStorage.setItem(import.meta.env.VITE_ID_PERIOD_COMPANY_KEY,idPeriod.toString());
         dispatch(setCurrentCompany({
             razon_social: company,
             idPeriod,
