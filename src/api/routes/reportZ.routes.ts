@@ -1,7 +1,7 @@
-import { GetPurchaseOperationsResult } from "@main/pages/BuySellBook/types/BuySellBook.dto";
 import AxiosInstance from "../axios.confg"
 import { buildQueryParams } from "@main/utils/buildQueryParams";
 import { ICustomFiltersPurchaseReportZ, IFormPurchaseReportZ, IGetPurchaseReportZResult } from "@main/pages/ReportZ/components/PurchaseReportZComponent/types/PurchaseReportZComponent.dto";
+import { ITotalGraphicResults } from "@main/common/commonInterfaces";
 
 export default {
     getPurchases: (customFilters: ICustomFiltersPurchaseReportZ) => {
@@ -10,7 +10,7 @@ export default {
     },
     getSumPurchases: (customFilters: ICustomFiltersPurchaseReportZ) => {
         const buildParams = buildQueryParams(customFilters);
-        return AxiosInstance.get<GetPurchaseOperationsResult>(`report-z/getPurchases/totalSumados?${buildParams}`);
+        return AxiosInstance.get<ITotalGraphicResults>(`report-z/getPurchases/totalSumados?${buildParams}`);
     },
     storePurchase: (body: IFormPurchaseReportZ) => {
         return AxiosInstance.post(`report-z/storePurchase`,body);

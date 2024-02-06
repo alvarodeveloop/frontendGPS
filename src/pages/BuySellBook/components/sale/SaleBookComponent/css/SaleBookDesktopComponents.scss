@@ -12,18 +12,6 @@
     text-align: center;
 }
 
-.customHeaderTotalTable > tr:first-child > th{
-    background-color: $slate-700 !important;
-    color: white !important;
-    text-align: center !important;
-}
-
-.customHeaderTotalTable > tr:last-child  th{
-    background-color: $amber-200 !important;
-    color: black !important;
-    text-align: center !important;
-}
-
 .graphicDoughnutContainer{
     text-align: center;
     height: 300px;

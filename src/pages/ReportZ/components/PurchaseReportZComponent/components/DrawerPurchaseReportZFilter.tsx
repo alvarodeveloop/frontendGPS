@@ -28,7 +28,9 @@ const DrawerPurchaseReportZFilter: React.FC<IDrawerPurchaseReportZFilter> = ({
             nroControl: state.customFilters.nroControl,
             nroInvoice: state.customFilters.nroInvoice,
             toDate: state.customFilters.toDate,
-            type_transaction: state.customFilters.type_transaction
+            type_transaction: state.customFilters.type_transaction,
+            razon_social: state.customFilters.razon_social,
+            nro_rif: state.customFilters.nro_rif
         }
     })
 
@@ -42,7 +44,9 @@ const DrawerPurchaseReportZFilter: React.FC<IDrawerPurchaseReportZFilter> = ({
                     nroControl: data.nroControl,
                     nroInvoice: data.nroInvoice,
                     toDate: data.toDate,
-                    type_transaction: data.type_transaction
+                    type_transaction: data.type_transaction,
+                    razon_social: data.razon_social,
+                    nro_rif: data.nro_rif
                 }
             }
         })
@@ -117,6 +121,28 @@ const DrawerPurchaseReportZFilter: React.FC<IDrawerPurchaseReportZFilter> = ({
                                 title: type,
                                 value: type
                             }))}
+                        />
+                    </Col>
+                    <Col xs={12} md={6} lg={6}>
+                        <Input 
+                            errors={errors}
+                            register={register}
+                            label='Razon social'
+                            name='razon_social'
+                            type='text'
+                            minLength={3}
+                        />
+                    </Col>
+                </Row>
+                <Row>
+                    <Col xs={12} md={6} lg={6}>
+                        <Input 
+                            errors={errors}
+                            register={register}
+                            label='Nro Rif'
+                            name='nro_rif'
+                            type='text'
+                            minLength={3}
                         />
                     </Col>
                 </Row>

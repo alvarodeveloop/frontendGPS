@@ -9,6 +9,8 @@ export interface ICustomFiltersPurchaseReportZ{
     toDate: string;
     isFullFetched: number;
     type_transaction: string;
+    razon_social: string;
+    nro_rif: string;
 }
 
 export interface IDeleteRecordPurchaseReportZ{
@@ -20,7 +22,7 @@ export interface IFormPurchaseReportZ{
     invoice_date: string;
     nro_rif: string;
     razon_social : string;
-    invoice_nro_purchase: string;
+    invoice_nro_purchase: number | null;
     nro_control_purchase: string;
     type_transaction: string;
     total: number;
@@ -40,9 +42,9 @@ export interface IInitalReducerPurchaseReportZ{
     customFilters: ICustomFiltersPurchaseReportZ;
     totalPurchases: number;
     graphicResults: {
-        total_iva: 0,
-        total_base: 0,
-        total_without_iva: 0
+        total_iva: number,
+        total_base: number,
+        total_without_iva: number
     },
     deleteRecord: IDeleteRecordPurchaseReportZ
 }
@@ -92,4 +94,6 @@ export interface IDrawerPurchaseReportZFilterForm{
     nroControl: string;
     nroInvoice: number | null;
     type_transaction: string;
+    razon_social: string;
+    nro_rif: string;
 }

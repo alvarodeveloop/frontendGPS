@@ -31,3 +31,15 @@
     border-radius: 10px;
     color: black;
 }
+
+.customHeaderTotalTable > tr:first-child > th{
+    background-color: $slate-700 !important;
+    color: white !important;
+    text-align: center !important;
+}
+
+.customHeaderTotalTable > tr:last-child  th{
+    background-color: $amber-200 !important;
+    color: black !important;
+    text-align: center !important;
+}

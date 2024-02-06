@@ -7,10 +7,12 @@ import SelectInput from '@main/components/SelectInput/SelectInput'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
 import CustomButton from '@main/components/Buttons/Button'
 import { formatNumbersWithDecimas } from '@main/utils/numbers'
-import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
+import { displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
 import { IFormPurchaseReportZ, IPurchaseReportZFormComponet } from '../types/PurchaseReportZComponent.dto'
 import reportZRoutes from '@main/api/routes/reportZ.routes'
 import { PURCHASE_REPORT_Z_ACTIONS } from '@main/pages/ReportZ/reducers/purchaseReportZ.actions'
+import { AxiosError } from 'axios'
+import { IErrorAxios } from '@main/common/errorAxios.dto'
 
 const PurchaseReportZFormComponent: React.FC<IPurchaseReportZFormComponet> = ({
     toggleDrawer,
@@ -59,6 +61,7 @@ const PurchaseReportZFormComponent: React.FC<IPurchaseReportZFormComponet> = ({
             data.excempt_amount = Number(data.excempt_amount ?? 0);
             data.tax_iva = Number(data.tax_iva);
             data.total = Number(data.total);
+            data.invoice_nro_purchase = Number(data.invoice_nro_purchase);
             const isUpdate = !!(editPurchase.id && editPurchase.id > 0); 
             if(isUpdate){
                 await reportZRoutes.updatePurchase(Number(editPurchase.id),data);
@@ -71,7 +74,7 @@ const PurchaseReportZFormComponent: React.FC<IPurchaseReportZFormComponet> = ({
                 type: PURCHASE_REPORT_Z_ACTIONS.FETCH_PURCHASES,
             });
         } catch (error) {
-            displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE)
+            displayToastErrorMessages(error as AxiosError<IErrorAxios>)
         }
     }
 
@@ -149,7 +152,7 @@ const PurchaseReportZFormComponent: React.FC<IPurchaseReportZFormComponet> = ({
                         maxLength={8}
                         required
                         register={register}
-                        type='text'
+                        type='number'
                     />
                 </Col>
             </Row>

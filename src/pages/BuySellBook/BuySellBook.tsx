@@ -15,6 +15,7 @@ import { BookSaleReducerInitialState, SalePurchaseReducer } from "./reducer/sell
 import { SELL_BOOK_ACTIONS } from "./reducer/sellBook.actions";
 import DrawerSaleBook from "./components/sale/DrawerSaleBook/DrawerSaleBook";
 import DrawerSalesFilterBook from "./components/sale/DrawerSalesFilterBook/DrawerSalesFilterBook";
+import CustomBreadcrumbs from "@main/components/Breadcrumbs/CustomBreadcrumbs";
 
 
 const BuySellBook = () => {
@@ -103,6 +104,16 @@ const BuySellBook = () => {
 
   return (
     <Container fluid>
+      <Row>
+        <Col>
+          <CustomBreadcrumbs
+              items={[
+                  'Contaduria',
+                  'Libro Compra y Venta'
+              ]} 
+          />
+        </Col>
+      </Row>
       <Row className="mt-4">
         <Col>
           <CustomTabs

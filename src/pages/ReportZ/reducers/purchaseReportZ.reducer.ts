@@ -11,7 +11,7 @@ const initialEditPurchaseReportZ: IFormPurchaseReportZ = {
     base: 0,
     invoice_date: '',
     nro_control_purchase: '',
-    invoice_nro_purchase: '',
+    invoice_nro_purchase: null,
     nro_rif: '',
     total: 0,
     razon_social: '',
@@ -29,7 +29,9 @@ const initialCustomFiltersPurchaseBook : ICustomFiltersPurchaseReportZ = {
     offset: 1,
     toDate: '',
     isFullFetched: 1,
-    type_transaction: ''
+    type_transaction: '',
+    razon_social: '',
+    nro_rif: '',
 }
 
 const InitialDeleteRecord : IDeleteRecordPurchaseReportZ = {
@@ -115,7 +117,9 @@ export const PurchaseReportZReducer =  (state: IInitalReducerPurchaseReportZ,act
                     nroControl: parsePayload.customFilters.nroControl,
                     nroInvoice: parsePayload.customFilters.nroInvoice,
                     toDate: parsePayload.customFilters.toDate,
-                    type_transaction: parsePayload.customFilters.type_transaction
+                    type_transaction: parsePayload.customFilters.type_transaction,
+                    razon_social: parsePayload.customFilters.razon_social,
+                    nro_rif: parsePayload.customFilters.nro_rif,
                 },
                 shouldFetchPurchases: true
             } 

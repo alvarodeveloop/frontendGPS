@@ -9,8 +9,10 @@ import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContad
 import CustomButton from '@main/components/Buttons/Button'
 import { formatNumbersWithDecimas } from '@main/utils/numbers'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
-import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
+import { displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
 import { BUY_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/buyBook.actions'
+import { AxiosError } from 'axios'
+import { IErrorAxios } from '@main/common/errorAxios.dto'
 
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     toggleDrawer,
@@ -71,7 +73,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                 type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,
             });
         } catch (error) {
-            displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE)
+            displayToastErrorMessages(error as AxiosError<IErrorAxios>)
         }
     }
 

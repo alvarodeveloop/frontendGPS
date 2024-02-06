@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Col, Container, Row, Tab } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import PurchaseReportZComponent from "./components/PurchaseReportZComponent/PurchaseReportZComponent";
+import CustomBreadcrumbs from "@main/components/Breadcrumbs/CustomBreadcrumbs";
 
 export const ReportZ = () => {
 
@@ -19,6 +20,16 @@ export const ReportZ = () => {
 
   return (
     <Container fluid>
+      <Row>
+        <Col>
+          <CustomBreadcrumbs
+              items={[
+                  'Contaduria',
+                  'Reporte Z'
+              ]} 
+          />
+        </Col>
+      </Row>
       <Row className="mt-4">
         <Col>
           <CustomTabs

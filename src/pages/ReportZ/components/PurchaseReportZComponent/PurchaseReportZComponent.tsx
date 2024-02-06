@@ -26,9 +26,9 @@ const PurchaseReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod
     const fetchData = useCallback(async () => {
         try {
             const result = await reportZRoutes.getPurchases(state.customFilters);
-
+            let totalSumGraphics = undefined;
             if(state.customFilters.isFullFetched){
-                const totalSumGraphics = await reportZRoutes.getSumPurchases(state.customFilters);
+                totalSumGraphics = await reportZRoutes.getSumPurchases(state.customFilters);
                 console.log(totalSumGraphics);
             }
 
@@ -39,6 +39,12 @@ const PurchaseReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod
                     purchases: result.data.purchases,
                     shouldFetchPurchases: false,
                     totalPurchases: result.data.total,
+                    graphicResults:{
+                        total_base: totalSumGraphics?.data.total_base ?? state.graphicResults.total_base,
+                        total_iva: totalSumGraphics?.data.total_iva ?? state.graphicResults.total_iva,
+                        total_without_iva: totalSumGraphics?.data.total_without_iva ?? state.graphicResults.total_without_iva, 
+                        
+                    }
                 }
             })
         } catch (error) {
