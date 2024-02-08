@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react"
+import React, { useCallback, useEffect, useReducer, useRef, useState } from "react"
 import LoadingComponent from "@main/components/Loading/LoadingComponent"
 import buySellBookRoutes from "@main/api/routes/buySellBook.routes"
 import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from "@main/utils/generalConfigsToast"
@@ -9,24 +9,24 @@ import { ISaleBookDesktopComponent } from "./types/SaleBookComponent.dto"
 import CustomPagination from "@main/components/Pagination/CustomPagination"
 import { Doughnut } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
-import ModalDeleteSaleBookComponent from "../ModalDeleteSale/ModalDeleteSaleBook"
 import { SELL_BOOK_ACTIONS } from "@main/pages/BuySellBook/reducer/sellBook.actions"
-import { IDeleteRecordPurchaseBook } from "@main/pages/BuySellBook/types/BuySellBook.dto"
+import { IDeleteRecordPurchaseBook, ISaleOperationsResult } from "@main/pages/BuySellBook/types/BuySellBook.dto"
 import TableSalesBookComponent from "../TableSalesBookComponent/TableSalePurchasesBookComponent"
 import { SaleAccordionMobileBookComponent } from "../SaleAccordionMobileBookComponent/SaleAccordionMobileBookComponent"
 import TableSaleBookTotal from "./component/TableSaleBookTotal"
+import DrawerSaleBook from "../DrawerSaleBook/DrawerSaleBook"
+import { BookSaleReducerInitialState, SalePurchaseReducer } from "@main/pages/BuySellBook/reducer/sellBook.reducer"
+import DrawerSalesFilterBook from "../DrawerSalesFilterBook/DrawerSalesFilterBook"
+import ModalDelete from "@main/components/ModalDelete/ModalDelete"
 
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
-    dispatchSale,
     idPeriod,
-    state,
-    toggleDrawer,
-    editSale,
-    toggleDrawerFilterSale
 }) => {
+
+    const [state, dispatchSale] = useReducer(SalePurchaseReducer,BookSaleReducerInitialState);
 
     const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
     
@@ -55,12 +55,6 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
             displayToastErrorMessages('Ha ocurrido un error buscando las ventas, contacte con el administrador');
         }
     },[dispatchSale,state.customFilters]);
-
-    useEffect(() => {
-        dispatchSale({
-            type: SELL_BOOK_ACTIONS.FETCH_SALES
-        })
-    },[dispatchSale]);
 
     useEffect(() => {
         if(state.shouldFetchSales){
@@ -118,6 +112,44 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
         }
     }
 
+    const toggleDrawer = useCallback(() => {
+    dispatchSale({
+      type: SELL_BOOK_ACTIONS.OPEN_DRAWER_SALES
+    })
+  },[])
+
+  const toggleDrawerFilter = useCallback(() => {
+    dispatchSale({
+      type: SELL_BOOK_ACTIONS.OPEN_DRAWER_FILTER_SALES
+    })
+  },[])
+
+  
+
+  const editSale = useCallback((purchaseEdit: ISaleOperationsResult) => {
+    dispatchSale({
+      type: SELL_BOOK_ACTIONS.EDIT_SALES,
+      payload:{
+        editSaleRecord: {
+          alicuota: purchaseEdit.alicuota,
+          base: purchaseEdit.base,
+          invoice_date: purchaseEdit.invoice_date,
+          nro_control: purchaseEdit.nro_control,
+          nro_invoice_sale: purchaseEdit.nro_invoice_sale,
+          nro_rif: purchaseEdit.nro_rif,
+          exempt_sales: purchaseEdit.exempt_sales,
+          razon_social: purchaseEdit.razon_social,
+          tax_iva: purchaseEdit.tax_iva,
+          total_sales_with_iva: purchaseEdit.total_sales_with_iva,
+          islr_retained_buyer: purchaseEdit.islr_retained_buyer,
+          iva_retained_buyer: purchaseEdit.iva_retained_buyer,
+          type_transaction: purchaseEdit.type_transaction,
+          id: purchaseEdit.id
+        }
+      }
+    })
+  },[])
+
     return (
         <>
             {state.isLoading && <LoadingComponent />}
@@ -168,7 +200,7 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
                         className="mt-2"
                         type='button'
                         block
-                        onClick={toggleDrawerFilterSale} 
+                        onClick={toggleDrawerFilter} 
                     />
                 </Col>
             </Row>
@@ -196,11 +228,24 @@ const SaleBookComponent: React.FC<ISaleBookDesktopComponent> = ({
                     />
                 </Col>
             </Row>
-            <ModalDeleteSaleBookComponent 
+            <ModalDelete
                 onCloseModal={displayModalDeleteHandler}
-                deleteRecord={state.deleteRecord}
+                idDelete={state.deleteRecord.id}
+                title="Eliminar Venta"
                 deleteFunction={deleteSaleActionHandler}
                 isOpenModal={isOpenModal}
+            />
+            <DrawerSaleBook 
+                dispatchSale={dispatchSale}
+                editSale={state.editSaleRecord}
+                isOpen={state.isOpenDrawerSale}
+                toggleDrawer={toggleDrawer}
+            />
+
+            <DrawerSalesFilterBook
+                dispatchSale={dispatchSale}
+                state={state}
+                toggleDrawer={toggleDrawerFilter} 
             />
         </>
     )

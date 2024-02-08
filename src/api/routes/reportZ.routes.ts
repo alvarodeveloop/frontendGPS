@@ -2,6 +2,7 @@ import AxiosInstance from "../axios.confg"
 import { buildQueryParams } from "@main/utils/buildQueryParams";
 import { ICustomFiltersPurchaseReportZ, IFormPurchaseReportZ, IGetPurchaseReportZResult } from "@main/pages/ReportZ/components/PurchaseReportZComponent/types/PurchaseReportZComponent.dto";
 import { ITotalGraphicResults } from "@main/common/commonInterfaces";
+import { IFormSaleReportZ } from "@main/pages/ReportZ/components/SalesReportZComponent/types/SaleReportZComponent.dto";
 
 export default {
     getPurchases: (customFilters: ICustomFiltersPurchaseReportZ) => {
@@ -21,5 +22,23 @@ export default {
     },
     deletePurchase: (id: number) => {
         return AxiosInstance.delete(`report-z/deletePurchase/${id}`);
+    },
+    getSales: (customFilters: ICustomFiltersPurchaseReportZ) => {
+        const buildParams = buildQueryParams(customFilters);
+        return AxiosInstance.get<IGetPurchaseReportZResult>(`report-z/getSales?${buildParams}`);
+    },
+    getSumSales: (customFilters: ICustomFiltersPurchaseReportZ) => {
+        const buildParams = buildQueryParams(customFilters);
+        return AxiosInstance.get<ITotalGraphicResults>(`report-z/getSales/totalSumados?${buildParams}`);
+    },
+    storeSale: (body: IFormSaleReportZ) => {
+        return AxiosInstance.post(`report-z/storeSale`,body);
+    },
+
+    updateSale: (id: number, body: IFormSaleReportZ) => {
+        return AxiosInstance.patch(`report-z/updateSale/${id}`,body);
+    },
+    deleteSale: (id: number) => {
+        return AxiosInstance.delete(`report-z/deleteSale/${id}`);
     },
 }

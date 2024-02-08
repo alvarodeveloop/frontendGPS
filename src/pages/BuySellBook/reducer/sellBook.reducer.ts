@@ -40,7 +40,7 @@ export const BookSaleReducerInitialState: IInitalReducerSaleBook = {
     sales: [],
     isOpenDrawerSale: false,
     isOpenDrawerFilterSale: false,
-    shouldFetchSales: false,
+    shouldFetchSales: true,
     editSaleRecord: initialEditSaleRecord,
     customFilters: initialCustomFiltersPurchaseBook,
     totalSales: 0,

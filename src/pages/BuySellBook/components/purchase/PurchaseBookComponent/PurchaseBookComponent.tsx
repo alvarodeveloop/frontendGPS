@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react"
+import React, { useCallback, useEffect, useReducer, useRef, useState } from "react"
 import LoadingComponent from "@main/components/Loading/LoadingComponent"
 import buySellBookRoutes from "@main/api/routes/buySellBook.routes"
 import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from "@main/utils/generalConfigsToast"
@@ -14,24 +14,22 @@ import TablePurchasesBookComponent from "../TablePurchasesBookComponent/TablePur
 import { APPLY_FULL_CHANGE } from "@main/utils/constants"
 import { PurchaseAccordionMobileBookComponent } from "../PurchaseAccordionMobileBookComponent/PurchaseAccordionMobileBookComponent"
 import TablePurchaseBookTotal from "./component/TablePurchaseBookTotal"
-import ModalDeletePurchaseBookComponent from "../ModalDeletePurchase/ModalDeletePurchaseBook.component"
 import { BUY_BOOK_ACTIONS } from "@main/pages/BuySellBook/reducer/buyBook.actions"
-import { IDeleteRecordPurchaseBook } from "@main/pages/BuySellBook/types/BuySellBook.dto"
+import { IDeleteRecordPurchaseBook, IPurchaseOperationsResult } from "@main/pages/BuySellBook/types/BuySellBook.dto"
+import { BookPurchaseReducer, BookPurchaseReducerInitialState } from "@main/pages/BuySellBook/reducer/buyBook.reducer"
+import DrawerPurchaseBook from "../DrawerPurchasesBook/DrawerPurchaseBook"
+import DrawerPurchaseFilterBook from "../DrawerPurchaseFilterBook/DrawerPurchaseFilterBook"
+import ModalDelete from "@main/components/ModalDelete/ModalDelete"
 
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
-    dispatchPurchase,
-    idPeriod,
-    state,
-    toggleDrawer,
-    editPurchase,
-    toggleDrawerFilterPurchase
+    idPeriod
 }) => {
 
     const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
-    
+    const [state, dispatch] = useReducer(BookPurchaseReducer,BookPurchaseReducerInitialState);
     const idPeriodRef = useRef(idPeriod);
 
     const fetchData = useCallback(async () => {
@@ -45,7 +43,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                 sumGraphics = totalSumGraphics.data
             }
 
-            dispatchPurchase({
+            dispatch({
                 type: BUY_BOOK_ACTIONS.FETCHED_PURCHASES,
                 payload: {
                     isLoading: false,
@@ -60,14 +58,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         }finally{
             localStorage.removeItem(APPLY_FULL_CHANGE);
         }
-    },[dispatchPurchase, state.customFilters]);
-    
-
-    useEffect(() => {
-        dispatchPurchase({
-            type: BUY_BOOK_ACTIONS.FETCH_PURCHASES
-        })
-    },[dispatchPurchase]);
+    },[dispatch, state.customFilters]);
 
     useEffect(() => {
         if(state.shouldFetchPurchases){
@@ -78,15 +69,15 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     useEffect(() =>{
 
         if(idPeriod !== idPeriodRef.current){
-            dispatchPurchase({
+            dispatch({
                 type: BUY_BOOK_ACTIONS.FETCH_PURCHASES
             });
             idPeriodRef.current = idPeriod;
         }
-    },[dispatchPurchase,idPeriod])
+    },[dispatch,idPeriod])
 
     const handleChangePagination = (offset: number) => {
-            dispatchPurchase({
+            dispatch({
                 type: BUY_BOOK_ACTIONS.FETCH_PURCHASES_BY_PAGINATION,
                 payload:{
                     customFilters: {
@@ -102,7 +93,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     }
 
     const deletePurchaseHandler = (param: IDeleteRecordPurchaseBook) => {
-        dispatchPurchase({
+        dispatch({
             type: BUY_BOOK_ACTIONS.DELETE_PURCHASE_RECORD,
             payload: {
                 deleteRecord: param
@@ -117,13 +108,48 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
             await buySellBookRoutes.deletePurchase(id);
             displayToastSuccessMessages('Compra anulada con éxito');
             displayModalDeleteHandler()
-            dispatchPurchase({
+            dispatch({
                 type: BUY_BOOK_ACTIONS.FETCH_PURCHASES
             })
         } catch (error) {
             displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE)
         }
     }
+
+    const toggleDrawer = useCallback(() => {
+    dispatch({
+      type: BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE
+    })
+  },[])
+
+  
+  const toggleDrawerFilter = useCallback(() => {
+    dispatch({
+      type: BUY_BOOK_ACTIONS.OPEN_DRAWER_FILTER_PURCHASE
+    })
+  },[])
+
+  const editPurchase = useCallback((purchaseEdit: IPurchaseOperationsResult) => {
+    dispatch({
+      type: BUY_BOOK_ACTIONS.EDIT_PURCHASE,
+      payload:{
+        editPurchaseRecord: {
+          alicuota: purchaseEdit.alicuota,
+          base: purchaseEdit.base,
+          invoice_date: purchaseEdit.invoice_date,
+          nro_control: purchaseEdit.nro_control,
+          nro_invoice_purchase: purchaseEdit.nro_invoice_purchase,
+          nro_rif: purchaseEdit.nro_rif,
+          purchases_without_credits_right: purchaseEdit.purchases_without_credits_right,
+          razon_social: purchaseEdit.razon_social,
+          tax_iva: purchaseEdit.tax_iva,
+          total_purchases_with_iva: purchaseEdit.total_purchases_with_iva,
+          type_transaction: purchaseEdit.type_transaction,
+          id: purchaseEdit.id
+        }
+      }
+    })
+  },[])
 
     return (
         <>
@@ -175,7 +201,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                         className="mt-2"
                         type='button'
                         block
-                        onClick={toggleDrawerFilterPurchase} 
+                        onClick={toggleDrawerFilter} 
                     />
                 </Col>
             </Row>
@@ -203,11 +229,23 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                     />
                 </Col>
             </Row>
-            <ModalDeletePurchaseBookComponent 
+            <ModalDelete 
                 onCloseModal={displayModalDeleteHandler}
-                deleteRecord={state.deleteRecord}
+                idDelete={state.deleteRecord.id}
+                title="Eliminar Compra"
                 deleteFunction={deletePurchaseActionHandler}
                 isOpenModal={isOpenModal}
+            />
+            <DrawerPurchaseBook 
+                toggleDrawer={toggleDrawer}
+                isOpen={state.isOpenDrawePurchase}
+                dispatchPurchase={dispatch}
+                editPurchase={state.editPurchaseRecord}
+            />
+            <DrawerPurchaseFilterBook
+                toggleDrawer={toggleDrawerFilter}
+                dispatchPurchase={dispatch}
+                state={state}
             />
         </>
     )

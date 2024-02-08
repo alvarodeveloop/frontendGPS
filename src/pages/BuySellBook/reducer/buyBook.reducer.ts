@@ -39,7 +39,7 @@ export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
     purchases: [],
     isOpenDrawePurchase: false,
     isOpenDrawerFilterPurchase: false,
-    shouldFetchPurchases: false,
+    shouldFetchPurchases: true,
     editPurchaseRecord: initialEditPurchaseRecord,
     customFilters: initialCustomFiltersPurchaseBook,
     totalPurchases: 0,
