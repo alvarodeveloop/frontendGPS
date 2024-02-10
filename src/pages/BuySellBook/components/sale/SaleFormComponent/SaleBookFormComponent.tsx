@@ -95,7 +95,7 @@ const SaleBookFormComponent: React.FC<ISaleBookFormComponet> = ({
     const calculateTotalWithIva = useCallback((value: number) => {
         const totalIva = formatNumbersWithDecimas(+value * 16 /100);
         let excemptSales = getValues('exempt_sales');
-        excemptSales = excemptSales ?? 0;
+        excemptSales = Number(excemptSales) ?? 0;
         const totalWithIva = formatNumbersWithDecimas(+value + totalIva + excemptSales);
 
         setValue('tax_iva',totalIva);

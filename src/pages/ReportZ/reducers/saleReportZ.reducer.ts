@@ -1,8 +1,8 @@
 import { ICustomFiltersSaleReportZ, IDeleteRecordSaleReportZ, IFormSaleReportZ, IInitalReducerSaleReportZ } from "../components/SalesReportZComponent/types/SaleReportZComponent.dto";
-import { PURCHASE_REPORT_Z_ACTIONS } from "./purchaseReportZ.actions"
+import { SALE_REPORT_Z_ACTIONS } from "./saleReportZ.action";
 
 export interface ISaleReportZActionReducer {
-    type: PURCHASE_REPORT_Z_ACTIONS;
+    type: SALE_REPORT_Z_ACTIONS;
     payload?: Partial<IInitalReducerSaleReportZ>;
 }
 
@@ -10,9 +10,9 @@ const initialEditSaleReportZ: IFormSaleReportZ = {
     alicuota: 0,
     base: 0,
     invoice_date: '',
-    nro_control_purchase: '',
-    invoice_nro_purchase: null,
-    nro_rif: '',
+    creditNote: [],
+    invoice_nro: 0,
+    iva_retained_buyer: 0,
     total: 0,
     razon_social: '',
     tax_iva: 0,
@@ -25,13 +25,14 @@ const initialCustomFiltersSaleBook : ICustomFiltersSaleReportZ = {
     fromDate: '',
     limit: 6,
     nroControl: '',
-    nroInvoice: null,
+    nroInvoice: 0,
     offset: 1,
     toDate: '',
     isFullFetched: 1,
     type_transaction: '',
-    razon_social: '',
-    nro_rif: '',
+    begin_invoice_number: 0,
+    until_invoice_number: 0
+
 }
 
 const InitialDeleteRecord : IDeleteRecordSaleReportZ = {
@@ -40,7 +41,7 @@ const InitialDeleteRecord : IDeleteRecordSaleReportZ = {
 
 export const SaleReportZInitialState: IInitalReducerSaleReportZ = {
     isLoading: false,
-    purchases: [],
+    sales: [],
     isOpenDraweSale: false,
     isOpenDrawerFilterSale: false,
     shouldFetchSales: true,
@@ -61,7 +62,7 @@ export const SaleReportZReducer =  (state: IInitalReducerSaleReportZ,action: ISa
     const parsePayload = payload as IInitalReducerSaleReportZ;
 
     switch (type) {
-        case PURCHASE_REPORT_Z_ACTIONS.FETCH_PURCHASES:
+        case SALE_REPORT_Z_ACTIONS.FETCH_SALE:
             return {
                 ...state, 
                 isLoading: true, 
@@ -73,17 +74,17 @@ export const SaleReportZReducer =  (state: IInitalReducerSaleReportZ,action: ISa
                     isFullFetched: parsePayload?.customFilters.isFullFetched ?? 1
                 }
             }
-        case PURCHASE_REPORT_Z_ACTIONS.FETCHED_PURCHASES:
+        case SALE_REPORT_Z_ACTIONS.FETCHED_SALE:
             return {
                 ...state, 
                 isLoading: false, 
-                purchases: parsePayload.purchases, 
+                sales: parsePayload.sales, 
                 totalSales: parsePayload.totalSales ?? state.totalSales,
                 graphicResults: parsePayload.graphicResults ?? state.graphicResults,
                 deleteRecord: InitialDeleteRecord,
                 shouldFetchSales: false
             }
-        case PURCHASE_REPORT_Z_ACTIONS.OPEN_DRAWER_PURCHASE:
+        case SALE_REPORT_Z_ACTIONS.OPEN_DRAWER_SALE:
             if(state.isOpenDraweSale) {
                 return {
                     ...state, 
@@ -95,19 +96,19 @@ export const SaleReportZReducer =  (state: IInitalReducerSaleReportZ,action: ISa
                 ...state, 
                 isOpenDraweSale: !state.isOpenDraweSale
             }
-        case PURCHASE_REPORT_Z_ACTIONS.OPEN_DRAWER_FILTER_PURCHASE:
+        case SALE_REPORT_Z_ACTIONS.OPEN_DRAWER_FILTER_SALE:
             return {
                 ...state, 
                 isOpenDrawerFilterSale: !state.isOpenDrawerFilterSale
             }
-        case PURCHASE_REPORT_Z_ACTIONS.CLEAR_DRAWER_FILTER_PURCHASE:
+        case SALE_REPORT_Z_ACTIONS.CLEAR_DRAWER_FILTER_SALE:
             return {
                 ...state, 
                 isOpenDrawerFilterSale: !state.isOpenDrawerFilterSale,
                 customFilters: initialCustomFiltersSaleBook,
                 shouldFetchSales: true
             } 
-        case PURCHASE_REPORT_Z_ACTIONS.APPLY_FILTER_PURCHASE:
+        case SALE_REPORT_Z_ACTIONS.APPLY_FILTER_SALE:
             return {
                 ...state, 
                 isOpenDrawerFilterSale: !state.isOpenDrawerFilterSale,
@@ -118,18 +119,18 @@ export const SaleReportZReducer =  (state: IInitalReducerSaleReportZ,action: ISa
                     nroInvoice: parsePayload.customFilters.nroInvoice,
                     toDate: parsePayload.customFilters.toDate,
                     type_transaction: parsePayload.customFilters.type_transaction,
-                    razon_social: parsePayload.customFilters.razon_social,
-                    nro_rif: parsePayload.customFilters.nro_rif,
+                    begin_invoice_number: parsePayload.customFilters.begin_invoice_number,
+                    until_invoice_number: parsePayload.customFilters.until_invoice_number
                 },
                 shouldFetchSales: true
             } 
-        case PURCHASE_REPORT_Z_ACTIONS.EDIT_PURCHASE:
+        case SALE_REPORT_Z_ACTIONS.EDIT_SALE:
             return {
                 ...state, 
                 isOpenDraweSale: !state.isOpenDraweSale, 
                 editSaleRecord: parsePayload.editSaleRecord
             }
-        case PURCHASE_REPORT_Z_ACTIONS.FETCH_PURCHASES_BY_PAGINATION:
+        case SALE_REPORT_Z_ACTIONS.FETCH_SALE_BY_PAGINATION:
             return {
                 ...state, 
                 customFilters: {
@@ -140,7 +141,7 @@ export const SaleReportZReducer =  (state: IInitalReducerSaleReportZ,action: ISa
                 shouldFetchSales: true
             }
 
-        case PURCHASE_REPORT_Z_ACTIONS.DELETE_PURCHASE_RECORD:
+        case SALE_REPORT_Z_ACTIONS.DELETE_SALE_RECORD:
             return {
                 ...state, 
                 deleteRecord: {

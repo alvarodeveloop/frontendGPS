@@ -26,12 +26,12 @@ const TableSaleReportZTotal: React.FC<ITableSaleReportZTotalComponent> = ({state
                 </thead>
                 <tbody className='text-center'>
                     <tr>
-                        <td>COMPRAS INTERNAS NO GRAVADAS</td>
+                        <td>VENTAS INTERNAS NO GRAVADAS</td>
                         <td>{state.graphicResults.total_without_iva}</td>
                         <td></td>
                     </tr>
                     <tr>
-                        <td>COMPRAS INTERNAS GRAVADAS POR ALICUOTA GENERAL</td>
+                        <td>VENTAS INTERNAS GRAVADAS POR ALICUOTA GENERAL</td>
                         <td>{state.graphicResults.total_base}</td>
                         <td>{state.graphicResults.total_iva}</td>
                     </tr>
@@ -44,7 +44,7 @@ const TableSaleReportZTotal: React.FC<ITableSaleReportZTotalComponent> = ({state
                                 state.graphicResults.total_base
                             }
                         </td>
-                        <td>{state.graphicResults.total_iva}</td>
+                        <td></td>
                     </tr>
                 </tbody>
             </Table>
@@ -52,7 +52,7 @@ const TableSaleReportZTotal: React.FC<ITableSaleReportZTotalComponent> = ({state
         <Col className='d-block d-sm-none'>
             <Row className='divTotalTableTotalMobile'>
                 {renderTotalAmounts(
-                    'COMPRAS INTERNAS NO GRAVADA:',
+                    'VENTAS INTERNAS NO GRAVADA:',
                     state.graphicResults.total_without_iva
                 )}
                 {renderTotalAmounts(
@@ -62,7 +62,7 @@ const TableSaleReportZTotal: React.FC<ITableSaleReportZTotalComponent> = ({state
             </Row>
             <Row className='divTotalTableTotalMobile'>
                 {renderTotalAmounts(
-                    'COMPRAS INTERNAS GRAVADAS:',
+                    'VENTAS INTERNAS GRAVADAS:',
                     state.graphicResults.total_base
                 )}
                 {renderTotalAmounts(
@@ -78,7 +78,7 @@ const TableSaleReportZTotal: React.FC<ITableSaleReportZTotalComponent> = ({state
                     state.graphicResults.total_base
                 )}
                 {renderTotalAmounts(
-                    'TOTAL IMPUESTO:',
+                    'TOTAL DEBITO FISCAL:',
                     state.graphicResults.total_iva
                 )}
             </Row>

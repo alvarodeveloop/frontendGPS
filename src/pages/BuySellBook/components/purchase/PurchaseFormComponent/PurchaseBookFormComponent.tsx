@@ -86,7 +86,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     const calculateTotalWithIva = useCallback((value: number) => {
         const totalIva = formatNumbersWithDecimas(+value * 16 /100);
         let totalPurchaseWithoutIva = getValues('purchases_without_credits_right');
-        totalPurchaseWithoutIva = totalPurchaseWithoutIva ?? 0;
+        totalPurchaseWithoutIva = Number(totalPurchaseWithoutIva) ?? 0;
         const totalWithIva = formatNumbersWithDecimas(+value + totalIva + totalPurchaseWithoutIva);
 
         setValue('tax_iva',totalIva);

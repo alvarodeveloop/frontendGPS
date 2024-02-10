@@ -154,7 +154,7 @@ const PurchaseReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod
                     <Doughnut
                         data={{
                             labels: [
-                                'VENTAS INTERNAS NO GRAVADAS',
+                                'COMPRAS INTERNAS NO GRAVADAS',
                                 'GENERAL',
                                 'TOTAL IVA'
                             ],

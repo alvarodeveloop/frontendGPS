@@ -8,8 +8,8 @@ import { getCurrentDate, getValueDateToForms } from '@main/utils/time'
 import CustomButton from '@main/components/Buttons/Button'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
 import SelectInput from '@main/components/SelectInput/SelectInput'
-import { PURCHASE_REPORT_Z_ACTIONS } from '@main/pages/ReportZ/reducers/purchaseReportZ.actions'
 import { IDrawerSaleReportZFilter, IDrawerSaleReportZFilterForm } from '../types/SaleReportZComponent.dto'
+import { SALE_REPORT_Z_ACTIONS } from '@main/pages/ReportZ/reducers/saleReportZ.action'
 
 const DrawerSaleReportZFilter: React.FC<IDrawerSaleReportZFilter> = ({
     state,
@@ -29,14 +29,15 @@ const DrawerSaleReportZFilter: React.FC<IDrawerSaleReportZFilter> = ({
             nroInvoice: state.customFilters.nroInvoice,
             toDate: state.customFilters.toDate,
             type_transaction: state.customFilters.type_transaction,
-            razon_social: state.customFilters.razon_social,
-            nro_rif: state.customFilters.nro_rif
+            begin_invoice_number: state.customFilters.begin_invoice_number,
+            until_invoice_number: state.customFilters.until_invoice_number
+            
         }
     })
 
     const onSubmitHandler : SubmitHandler<IDrawerSaleReportZFilterForm> = async data => {
         dispatchSale({
-            type: PURCHASE_REPORT_Z_ACTIONS.APPLY_FILTER_PURCHASE,
+            type: SALE_REPORT_Z_ACTIONS.APPLY_FILTER_SALE,
             payload: {
                 customFilters: {
                     ...state.customFilters,
@@ -45,8 +46,8 @@ const DrawerSaleReportZFilter: React.FC<IDrawerSaleReportZFilter> = ({
                     nroInvoice: data.nroInvoice,
                     toDate: data.toDate,
                     type_transaction: data.type_transaction,
-                    razon_social: data.razon_social,
-                    nro_rif: data.nro_rif
+                    begin_invoice_number: data.begin_invoice_number,
+                    until_invoice_number: data.until_invoice_number
                 }
             }
         })
@@ -55,7 +56,7 @@ const DrawerSaleReportZFilter: React.FC<IDrawerSaleReportZFilter> = ({
     const customToggleDrawer = () => {
         reset()
         dispatchSale({
-            type: PURCHASE_REPORT_Z_ACTIONS.CLEAR_DRAWER_FILTER_PURCHASE
+            type: SALE_REPORT_Z_ACTIONS.CLEAR_DRAWER_FILTER_SALE
         })
     }
 
@@ -127,10 +128,10 @@ const DrawerSaleReportZFilter: React.FC<IDrawerSaleReportZFilter> = ({
                         <Input 
                             errors={errors}
                             register={register}
-                            label='Razon social'
-                            name='razon_social'
-                            type='text'
-                            minLength={3}
+                            label='Inicio de lotes de factura'
+                            name='begin_invoice_number'
+                            type='number'
+                            min={1}
                         />
                     </Col>
                 </Row>
@@ -139,10 +140,10 @@ const DrawerSaleReportZFilter: React.FC<IDrawerSaleReportZFilter> = ({
                         <Input 
                             errors={errors}
                             register={register}
-                            label='Nro Rif'
-                            name='nro_rif'
-                            type='text'
-                            minLength={3}
+                            label='Fin de lotes de factura'
+                            name='until_invoice_number'
+                            type='number'
+                            min={1}
                         />
                     </Col>
                 </Row>

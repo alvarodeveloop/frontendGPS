@@ -6,6 +6,7 @@ import { Col, Container, Row, Tab } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import PurchaseReportZComponent from "./components/PurchaseReportZComponent/PurchaseReportZComponent";
 import CustomBreadcrumbs from "@main/components/Breadcrumbs/CustomBreadcrumbs";
+import SaleReportZComponent from "./components/SalesReportZComponent/SalesReportZComponent";
 
 export const ReportZ = () => {
 
@@ -39,7 +40,6 @@ export const ReportZ = () => {
             fill
             activeKey={activeKey}
             onSelect={(k) => tabActiveKeyHandler(k)}
-
           >
             <Tab eventKey="compras" title="Compras">
               {activeKey === "compras" && (
@@ -49,7 +49,11 @@ export const ReportZ = () => {
               )}
             </Tab>
             <Tab eventKey="ventas" title="Ventas">
-              Ventas z
+              {activeKey === "ventas" && (
+                <SaleReportZComponent 
+                  idPeriod={companySelector.currentCompany.idPeriod}
+                />
+              )}
             </Tab>
             <Tab eventKey="gastos" title="Gastos">
               Gastos z

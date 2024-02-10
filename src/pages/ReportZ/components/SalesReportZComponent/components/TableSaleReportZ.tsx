@@ -9,7 +9,7 @@ import { RowExpansibleTable } from '@main/components/Table/RowExpansibleTable'
 import RenderExpansibleRowButton from '@main/components/Table/RenderExpansibleRowButton'
 import { ITableSaleReportZComponent } from '../types/SaleReportZComponent.dto'
 
-const theadOrdinaryTable = ['#','Fecha','Tipo','empresa','Factura','Nro Orden','Base','Iva','Total','']
+const theadOrdinaryTable = ['#','Fecha','Tipo','Empresa','Lote','Cantidad','Nro Reporte','Base','Iva','Total','']
 
 const TableSaleReportZ: React.FC<ITableSaleReportZComponent> = ({
     editSale,
@@ -34,12 +34,12 @@ const TableSaleReportZ: React.FC<ITableSaleReportZComponent> = ({
                 <CustomTable
                         theads={theadOrdinaryTable}
                 >
-                    {state.purchases.map((purchase, index: number) => (
-                        <React.Fragment key={`tr-purchase-${index}-${purchase.invoice_nro_purchase}`}>
-                            <tr className={purchase.type_transaction === "03-Reg" ? 'anulateSale' : ''} key={`${purchase.invoice_nro_purchase}-purchase-${index}`}>
+                    {state.sales.map((sale, index: number) => (
+                        <React.Fragment key={`tr-sale-${index}-${sale.report_nro}`}>
+                            <tr className={sale.type_transaction === "03-Reg" ? 'anulateSale' : ''} key={`${sale.report_nro}-sale-${index}`}>
                                 <td className="tdFlex">
                                     <b>{index + 1}</b>
-                                    {purchase.excempt_amount > 0 && (
+                                    {sale.excempt_amount > 0 && (
                                         <RenderExpansibleRowButton
                                             index={index}
                                             isOpen={expandedRows.includes(index)}
@@ -48,28 +48,31 @@ const TableSaleReportZ: React.FC<ITableSaleReportZComponent> = ({
                                     )}
                                 </td>
                                 <td>
-                                    {getValueDateToDisplay(purchase.invoice_date)}
+                                    {getValueDateToDisplay(sale.invoice_date)}
                                 </td>
                                 <td>
-                                    {purchase.type_transaction}
+                                    {sale.type_transaction}
                                 </td>
                                 <td>
-                                    {purchase.razon_social} - {purchase.nro_rif} 
+                                    {sale.razon_social}
                                 </td>
                                 <td>
-                                    {purchase.invoice_nro_purchase}
+                                    {sale.begin_invoice_number} - {sale.until_invoice_number}
                                 </td>
                                 <td>
-                                    {purchase.nro_control_purchase}
+                                    {sale.invoice_nro}
                                 </td>
                                 <td>
-                                    {purchase.base}
+                                    {sale.report_nro}
                                 </td>
                                 <td>
-                                    {purchase.tax_iva} - {purchase.alicuota}%
+                                    {sale.base}
                                 </td>
                                 <td>
-                                    {purchase.total}
+                                    {sale.tax_iva} - {sale.alicuota}%
+                                </td>
+                                <td>
+                                    {sale.total}
                                 </td>
                                 <td className="">
                                     <RenderTooltip
@@ -81,7 +84,7 @@ const TableSaleReportZ: React.FC<ITableSaleReportZComponent> = ({
                                             type='button'
                                             color='secondary'
                                             text={<PencilFill />}
-                                            onClick={() => editSale(purchase)}
+                                            onClick={() => editSale(sale)}
                                         />
                                     </RenderTooltip>
                                     <RenderTooltip 
@@ -94,7 +97,7 @@ const TableSaleReportZ: React.FC<ITableSaleReportZComponent> = ({
                                             color='red'
                                             className='actionButtonsTable'
                                             text={<XCircle />}
-                                            onClick={() => deleteSaleHandler(purchase.id)}
+                                            onClick={() => deleteSaleHandler(sale.id)}
                                         />
                                     </RenderTooltip>
                                 </td>
@@ -103,7 +106,7 @@ const TableSaleReportZ: React.FC<ITableSaleReportZComponent> = ({
                                 expanded={expandedRows.includes(index)}
                             >
                                 <td className="trExpansibleStyle"></td>
-                                <td className="trExpansibleStyle">Compras Excentas de Iva: <b>{purchase.excempt_amount}</b></td>
+                                <td className="trExpansibleStyle">Compras Excentas de Iva: <b>{sale.excempt_amount}</b></td>
                                 <td colSpan={8} className="trExpansibleStyle"></td>
                             </RowExpansibleTable>
                         </React.Fragment>

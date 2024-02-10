@@ -60,7 +60,7 @@ input:-webkit-autofill:active {
       }
     }
   }
-  // Duplicated because `:-webkit-autofill` invalidates other selectors when grouped
+  // Duplicated because `:-webkit-autofill` invalidates other selectors when is grouped
 }
 
 .customInputFloating{

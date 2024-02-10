@@ -1,40 +1,61 @@
+import { ICreditNotesData } from "@main/components/FormCreditNotes/types/FormCreditNotes.dto";
 import { ISaleReportZActionReducer } from "@main/pages/ReportZ/reducers/saleReportZ.reducer";
 
 export interface ICustomFiltersSaleReportZ{
     fromDate: string;
     limit: number;
     nroControl: string;
-    nroInvoice: number | null;
+    nroInvoice: number | undefined;
     offset: number;
     toDate: string;
     isFullFetched: number;
     type_transaction: string;
-    razon_social: string;
-    nro_rif: string;
+    begin_invoice_number: number | undefined;
+    until_invoice_number: number | undefined;
+
 }
 
 export interface IDeleteRecordSaleReportZ{
     id: number;
 }
 
+
 export interface IFormSaleReportZ{
     id?: number,
     invoice_date: string;
-    nro_rif: string;
+    invoice_nro: number;
     razon_social : string;
-    invoice_nro_purchase: number | null;
-    nro_control_purchase: string;
+    creditNote: ICreditNotesData[];
     type_transaction: string;
     total: number;
     excempt_amount: number;
     base: number;
     alicuota: number;
     tax_iva: number;
+    iva_retained_buyer: number;
+}
+
+export interface ISaleResultReportZ{
+    id: number
+    invoice_date: string
+    razon_social: string
+    begin_invoice_number: number
+    until_invoice_number: number
+    invoice_nro: number
+    report_nro: number
+    creditNotes: ICreditNotesData[] 
+    type_transaction: string
+    total: number
+    excempt_amount: number
+    base: number;
+    alicuota: number
+    tax_iva: number
+    iva_retained_buyer: number
 }
 
 export interface IInitalReducerSaleReportZ{
     isLoading: boolean;
-    purchases: Required<IFormSaleReportZ>[];
+    sales: Required<ISaleResultReportZ>[];
     isOpenDraweSale: boolean;
     isOpenDrawerFilterSale: boolean;
     shouldFetchSales: boolean;
@@ -54,7 +75,7 @@ export interface ISaleReportZComponent{
 }
 
 export interface IGetSaleReportZResult{
-  purchases: Required<IFormSaleReportZ>[],
+  sales: Required<ISaleResultReportZ>[],
   total?: number
 }
 
@@ -64,7 +85,7 @@ export interface ITableSaleReportZTotalComponent{
 
 export interface ITableSaleReportZComponent{
     state: IInitalReducerSaleReportZ;
-    editSale: (param : IFormSaleReportZ) => void; 
+    editSale: (param : ISaleResultReportZ) => void; 
     deleteSaleHandler: (record: number) => void
 }
 
@@ -92,8 +113,8 @@ export interface IDrawerSaleReportZFilterForm{
     fromDate: string;
     toDate: string;
     nroControl: string;
-    nroInvoice: number | null;
+    nroInvoice: number | undefined;
     type_transaction: string;
-    razon_social: string;
-    nro_rif: string;
+    begin_invoice_number: number | undefined,
+    until_invoice_number: number | undefined
 }

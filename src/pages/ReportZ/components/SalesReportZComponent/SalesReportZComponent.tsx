@@ -1,44 +1,43 @@
 import React, { useCallback, useEffect, useReducer, useRef, useState } from 'react'
-import { PurchaseReportZInitialState, PurchaseReportZReducer } from '../../reducers/purchaseReportZ.reducer'
-import { IFormPurchaseReportZ, IPurchaseReportZComponent } from './types/SaleReportZComponent.dto';
 import reportZRoutes from '@main/api/routes/reportZ.routes';
-import { PURCHASE_REPORT_Z_ACTIONS } from '../../reducers/purchaseReportZ.actions';
 import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast';
 import LoadingComponent from '@main/components/Loading/LoadingComponent';
-import TablePurchaseReportZTotal from './components/TablePurchaseReportZTotal';
 import { Col, Row } from 'react-bootstrap';
 import { Doughnut } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import CustomButton from '@main/components/Buttons/Button';
 import CustomPagination from '@main/components/Pagination/CustomPagination';
-import TablePurchaseReportZ from './components/TableSaleReportZ';
 import ModalDelete from '@main/components/ModalDelete/ModalDelete';
-import DrawerPurchaseReportZ from './components/DrawerSaleReportZ';
 import DrawerPurchaseReportZFilter from './components/DrawerSaleReportZFilter';
+import { ISaleReportZComponent, ISaleResultReportZ } from './types/SaleReportZComponent.dto';
+import TableSaleReportZTotal from './components/TableSaleReportZTotal';
+import { SaleReportZInitialState, SaleReportZReducer } from '../../reducers/saleReportZ.reducer';
+import TableSaleReportZ from './components/TableSaleReportZ';
+import DrawerSaleReportZ from './components/DrawerSaleReportZ';
+import { SALE_REPORT_Z_ACTIONS } from '../../reducers/saleReportZ.action';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) => {
-    const [state,dispatch] = useReducer(PurchaseReportZReducer,PurchaseReportZInitialState);
+const SaleReportZComponent: React.FC<ISaleReportZComponent> = ({idPeriod}) => {
+    const [state,dispatch] = useReducer(SaleReportZReducer,SaleReportZInitialState);
     const [isOpenModalDelete, setIsOpenModalDelete] = useState<boolean>(false);
     const idPeriodRef = useRef(idPeriod);
 
     const fetchData = useCallback(async () => {
         try {
-            const result = await reportZRoutes.getPurchases(state.customFilters);
+            const result = await reportZRoutes.getSales(state.customFilters);
             let totalSumGraphics = undefined;
             if(state.customFilters.isFullFetched){
-                totalSumGraphics = await reportZRoutes.getSumPurchases(state.customFilters);
-                console.log(totalSumGraphics);
+                totalSumGraphics = await reportZRoutes.getSumSales(state.customFilters);
             }
 
             dispatch({
-                type: PURCHASE_REPORT_Z_ACTIONS.FETCHED_PURCHASES,
+                type: SALE_REPORT_Z_ACTIONS.FETCHED_SALE,
                 payload:{
                     isLoading: false,
-                    purchases: result.data.purchases,
-                    shouldFetchPurchases: false,
-                    totalPurchases: result.data.total,
+                    sales: result.data.sales,
+                    shouldFetchSales: false,
+                    totalSales: result.data.total,
                     graphicResults:{
                         total_base: totalSumGraphics?.data.total_base ?? state.graphicResults.total_base,
                         total_iva: totalSumGraphics?.data.total_iva ?? state.graphicResults.total_iva,
@@ -50,18 +49,18 @@ const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) =
         } catch (error) {
             displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE);
         }
-    },[state.customFilters])
+    },[state.customFilters,state.graphicResults])
     
     useEffect(() => {
-        if(state.shouldFetchPurchases){
+        if(state.shouldFetchSales){
             fetchData();
         }
-    },[state.shouldFetchPurchases, fetchData]);
+    },[state.shouldFetchSales, fetchData]);
 
     useEffect(() => {
         if(idPeriod !== idPeriodRef.current){
             dispatch({
-                type: PURCHASE_REPORT_Z_ACTIONS.FETCH_PURCHASES
+                type: SALE_REPORT_Z_ACTIONS.FETCH_SALE
             })
             idPeriodRef.current = idPeriod
         }
@@ -69,7 +68,7 @@ const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) =
 
     const handleChangePagination = (offset: number) => {
             dispatch({
-                type: PURCHASE_REPORT_Z_ACTIONS.FETCH_PURCHASES_BY_PAGINATION,
+                type: SALE_REPORT_Z_ACTIONS.FETCH_SALE_BY_PAGINATION,
                 payload:{
                     customFilters: {
                         ...state.customFilters,
@@ -81,33 +80,33 @@ const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) =
 
     const toggleDrawer = useCallback(() => {
     dispatch({
-      type: PURCHASE_REPORT_Z_ACTIONS.OPEN_DRAWER_PURCHASE
+      type: SALE_REPORT_Z_ACTIONS.OPEN_DRAWER_SALE
     })
   },[])
 
   const toggleDrawerFilter = useCallback(() => {
     dispatch({
-      type: PURCHASE_REPORT_Z_ACTIONS.OPEN_DRAWER_FILTER_PURCHASE
+      type: SALE_REPORT_Z_ACTIONS.OPEN_DRAWER_FILTER_SALE
     })
   },[])
 
-  const editPurchase = useCallback((purchaseEdit: IFormPurchaseReportZ) => {
+  const editSale = useCallback((saleEdit: ISaleResultReportZ) => {
     dispatch({
-      type: PURCHASE_REPORT_Z_ACTIONS.EDIT_PURCHASE,
+      type: SALE_REPORT_Z_ACTIONS.EDIT_SALE,
       payload:{
-        editPurchaseRecord: {
-          alicuota: purchaseEdit.alicuota,
-          base: purchaseEdit.base,
-          invoice_date: purchaseEdit.invoice_date,
-          nro_control_purchase: purchaseEdit.nro_control_purchase,
-          excempt_amount: purchaseEdit.excempt_amount,
-          nro_rif: purchaseEdit.nro_rif,
-          invoice_nro_purchase: purchaseEdit.invoice_nro_purchase,
-          razon_social: purchaseEdit.razon_social,
-          tax_iva: purchaseEdit.tax_iva,
-          total: purchaseEdit.total,
-          type_transaction: purchaseEdit.type_transaction,
-          id: purchaseEdit.id
+        editSaleRecord: {
+          alicuota: saleEdit.alicuota,
+          base: saleEdit.base,
+          invoice_date: saleEdit.invoice_date,
+          excempt_amount: saleEdit.excempt_amount,
+          razon_social: saleEdit.razon_social,
+          tax_iva: saleEdit.tax_iva,
+          total: saleEdit.total,
+          type_transaction: saleEdit.type_transaction,
+          id: saleEdit.id,
+          creditNote: saleEdit.creditNotes,
+          invoice_nro: saleEdit.invoice_nro,
+          iva_retained_buyer: saleEdit.iva_retained_buyer
         }
       }
     })
@@ -119,7 +118,7 @@ const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) =
 
     const deletePurchaseHandler = (param: number) => {
         dispatch({
-            type: PURCHASE_REPORT_Z_ACTIONS.DELETE_PURCHASE_RECORD,
+            type: SALE_REPORT_Z_ACTIONS.DELETE_SALE_RECORD,
             payload: {
                 deleteRecord: {
                     id: param
@@ -136,7 +135,7 @@ const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) =
             displayToastSuccessMessages('Compra eliminada con éxito');
             displayModalDeleteHandler()
             dispatch({
-                type: PURCHASE_REPORT_Z_ACTIONS.FETCH_PURCHASES
+                type: SALE_REPORT_Z_ACTIONS.FETCH_SALE
             })
         } catch (error) {
             displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE)
@@ -147,7 +146,7 @@ const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) =
         <>
             {state.isLoading && <LoadingComponent />}
             <Row className='justify-content-between mt-4 align-items-center g-0'>
-                <TablePurchaseReportZTotal 
+                <TableSaleReportZTotal 
                     state={state}
                 />
                 <Col xl={3} className="graphicDoughnutContainer d-none d-xl-flex justify-content-center">
@@ -181,7 +180,7 @@ const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) =
                     <CustomButton
                         size="sm"
                         color='main'
-                        text={<span>Crear nueva Compra</span>}
+                        text={<span>Crear nueva Venta</span>}
                         type='button'
                         block
                         onClick={toggleDrawer} 
@@ -198,20 +197,20 @@ const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) =
                 </Col>
             </Row>
             <br/>
-            <TablePurchaseReportZ 
-                editPurchase={editPurchase}
+            <TableSaleReportZ 
+                editSale={editSale}
                 state={state}
-                deletePurchaseHandler={deletePurchaseHandler}
+                deleteSaleHandler={deletePurchaseHandler}
             />
             <Row className='justify-content-center justify-content-md-between p-4 pd-lg-0'>
                 <Col xs={12} lg={2} md={3} className='text-center mt-2 mt-md-4 mt-lg-0'>
-                    Total de registros: <b>{state.totalPurchases}</b>
+                    Total de registros: <b>{state.totalSales}</b>
                 </Col>
                 <Col xs={8} md={2} lg={2} className="mt-4 mt-lg-0 d-flex justify-content-center">
                     <CustomPagination 
                         limit={state.customFilters.limit}
                         onPageChange={handleChangePagination}
-                        totalRecords={state.totalPurchases}
+                        totalRecords={state.totalSales}
                         currentPage={state.customFilters.offset}
                     />
                 </Col>
@@ -223,16 +222,16 @@ const SaleReportZComponent: React.FC<IPurchaseReportZComponent> = ({idPeriod}) =
                 isOpenModal={isOpenModalDelete}
                 title='Eliminar Compra'
             />
-            <DrawerPurchaseReportZ
+            <DrawerSaleReportZ
                 toggleDrawer={toggleDrawer}
-                isOpen={state.isOpenDrawePurchase}
-                dispatchPurchase={dispatch}
-                editPurchase={state.editPurchaseRecord}
+                isOpen={state.isOpenDraweSale}
+                dispatchSale={dispatch}
+                editSale={state.editSaleRecord}
             />
 
             <DrawerPurchaseReportZFilter
                 toggleDrawer={toggleDrawerFilter}
-                dispatchPurchase={dispatch}
+                dispatchSale={dispatch}
                 state={state}
             />
         </>        
