@@ -23,7 +23,6 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
     dispatchSale,
     editSale
 }) => {
-
     const [activeKey, setActiveKey] = useState<string>('venta');
     const [creditNotes, setCreditNotes] = useState<ICreditNotesData[]>([])
 
@@ -31,33 +30,52 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
         return getCurrentDate();
     },[]);
 
-    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, getValues} = useForm<IFormSaleReportZ>({
+    const {
+        register,
+        handleSubmit, 
+        formState: { errors, isValid, isSubmitting }, 
+        reset, 
+        setValue, 
+        getValues,
+        setFocus
+    } = useForm<IFormSaleReportZ>({
         mode: 'onBlur',
         defaultValues: {
             invoice_date: getValueDateToForms(currentDate),
             type_transaction: commonTypeTransactions[0],
             alicuota: 16,
+            razon_social: 'REPORTE_Z'
         }
-    })
+    })  
+
+    const setEditData = useCallback((dataToEdit: IFormSaleReportZ) => {
+        if(dataToEdit.id && dataToEdit.id > 0){
+            setValue('alicuota',dataToEdit.alicuota);
+            setValue('base',dataToEdit.base);
+            setValue('invoice_date',getValueDateToForms(dataToEdit.invoice_date));
+            setValue('invoice_nro',dataToEdit.invoice_nro);
+            setValue('excempt_amount',dataToEdit.excempt_amount);
+            setValue('razon_social',dataToEdit.razon_social);
+            setValue('tax_iva',dataToEdit.tax_iva);
+            setValue('total',dataToEdit.total);
+            setValue('type_transaction',dataToEdit.type_transaction);
+            setValue('iva_retained_buyer',dataToEdit.iva_retained_buyer);
+            setCreditNotes(dataToEdit.creditNote);
+        }
+    },[setValue])
 
     useEffect(() => {
         if(!isOpenDrawer){
+            setCreditNotes([]);
+            setActiveKey('venta');
             reset()
         }else{
-            if(editSale.id && editSale.id > 0){
-                setValue('alicuota',editSale.alicuota);
-                setValue('base',editSale.base);
-                setValue('invoice_date',getValueDateToForms(editSale.invoice_date));
-                setValue('invoice_nro',editSale.invoice_nro);
-                setValue('excempt_amount',editSale.excempt_amount);
-                setValue('razon_social',editSale.razon_social);
-                setValue('tax_iva',editSale.tax_iva);
-                setValue('total',editSale.total);
-                setValue('type_transaction',editSale.type_transaction);
-                setValue('iva_retained_buyer',editSale.iva_retained_buyer);
-            }
+            setEditData(editSale)
+            setTimeout(() => {
+                setFocus('invoice_nro')
+            },200)
         }
-    },[isOpenDrawer,reset,editSale,setValue])
+    },[isOpenDrawer,reset,editSale,setValue,setEditData,setFocus])
 
     const onSubmit : SubmitHandler<IFormSaleReportZ> = async data => {
         try {
@@ -96,7 +114,7 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
     const calculateTotalWithIva = useCallback((value: number) => {
         const totalIva = formatNumbersWithDecimas(+value * 16 /100);
         let totalSaleWithoutIva = getValues('excempt_amount');
-        totalSaleWithoutIva = Number(totalSaleWithoutIva) ?? 0;
+        totalSaleWithoutIva = totalSaleWithoutIva ? Number(totalSaleWithoutIva) : 0;
         const totalWithIva = formatNumbersWithDecimas(+value + totalIva + totalSaleWithoutIva);
 
         setValue('tax_iva',totalIva);
@@ -124,9 +142,9 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
     const onSubmitHandlerCreditNote = useCallback((creditNote: ICreditNotesForm, isEdit: boolean, index? : number) => {
         if(!isEdit){
             setCreditNotes([...creditNotes,{
-                creditNote: creditNote.creditNote,
-                idInvoiceAffected: creditNote.idInvoiceAffected,
-                totalCreditNote: creditNote.totalCreditNote,
+                credit_note: creditNote.credit_note,
+                id_invoice_affected: creditNote.id_invoice_affected,
+                total: creditNote.total,
                 typeInvoice: creditNote.typeInvoice
             }]);
         }else{
@@ -190,6 +208,7 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
                                 required
                                 register={register}
                                 type='text'
+                                readonly
                             />
                         </Col>
                         <Col xs={12} md={6} lg={6}>
@@ -203,31 +222,6 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
                                     title: type,
                                     value: type
                                 }))}
-                            />
-                        </Col>
-                    </Row>
-                    <Row className=''>
-                        <Col xs={12} md={6} lg={6}>
-                            <Input 
-                                errors={errors}
-                                label='Ventas sin derecho a Crédito'
-                                name='excempt_amount'
-                                step='0.01'
-                                register={register}
-                                type='number'
-                                min={0}
-                                onChange={setTotalIvaBySaleWithoutCredit}
-                            />
-                        </Col>
-                        <Col xs={12} md={6} lg={6}>
-                            <Input 
-                                errors={errors}
-                                label='Iva Retenido (Comprador)'
-                                name='iva_retained_buyer'
-                                step='0.01'
-                                register={register}
-                                type='number'
-                                min={0}
                             />
                         </Col>
                     </Row>
@@ -254,6 +248,31 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
                                 register={register}
                                 type='number'
                                 readonly
+                            />
+                        </Col>
+                    </Row>
+                    <Row className=''>
+                        <Col xs={12} md={6} lg={6}>
+                            <Input 
+                                errors={errors}
+                                label='Ventas sin derecho a Crédito'
+                                name='excempt_amount'
+                                step='0.01'
+                                register={register}
+                                type='number'
+                                min={0}
+                                onChange={setTotalIvaBySaleWithoutCredit}
+                            />
+                        </Col>
+                        <Col xs={12} md={6} lg={6}>
+                            <Input 
+                                errors={errors}
+                                label='Iva Retenido (Comprador)'
+                                name='iva_retained_buyer'
+                                step='0.01'
+                                register={register}
+                                type='number'
+                                min={0}
                             />
                         </Col>
                     </Row>

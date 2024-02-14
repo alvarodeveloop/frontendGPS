@@ -23,7 +23,8 @@ const FormCompanyDesktop: React.FC<IFormCompanyDesktop<ICompaniesForm>> = ({
     removePeriodFiscalHandler,
     setPeriodFiscalHandler,
     removeRRLLHandler,
-    setRepresentanteLegal
+    setRepresentanteLegal,
+    watch
 }) => {
   return (
     <>
@@ -45,6 +46,7 @@ const FormCompanyDesktop: React.FC<IFormCompanyDesktop<ICompaniesForm>> = ({
                     stepFormHandler={() => {}}
                     isValidPrincipalForm={isValid}
                     cancelToggleDrawer={() => {}}
+                    watch={watch}
                 />
             </Tab>
             <Tab eventKey="rrll" title="Representantes Legales">
@@ -56,7 +58,7 @@ const FormCompanyDesktop: React.FC<IFormCompanyDesktop<ICompaniesForm>> = ({
                     cancelToggleDrawer={() => {}}
                 />
             </Tab>
-            <Tab eventKey="periodo_fiscal" title="Periodos Fiscales">
+            <Tab eventKey="periodo_fiscal" title="Ejercicios Fiscales">
                 <FormCompanyPeriodFiscal 
                     periodFiscal={periodFiscal}
                     removePeriodFiscalHandler={removePeriodFiscalHandler}

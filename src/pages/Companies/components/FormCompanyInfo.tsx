@@ -14,7 +14,8 @@ const FormCompanyInfo: React.FC<IFormCompanyInfo<ICompaniesForm>> = ({
     register,
     stepFormHandler,
     isValidPrincipalForm,
-    cancelToggleDrawer
+    cancelToggleDrawer,
+    watch
 }) => {
   return (
     <>
@@ -105,6 +106,7 @@ const FormCompanyInfo: React.FC<IFormCompanyInfo<ICompaniesForm>> = ({
                             type={'radio'}
                             id={`contribuyente-radio-especial`}
                             label={`Especial`}
+                            checked={!!watch('contribuyente_especial')}
                             {...register('contribuyente_especial',{required: true})}
                             value={1}
                         />
@@ -114,7 +116,7 @@ const FormCompanyInfo: React.FC<IFormCompanyInfo<ICompaniesForm>> = ({
                             type={'radio'}
                             id={`contribuyente-radio-ordinario`}
                             label={`Ordinario`}
-                            defaultChecked
+                            checked={!!watch('contribuyente_especial')}
                             {...register('contribuyente_especial',{required: true})}
                             value={0}
                         />

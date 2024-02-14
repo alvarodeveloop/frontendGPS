@@ -25,7 +25,7 @@ const PurchaseReportZFormComponent: React.FC<IPurchaseReportZFormComponet> = ({
         return getCurrentDate();
     },[]);
 
-    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, getValues} = useForm<IFormPurchaseReportZ>({
+    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, getValues, setFocus} = useForm<IFormPurchaseReportZ>({
         mode: 'onBlur',
         defaultValues: {
             invoice_date: getValueDateToForms(currentDate),
@@ -34,25 +34,32 @@ const PurchaseReportZFormComponent: React.FC<IPurchaseReportZFormComponet> = ({
         }
     })
 
+    const setEditDataHandler = useCallback((editData : IFormPurchaseReportZ) => {
+        if(editData.id && editData.id > 0){
+            setValue('alicuota',editData.alicuota);
+            setValue('base',editData.base);
+            setValue('invoice_date',getValueDateToForms(editData.invoice_date));
+            setValue('nro_control_purchase',editData.nro_control_purchase);
+            setValue('invoice_nro_purchase',editData.invoice_nro_purchase);
+            setValue('nro_rif',editData.nro_rif);
+            setValue('excempt_amount',editData.excempt_amount);
+            setValue('razon_social',editData.razon_social);
+            setValue('tax_iva',editData.tax_iva);
+            setValue('total',editData.total);
+            setValue('type_transaction',editData.type_transaction);
+        }
+    },[setValue])
+
     useEffect(() => {
         if(!isOpenDrawer){
             reset()
         }else{
-            if(editPurchase.id && editPurchase.id > 0){
-                setValue('alicuota',editPurchase.alicuota);
-                setValue('base',editPurchase.base);
-                setValue('invoice_date',getValueDateToForms(editPurchase.invoice_date));
-                setValue('nro_control_purchase',editPurchase.nro_control_purchase);
-                setValue('invoice_nro_purchase',editPurchase.invoice_nro_purchase);
-                setValue('nro_rif',editPurchase.nro_rif);
-                setValue('excempt_amount',editPurchase.excempt_amount);
-                setValue('razon_social',editPurchase.razon_social);
-                setValue('tax_iva',editPurchase.tax_iva);
-                setValue('total',editPurchase.total);
-                setValue('type_transaction',editPurchase.type_transaction);
-            }
+            setEditDataHandler(editPurchase)
+            setTimeout(() => {
+                setFocus('nro_rif')
+            },200);
         }
-    },[isOpenDrawer,reset,editPurchase,setValue])
+    },[isOpenDrawer,reset,editPurchase,setValue,setEditDataHandler,setFocus])
 
     const onSubmit : SubmitHandler<IFormPurchaseReportZ> = async data => {
         try {
@@ -87,7 +94,7 @@ const PurchaseReportZFormComponent: React.FC<IPurchaseReportZFormComponet> = ({
     const calculateTotalWithIva = useCallback((value: number) => {
         const totalIva = formatNumbersWithDecimas(+value * 16 /100);
         let totalPurchaseWithoutIva = getValues('excempt_amount');
-        totalPurchaseWithoutIva = Number(totalPurchaseWithoutIva) ?? 0;
+        totalPurchaseWithoutIva = totalPurchaseWithoutIva ? Number(totalPurchaseWithoutIva) : 0;
         const totalWithIva = formatNumbersWithDecimas(+value + totalIva + totalPurchaseWithoutIva);
 
         setValue('tax_iva',totalIva);

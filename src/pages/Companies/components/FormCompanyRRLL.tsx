@@ -70,7 +70,7 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
             </Col>
         </Row>
         <CustomTable
-            theads={['RIf', 'Nombre','']}
+            theads={['Nombre', 'RIf','']}
         >
             {representantesLegales.map((rrll, index: number) => (
                 <tr key={`rrll-tr-${index}`}>

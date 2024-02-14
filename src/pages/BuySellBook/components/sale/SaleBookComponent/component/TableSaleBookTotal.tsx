@@ -4,12 +4,17 @@ import { ITableSaleBookTotalComponent } from '../types/SaleBookComponent.dto';
 
 const TableSaleBookTotal: React.FC<ITableSaleBookTotalComponent> = ({state}) => {
 
-    const renderTotalAmounts = (text:string , total: number) => (
+    const renderTotalAmounts = (text:string , total: number | undefined) => (
         <Col>
             <p className='mainWordMobileTotal'>{text}</p> 
             <span className='totalMobileTotalTable'>{total}</span>
         </Col>
     )
+
+    const calculateAddedTotal = (num1: number | undefined, number2: number | undefined) => {
+        if(num1 !== undefined && number2 !== undefined) return num1 + number2;
+        return undefined
+    }
 
   return (
     <>
@@ -40,9 +45,10 @@ const TableSaleBookTotal: React.FC<ITableSaleBookTotalComponent> = ({state}) => 
                         <td>TOTAL DEBITO FISCAL</td>
                         <td>
                             {
-                                state.graphicResults.total_without_iva
-                                +
-                                state.graphicResults.total_base
+                                calculateAddedTotal(
+                                    state.graphicResults.total_without_iva,
+                                    state.graphicResults.total_base
+                                )
                             }
                         </td>
                         <td>{state.graphicResults.total_iva}</td>
@@ -74,9 +80,10 @@ const TableSaleBookTotal: React.FC<ITableSaleBookTotalComponent> = ({state}) => 
             <Row className='divTotalTableTotalMobile'>
                 {renderTotalAmounts(
                     'TOTAL DEBITO FISCAL:',
-                    state.graphicResults.total_without_iva
-                    +
-                    state.graphicResults.total_base
+                    calculateAddedTotal(
+                        state.graphicResults.total_without_iva,
+                        state.graphicResults.total_base
+                    )
                 )}
                 {renderTotalAmounts(
                     'TOTAL IMPUESTO:',

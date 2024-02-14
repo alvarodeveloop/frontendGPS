@@ -80,7 +80,7 @@ const FormCompanyPeriodFiscal: React.FC<ICompanyFormPeriod> = ({
             <Col xs={10} sm={6} lg={4}>
                 <Input 
                     errors={errors}
-                    label='Periodo'
+                    label='Ejercicio'
                     name='period'
                     required
                     maxLength={4}
@@ -115,7 +115,7 @@ const FormCompanyPeriodFiscal: React.FC<ICompanyFormPeriod> = ({
             )}
         </Row>
         <CustomTable
-            theads={['Periodo','']}
+            theads={['Ejercicio','']}
         >
             {periodFiscal.map((periodFiscal, index: number) => (
                 <tr key={`periodFiscal-tr-${index}`}>

@@ -19,7 +19,8 @@ const FormCompanyMobile: React.FC<IFormCompanyMobile<ICompaniesForm>> = ({
     removeRRLLHandler,
     setRepresentanteLegal,
     isOpenDrawer,
-    cancelToggleDrawer
+    cancelToggleDrawer,
+    watch
 }) => {
     
     const [steps, setSteps] = useState<number>(1);
@@ -79,6 +80,7 @@ const FormCompanyMobile: React.FC<IFormCompanyMobile<ICompaniesForm>> = ({
             stepFormHandler={stepFormHandler}
             isValidPrincipalForm={isValid}
             cancelToggleDrawer={cancelToggleDrawer}
+            watch={watch}
         />
     },[
         errors,
@@ -88,7 +90,8 @@ const FormCompanyMobile: React.FC<IFormCompanyMobile<ICompaniesForm>> = ({
         register,
         stepFormHandler,
         isValid,
-        cancelToggleDrawer
+        cancelToggleDrawer,
+        watch
     ]);
 
     if(steps === 1) return Step1Form;

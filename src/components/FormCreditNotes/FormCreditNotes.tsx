@@ -21,31 +21,41 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     })
 
     const onSubmit = async () => {
-        const creditNote = getValues('creditNote');
-        const idInvoiceAffected = getValues('idInvoiceAffected');       
-        const total = getValues('totalCreditNote');       
-        reset()
+        const credit_note = getValues('credit_note');
+        const id_invoice_affected = getValues('id_invoice_affected');       
+        const total = getValues('total');       
+        reset({
+            credit_note: '',
+            id_invoice_affected: 0,
+            total: 0,
+            typeInvoice
+        })
         setIndexCreditNote(undefined);
         const isEdit = indexCreditNote !== undefined ? true : false;
 
         onSubmitHandler({
-            creditNote,
-            idInvoiceAffected,
-            totalCreditNote: total,
+            credit_note,
+            id_invoice_affected,
+            total: total,
             typeInvoice
         },isEdit,indexCreditNote);
 
     }
 
     const editCreditNote = (data: ICreditNotesForm, index: number) => {
-        setValue('creditNote',data.creditNote);
-        setValue('idInvoiceAffected',data.idInvoiceAffected);
-        setValue('totalCreditNote',data.totalCreditNote);
+        setValue('credit_note',data.credit_note);
+        setValue('id_invoice_affected',data.id_invoice_affected);
+        setValue('total',data.total);
         setIndexCreditNote(index);
     } 
 
     const cancelEditCreditNote = () => {
-        reset();
+        reset({
+            credit_note: '',
+            id_invoice_affected: 0,
+            total: 0,
+            typeInvoice
+        })
         setIndexCreditNote(undefined);
     }
 
@@ -60,7 +70,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                 <Input 
                     errors={errors}
                     label='Nota Credito'
-                    name='creditNote'
+                    name='credit_note'
                     required
                     register={register}
                     type='text'
@@ -70,7 +80,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                 <Input 
                     errors={errors}
                     label='Nro Factura Afectada'
-                    name='idInvoiceAffected'
+                    name='id_invoice_affected'
                     required
                     register={register}
                     type='number'
@@ -82,7 +92,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                 <Input 
                     errors={errors}
                     label='Total'
-                    name='totalCreditNote'
+                    name='total'
                     required
                     register={register}
                     type='number'
@@ -120,10 +130,10 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             theads={['Nota Credito', 'Nro Factura Afectada','Total','']}
         >
             {creditNotes.map((creditNote, index: number) => (
-                <tr key={`${creditNote.creditNote}-${creditNote.idInvoiceAffected}-tr-${index}`}>
-                    <td>{creditNote.creditNote}</td>
-                    <td>{creditNote.idInvoiceAffected}</td>
-                    <td>{creditNote.totalCreditNote}</td>
+                <tr key={`${creditNote.credit_note}-${creditNote.id_invoice_affected}-tr-${index}`}>
+                    <td>{creditNote.credit_note}</td>
+                    <td>{creditNote.id_invoice_affected}</td>
+                    <td>{creditNote.total}</td>
                     <td>
                         <CustomButton
                             type='button'

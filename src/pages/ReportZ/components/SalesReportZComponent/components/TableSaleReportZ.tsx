@@ -8,13 +8,16 @@ import { Col, Row } from 'react-bootstrap'
 import { RowExpansibleTable } from '@main/components/Table/RowExpansibleTable'
 import RenderExpansibleRowButton from '@main/components/Table/RenderExpansibleRowButton'
 import { ITableSaleReportZComponent } from '../types/SaleReportZComponent.dto'
+import { ICreditNotesData } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
+import { SALE_REPORT_Z_ACTIONS } from '@main/pages/ReportZ/reducers/saleReportZ.action'
 
 const theadOrdinaryTable = ['#','Fecha','Tipo','Empresa','Lote','Cantidad','Nro Reporte','Base','Iva','Total','']
 
 const TableSaleReportZ: React.FC<ITableSaleReportZComponent> = ({
     editSale,
     state,
-    deleteSaleHandler
+    deleteSaleHandler,
+    dispatchSale
 }) => {
 
     const [expandedRows, setExpandedRows] = useState<number[]>([]);
@@ -28,6 +31,38 @@ const TableSaleReportZ: React.FC<ITableSaleReportZComponent> = ({
         setExpandedRows(newExpandedRows);
     };
     
+    const displayModalCreditNotes = (creditNotes: ICreditNotesData[]) => {
+        dispatchSale({
+            type: SALE_REPORT_Z_ACTIONS.SET_CREDIT_NOTES_DISPLAY,
+            payload: {
+                creditNotesDisplay: creditNotes
+            }
+        })
+    }
+
+
+    const renderCreditNoteLink = (creditNotes: ICreditNotesData[]) => {
+        if(creditNotes.length){
+            return (
+                <RenderTooltip
+                    position='top' 
+                    message={"Haga click para visualizarlas"}
+                    trigger={['hover','focus']}
+                >
+                    <CustomButton 
+                        color='secondary'
+                        type='button'
+                        text={`Notas Credito: ${creditNotes.length}`}
+                        onClick={() => displayModalCreditNotes(creditNotes)}
+                        size='sm'
+                    />
+                </RenderTooltip>
+            )
+        }
+
+        return <span>Sin N/C</span>
+    }
+
     return (
         <Row className='g-0 d-none d-lg-flex'>
             <Col>
@@ -106,8 +141,10 @@ const TableSaleReportZ: React.FC<ITableSaleReportZComponent> = ({
                                 expanded={expandedRows.includes(index)}
                             >
                                 <td className="trExpansibleStyle"></td>
-                                <td className="trExpansibleStyle">Compras Excentas de Iva: <b>{sale.excempt_amount}</b></td>
-                                <td colSpan={8} className="trExpansibleStyle"></td>
+                                <td className="trExpansibleStyle">Ventas Excentas de Iva: <b>{sale.excempt_amount}</b></td>
+                                <td className="trExpansibleStyle">Iva Retenido (Comprador): <b>{sale.iva_retained_buyer}</b></td>
+                                <td className="trExpansibleStyle">{renderCreditNoteLink(sale.creditNotes)}</td>
+                                <td colSpan={7} className="trExpansibleStyle"></td>
                             </RowExpansibleTable>
                         </React.Fragment>
                     ))}

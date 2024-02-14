@@ -11,7 +11,7 @@ const editCompanyInitialState = {
         municipio: '',
         razon_social: '',
         rif: '' ,
-        fecha_impositiva: new Date(),
+        fecha_impositiva: '',
         contribuyente_especial: 0,
         rrll: []
 
@@ -28,7 +28,8 @@ const companyFiltersInitial = {
     id_estado: 0,
     id_municipio: 0,
     limit: 6,
-    offset: 1
+    offset: 1,
+    shouldFetchAll: true
 }
 
 export const CompanyReducerInitialState: IInitialStateReducer = {
@@ -37,7 +38,7 @@ export const CompanyReducerInitialState: IInitialStateReducer = {
     isOpenDrawerFilter: false,
     estados: [],
     companies: [],
-    fetchCompanies: false,
+    fetchCompanies: true,
     editCompany: editCompanyInitialState,
     isOpenModalDelete: false,
     deleteCompanyData: deleteCompanyDataInitial,
@@ -50,27 +51,12 @@ export const CompanyReducer =  (state: IInitialStateReducer,action: IActionReduc
 
     const parsePayload = payload as IInitialStateReducer;
 
-    switch (type) {
-        case CompaniesActions.INITIAL_RENDER:
+    switch (type) {   
+        case CompaniesActions.FETCH_COMPANIES:
             return {
                 ...state,
-                companies: parsePayload.companies,
-                isLoading: parsePayload.isLoading,
-                estados: parsePayload.estados,
-                totalCompanies: parsePayload.totalCompanies
-            }    
-        case CompaniesActions.STORE_COMPANY:
-            return {
-                ...state,
-                isLoading: !state.isLoading,
-                isOpenDrawer: !state.isOpenDrawer,
-                fetchCompanies: !state.fetchCompanies
-            }
-
-        case CompaniesActions.IS_LOADING:
-            return {
-                ...state,
-                isLoading: !state.isLoading,
+                isLoading: true,
+                fetchCompanies: true
             }
         
         case CompaniesActions.TOGGLE_DRAWER:
@@ -86,15 +72,21 @@ export const CompanyReducer =  (state: IInitialStateReducer,action: IActionReduc
                 isOpenDrawerFilter: !state.isOpenDrawerFilter
             }
         
-        case CompaniesActions.FETCH_COMPANIES:
+        case CompaniesActions.FETCHED_COMPANIES:
             if(!payload) return state;
             return {
                 ...state,
                 companies: parsePayload.companies,
-                isLoading: false,
-                fetchCompanies: !state.fetchCompanies,
-                editCompany: editCompanyInitialState,
-                totalCompanies: parsePayload.totalCompanies
+                isLoading: false,   
+                fetchCompanies: false,
+                totalCompanies: parsePayload.totalCompanies,
+                estados: parsePayload.estados ?? state.estados, 
+                isOpenDrawer: false,
+                isOpenModalDelete: false,
+                companyFilters: {
+                    ...state.companyFilters,
+                    shouldFetchAll: false
+                }
             }
         
         case CompaniesActions.EDIT_COMPANY:
@@ -131,7 +123,7 @@ export const CompanyReducer =  (state: IInitialStateReducer,action: IActionReduc
         case CompaniesActions.FILTER_COMPANIES:
             return {
                 ...state,
-                fetchCompanies: !state.fetchCompanies,
+                fetchCompanies: true,
                 companyFilters: {
                     ...parsePayload.companyFilters,
                     limit: state.companyFilters.limit,
@@ -143,8 +135,11 @@ export const CompanyReducer =  (state: IInitialStateReducer,action: IActionReduc
         case CompaniesActions.CLEAR_FILTERS:
             return {
                 ...state,
-                fetchCompanies: !state.fetchCompanies,
-                companyFilters: companyFiltersInitial,
+                fetchCompanies: true,
+                companyFilters: {
+                    ...companyFiltersInitial,
+                    shouldFetchAll: false
+                },
                 isOpenDrawerFilter: false,
                 isLoading: !state.isLoading
             }
@@ -152,7 +147,7 @@ export const CompanyReducer =  (state: IInitialStateReducer,action: IActionReduc
         case CompaniesActions.GET_COMPANIES_BY_PAGINATION:
             return {
                 ...state,
-                fetchCompanies: !state.fetchCompanies,
+                fetchCompanies: true,
                 companyFilters: {
                     ...state.companyFilters,
                     ...parsePayload.companyFilters

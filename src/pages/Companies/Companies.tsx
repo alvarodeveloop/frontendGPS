@@ -14,44 +14,14 @@ import { CompanyReducer, CompanyReducerInitialState } from './reducer/company.re
 import { CompaniesActions } from './reducer/company.actions';
 import ModalDeleteCompany from './components/ModalDeleteCompany';
 import {  IDeleteCompanyData } from './types/Companies.dto';
+import { getAllCompanies } from '@main/redux-store/companiesSlice/companies.slice';
+import { AppDispatch, useAppDispatch } from '@main/redux-store/appStore';
 
 const Companies: React.FC = () => {
 
-      const [state, dispatch] = useReducer(CompanyReducer, CompanyReducerInitialState);
-
-    useEffect(() => {
-        fetchData();
-    },[])
-
-    const fetchData = async () : Promise<void> => {
-        try {
-            const result = await Promise.all([
-                estadosRoutes.getEstados(),
-                companiesRoutes.getCompanies(state.companyFilters)
-            ]);
-
-            dispatch({
-                type: CompaniesActions.INITIAL_RENDER,
-                payload: {
-                    estados: result[0].data,
-                    companies: result[1].data.companies,
-                    isLoading: false,
-                    totalCompanies: result[1].data.total
-                }
-            })
-        } catch (error: unknown) {
-            displayToastErrorMessages(error as AxiosError<IErrorAxios>)
-            dispatch({
-                type: CompaniesActions.INITIAL_RENDER,
-                payload: {
-                    estados: [],
-                    companies: [],
-                    isLoading: false
-                }
-            })
-        }
-    }
-    
+    const [state, dispatch] = useReducer(CompanyReducer, CompanyReducerInitialState);
+    const globalDispatch: AppDispatch = useAppDispatch();
+      
     const toggleDrawer = () => {
         dispatch({
             type: CompaniesActions.TOGGLE_DRAWER
@@ -65,26 +35,26 @@ const Companies: React.FC = () => {
     }
 
     const fetchCompanies = useCallback(async () => {
-        if(state.fetchCompanies){
+        
         try {
             const result = await companiesRoutes.getCompanies(state.companyFilters);
+            let estados = undefined;
+            if(state.companyFilters.shouldFetchAll){
+                estados = await estadosRoutes.getEstados()
+            }
+
             dispatch({
-                type: CompaniesActions.FETCH_COMPANIES,
+                type: CompaniesActions.FETCHED_COMPANIES,
                 payload: {
                     companies: result.data.companies,
-                    totalCompanies: result.data.total
+                    totalCompanies: result.data.total,
+                    estados: estados?.data
                 }
             })
         } catch (error: unknown) {
             displayToastErrorMessages(error as AxiosError<IErrorAxios>)
-            dispatch({
-                type: CompaniesActions.FETCH_COMPANIES,
-                payload: {
-                    companies: state.companies,
-                }
-            })
-        }}
-    },[state]);
+        }
+    },[state.companyFilters]);
 
     useEffect(() => {
         if(state.fetchCompanies){
@@ -96,9 +66,7 @@ const Companies: React.FC = () => {
         try {
            await companiesRoutes.removeCompany(state.deleteCompanyData.id);
            displayToastSuccessMessages('Empresa eliminada con éxito');
-            dispatch({
-                type: CompaniesActions.CLOSE_MODAL_DELETE_SUCCESS,
-            })
+           globalDispatch(getAllCompanies(true))
         } catch (error) {
             displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE);
             closeModalDeleteHandler()

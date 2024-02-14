@@ -6,11 +6,11 @@ import { AppDispatch } from '../appStore';
 import { type PayloadAction } from '@reduxjs/toolkit';
 
 
-export const getAllCompanies = createAsyncThunk('get/companies/all', async (): Promise<ICompaniesSlice> => {
+export const getAllCompanies = createAsyncThunk('get/companies/all', async (shouldFetch: boolean = false): Promise<ICompaniesSlice> => {
     try {
         
         const currentCompaniesStorage = localStorage.getItem('currentUserCompanies');
-        if(currentCompaniesStorage) return JSON.parse(currentCompaniesStorage);
+        if(currentCompaniesStorage && !shouldFetch) return JSON.parse(currentCompaniesStorage);
 
         const resources = await companiesRoutes.getAllCompanies();
         localStorage.setItem('currentUserCompanies',JSON.stringify(resources.data));
@@ -74,15 +74,32 @@ export const {
 
 const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
 
-    if(companies.length > 0){
+    const currentPeriod = localStorage.getItem(import.meta.env.VITE_ID_PERIOD_COMPANY_KEY);
+
+    if(companies.length > 0 && !currentPeriod){
         const currentCompanyToStorage = {
             idPeriod: companies[0].periods[0].id,
             razon_social: companies[0].razon_social,
             period: companies[0].periods[0].period
         };
-        localStorage.setItem('idPeriod', currentCompanyToStorage.idPeriod.toString());
+        localStorage.setItem(import.meta.env.VITE_ID_PERIOD_COMPANY_KEY,currentCompanyToStorage.idPeriod.toString());
         return currentCompanyToStorage;
     }
+
+    if(currentPeriod && companies.length){
+        const currentCompany = companies.find(company => 
+            company.periods.find(period => period.id.toString() === currentPeriod)
+        )
+        if(!currentCompany) return initialCurrentCompanyState;
+        
+        const currentCompanyToStorage = {
+            idPeriod: currentCompany.periods[0].id,
+            razon_social: currentCompany.razon_social,
+            period: currentCompany.periods[0].period
+        };
+        return currentCompanyToStorage;
+    }
+
     return initialCurrentCompanyState
 }
 

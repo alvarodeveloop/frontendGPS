@@ -60,9 +60,9 @@ export interface ICustomFiltersPurchaseBook{
 }
 
 export interface ITotalSUmPurchaseBook{
-  total_without_iva: number;
-  total_base: number;
-  total_iva: number;
+  total_without_iva: number | undefined;
+  total_base: number | undefined;
+  total_iva: number | undefined;
 }
 
 export interface IDeleteRecordPurchaseBook{

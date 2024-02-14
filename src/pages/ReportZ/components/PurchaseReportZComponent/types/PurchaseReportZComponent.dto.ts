@@ -42,9 +42,9 @@ export interface IInitalReducerPurchaseReportZ{
     customFilters: ICustomFiltersPurchaseReportZ;
     totalPurchases: number;
     graphicResults: {
-        total_iva: number,
-        total_base: number,
-        total_without_iva: number
+        total_iva: number | undefined,
+        total_base: number | undefined,
+        total_without_iva: number | undefined
     },
     deleteRecord: IDeleteRecordPurchaseReportZ
 }

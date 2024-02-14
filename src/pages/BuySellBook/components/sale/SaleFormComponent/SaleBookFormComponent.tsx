@@ -28,7 +28,7 @@ const SaleBookFormComponent: React.FC<ISaleBookFormComponet> = ({
         return getCurrentDate();
     },[]);
 
-    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, getValues} = useForm<IFormSaleBook>({
+    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, getValues, setFocus} = useForm<IFormSaleBook>({
         mode: 'onBlur',
         defaultValues: {
             invoice_date: getValueDateToForms(currentDate),
@@ -37,27 +37,34 @@ const SaleBookFormComponent: React.FC<ISaleBookFormComponet> = ({
         }
     })
 
+    const setDataEdit = useCallback((dataToEdit : IFormSaleBook) =>{
+        if(dataToEdit.id && dataToEdit.id > 0){
+            setValue('alicuota',dataToEdit.alicuota);
+            setValue('base',dataToEdit.base);
+            setValue('invoice_date',getValueDateToForms(dataToEdit.invoice_date));
+            setValue('nro_control',dataToEdit.nro_control);
+            setValue('nro_rif',dataToEdit.nro_rif);
+            setValue('exempt_sales',dataToEdit.exempt_sales);
+            setValue('razon_social',dataToEdit.razon_social);
+            setValue('tax_iva',dataToEdit.tax_iva);
+            setValue('total_sales_with_iva',dataToEdit.total_sales_with_iva);
+            setValue('islr_retained_buyer',dataToEdit.islr_retained_buyer);
+            setValue('iva_retained_buyer',dataToEdit.iva_retained_buyer);
+            setValue('type_transaction',dataToEdit.type_transaction);
+        }
+    },[setValue])
+
     useEffect(() => {
         if(!isOpenDrawer){
             reset()
             setActiveKey('montos_venta');
         }else{
-            if(editSale.id && editSale.id > 0){
-                setValue('alicuota',editSale.alicuota);
-                setValue('base',editSale.base);
-                setValue('invoice_date',getValueDateToForms(editSale.invoice_date));
-                setValue('nro_control',editSale.nro_control);
-                setValue('nro_rif',editSale.nro_rif);
-                setValue('exempt_sales',editSale.exempt_sales);
-                setValue('razon_social',editSale.razon_social);
-                setValue('tax_iva',editSale.tax_iva);
-                setValue('total_sales_with_iva',editSale.total_sales_with_iva);
-                setValue('islr_retained_buyer',editSale.islr_retained_buyer);
-                setValue('iva_retained_buyer',editSale.iva_retained_buyer);
-                setValue('type_transaction',editSale.type_transaction);
-            }
+            setDataEdit(editSale)
+            setTimeout(() => {
+                setFocus('nro_rif')
+            },200)
         }
-    },[isOpenDrawer,reset,editSale,setValue])
+    },[isOpenDrawer,reset,editSale,setValue, setDataEdit,setFocus])
 
     const onSubmit : SubmitHandler<IFormSaleBook> = async data => {
         try {
@@ -95,7 +102,7 @@ const SaleBookFormComponent: React.FC<ISaleBookFormComponet> = ({
     const calculateTotalWithIva = useCallback((value: number) => {
         const totalIva = formatNumbersWithDecimas(+value * 16 /100);
         let excemptSales = getValues('exempt_sales');
-        excemptSales = Number(excemptSales) ?? 0;
+        excemptSales = excemptSales ? Number(excemptSales) : 0;
         const totalWithIva = formatNumbersWithDecimas(+value + totalIva + excemptSales);
 
         setValue('tax_iva',totalIva);
@@ -169,6 +176,19 @@ const SaleBookFormComponent: React.FC<ISaleBookFormComponet> = ({
                         <Col xs={12} md={6} lg={6}>
                             <Input 
                                 errors={errors}
+                                label='Nro Factura'
+                                name='nro_invoice_sale'
+                                required
+                                register={register}
+                                type='text'
+                                maxLength={10}
+                            />
+                        </Col>
+                    </Row>
+                    <Row className=''>
+                        <Col xs={12} md={6} lg={6}>
+                            <Input 
+                                errors={errors}
                                 label='Nro Control'
                                 name='nro_control'
                                 required
@@ -177,8 +197,6 @@ const SaleBookFormComponent: React.FC<ISaleBookFormComponet> = ({
                                 maxLength={11}
                             />
                         </Col>
-                    </Row>
-                    <Row className=''>
                         <Col xs={12} md={6} lg={6}>
                             <SelectInput 
                                 errors={errors}

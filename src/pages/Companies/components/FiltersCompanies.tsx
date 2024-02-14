@@ -50,7 +50,8 @@ const FiltersCompanies : React.FC<IFilterCompaniesParams> = ({
                     id_estado: data.id_estado_filter,
                     id_municipio: data.id_municipio_filter,
                     razon_social: data.razon_social_filter,
-                    rif: data.rif_filter
+                    rif: data.rif_filter,
+                    shouldFetchAll: false
                 }
             }
         })

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { IEstadosResult } from "@main/common/estados.dto";
 import { CompaniesActions } from "../reducer/company.actions";
-import { FieldErrors, FieldValues, UseFormRegister } from "react-hook-form";
+import { FieldErrors, FieldValues, UseFormRegister, UseFormWatch } from "react-hook-form";
 import { ChangeEvent } from "react";
 import { ISelectOptions } from "@main/components/SelectInput/css/types/SelectInput.dto";
 
@@ -28,7 +28,7 @@ export interface ICompaniesForm{
     id_estado: number;
     id_municipio: number;
     contribuyente_especial: number;
-    fecha_impositiva: Date;
+    fecha_impositiva: string;
     rrll?: IRepresentantesLegal[] 
     periodFiscal?: ICompanyPeriod[]
 }
@@ -43,7 +43,7 @@ export interface ICompaniesTable{
     cedula: number;
     estado: string;
     municipio: string;
-    fecha_impositiva: Date;
+    fecha_impositiva: string;
     contribuyente_especial: number;
     rrll: IRepresentantesLegal[]
 }
@@ -99,6 +99,7 @@ export interface ICompanyFilters{
     id_municipio: number;
     limit?: number;
     offset?: number;
+    shouldFetchAll: boolean
 }
 
 export interface IInitialStateReducer {
@@ -143,6 +144,7 @@ export interface IRepresentantesLegalForm{
 
 export interface IFormCompanyInfo <T extends FieldValues>{
     register: UseFormRegister<T>;
+    watch: UseFormWatch<T>
     errors: FieldErrors<T>;
     estados: IEstadosResult[]
     handleStateChange: (event: ChangeEvent<HTMLSelectElement>) => void

@@ -49,11 +49,12 @@ export const SaleReportZInitialState: IInitalReducerSaleReportZ = {
     customFilters: initialCustomFiltersSaleBook,
     totalSales: 0,
     graphicResults: {
-        total_iva: 0,
-        total_base: 0,
-        total_without_iva: 0
+        total_iva: undefined,
+        total_base: undefined,
+        total_without_iva: undefined
     },
-    deleteRecord: InitialDeleteRecord
+    deleteRecord: InitialDeleteRecord,
+    creditNotesDisplay: []
 } 
 
 export const SaleReportZReducer =  (state: IInitalReducerSaleReportZ,action: ISaleReportZActionReducer): IInitalReducerSaleReportZ => {
@@ -147,6 +148,11 @@ export const SaleReportZReducer =  (state: IInitalReducerSaleReportZ,action: ISa
                 deleteRecord: {
                     id: parsePayload.deleteRecord.id
                 }, 
+            }
+        case SALE_REPORT_Z_ACTIONS.SET_CREDIT_NOTES_DISPLAY:
+            return {
+                ...state, 
+                creditNotesDisplay: parsePayload.creditNotesDisplay
             }
         default: 
             return state

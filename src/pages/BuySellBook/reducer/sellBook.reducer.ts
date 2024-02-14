@@ -45,9 +45,9 @@ export const BookSaleReducerInitialState: IInitalReducerSaleBook = {
     customFilters: initialCustomFiltersPurchaseBook,
     totalSales: 0,
     graphicResults: {
-        total_iva: 0,
-        total_base: 0,
-        total_without_iva: 0
+        total_iva: undefined,
+        total_base: undefined,
+        total_without_iva: undefined
     },
     deleteRecord: InitialDeleteRecord
 } 

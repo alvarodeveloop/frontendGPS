@@ -1,5 +1,5 @@
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { ICompaniesForm, ICompaniesFormComponent, ICompanyPeriod, IRepresentantesLegal } from '../types/Companies.dto'
+import { ICompaniesForm, ICompaniesFormComponent, ICompaniesTable, ICompanyPeriod, IRepresentantesLegal } from '../types/Companies.dto'
 import { displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
@@ -10,6 +10,9 @@ import companiesRoutes from '@main/api/routes/companies.routes'
 import { CompaniesActions } from '../reducer/company.actions'
 import FormCompanyDesktop from './FormCompanyDesktop'
 import FormCompanyMobile from './FormCompanyMobile'
+import { getValueDateToForms } from '@main/utils/time'
+import { getAllCompanies } from '@main/redux-store/companiesSlice/companies.slice'
+import { AppDispatch, useAppDispatch } from '@main/redux-store/appStore'
 
 const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     estados,
@@ -21,35 +24,22 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     const [representantesLegales,setRepresentantesLegal] = useState<IRepresentantesLegal[]>([]);
     const [periodFiscal,setPeriodFiscal] = useState<ICompanyPeriod[]>([]);
     const [activeKey,setActiveKey] = useState<string>('info');
+    const globalDispatch: AppDispatch = useAppDispatch();
     
-    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset} = useForm<ICompaniesForm>({
-        mode: 'onBlur'
+    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setFocus,watch} = useForm<ICompaniesForm>({
+        mode: 'onBlur',
+        defaultValues: {
+            contribuyente_especial: 0
+        }
     })
 
     const isMobile = useMemo(() => {
-    if(window && window.screen.width > 767) return false
+        if(window && window.screen.width > 767) return false
 
-    return true
-  },[]);
-    useEffect(() => {
-        if(!isOpenDrawer){
-            reset({
-                direccion: '',
-                id_estado: 0,
-                razon_social: '',
-                rif: '',
-                id_municipio: 0,
-                fecha_impositiva: new Date(),
-                contribuyente_especial: 0
-            });
+        return true
+    },[]);
 
-            setRepresentantesLegal([]);
-            setPeriodFiscal([]);
-            setActiveKey('info');
-        }
-    },[isOpenDrawer,reset])
-
-     const handleStateChange = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
+    const handleStateChange = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
         const id_estado = event.currentTarget.value;
         if(!id_estado){
             setMunicipios([]);
@@ -58,29 +48,52 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
         setMunicipios(municipios);
     },[estados, setMunicipios])
 
-    useEffect(() => {
-        if(editCompany.id > 0){
-            reset({
-                direccion: editCompany.direccion,
-                id_estado: editCompany.id_estado,
-                razon_social: editCompany.razon_social,
-                rif: editCompany.rif,
-                id_municipio: editCompany.id_municipio,
-                fecha_impositiva: editCompany.fecha_impositiva,
-                contribuyente_especial: editCompany.contribuyente_especial
-            })
-
-            getExtraInfoCompanyRequest(editCompany.id);
-
+    const setEditDataHandler = useCallback((dataToEdit : ICompaniesTable) => {
+        if(dataToEdit.id > 0){
             const id_estado = {
                 currentTarget : {
-                    value: editCompany.id_estado.toString()
+                    value: dataToEdit.id_estado.toString()
                 }
             } as ChangeEvent<HTMLSelectElement>
 
             handleStateChange(id_estado);
+            setTimeout(() => {
+                reset({
+                    direccion : dataToEdit.direccion,
+                    razon_social : dataToEdit.razon_social,
+                    rif : dataToEdit.rif,
+                    id_estado : dataToEdit.id_estado,
+                    id_municipio : dataToEdit.id_municipio,
+                    fecha_impositiva : getValueDateToForms(dataToEdit.fecha_impositiva),
+                    contribuyente_especial : dataToEdit.contribuyente_especial
+                })
+            },200)
+            getExtraInfoCompanyRequest(dataToEdit.id);
         }
-    },[editCompany, reset, handleStateChange])
+    },[handleStateChange, reset]);
+
+    useEffect(() => {
+        if(!isOpenDrawer){
+            reset({
+                direccion: '',
+                id_estado: 0,
+                razon_social: '',
+                rif: '',
+                id_municipio: 0,
+                fecha_impositiva: '',
+                contribuyente_especial: 0
+            });
+
+            setRepresentantesLegal([]);
+            setPeriodFiscal([]);
+            setActiveKey('info');
+        }else{
+            setEditDataHandler(editCompany)
+            setTimeout(() => {
+                setFocus('razon_social')
+            },200)
+        }
+    },[isOpenDrawer,reset,setEditDataHandler,editCompany,setFocus])
 
     const municipiosSelect = useMemo(() => {
         return municipios.map(municipio => ({
@@ -134,17 +147,11 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
             }
             setRepresentantesLegal([]);
             displayToastSuccessMessages(`La empresa ha sido ${successWord} con exito`)
-            customToggleDrawer()
+            globalDispatch(getAllCompanies(true))
             
         } catch (error: unknown) {
             displayToastErrorMessages(error as AxiosError<IErrorAxios>);
         }
-    }
-
-    const customToggleDrawer = () => {
-        dispatch({
-            type: CompaniesActions.STORE_COMPANY,
-        })
     }
 
     const cancelToggleDrawer = () => {
@@ -226,6 +233,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
                         setPeriodFiscalHandler={handleSetPeriodFiscal}
                         setRepresentanteLegal={handleSetRRLL}
                         isOpenDrawer={isOpenDrawer}
+                        watch={watch}
                     />
                 </Container>
 
@@ -248,6 +256,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
                         representantesLegales={representantesLegales}
                         setPeriodFiscalHandler={handleSetPeriodFiscal}
                         setRepresentanteLegal={handleSetRRLL}
+                        watch={watch}
                     />
                 </Container>
             )}

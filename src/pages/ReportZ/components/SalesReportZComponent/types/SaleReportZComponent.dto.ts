@@ -62,10 +62,11 @@ export interface IInitalReducerSaleReportZ{
     editSaleRecord: IFormSaleReportZ;
     customFilters: ICustomFiltersSaleReportZ;
     totalSales: number;
+    creditNotesDisplay: ICreditNotesData[] ,
     graphicResults: {
-        total_iva: number,
-        total_base: number,
-        total_without_iva: number
+        total_iva: number | undefined,
+        total_base: number | undefined,
+        total_without_iva: number | undefined 
     },
     deleteRecord: IDeleteRecordSaleReportZ
 }
@@ -86,7 +87,8 @@ export interface ITableSaleReportZTotalComponent{
 export interface ITableSaleReportZComponent{
     state: IInitalReducerSaleReportZ;
     editSale: (param : ISaleResultReportZ) => void; 
-    deleteSaleHandler: (record: number) => void
+    deleteSaleHandler: (record: number) => void;
+    dispatchSale:  (value: ISaleReportZActionReducer) => void;
 }
 
 export interface IDrawerSaleReportZ{

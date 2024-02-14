@@ -44,9 +44,9 @@ export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
     customFilters: initialCustomFiltersPurchaseBook,
     totalPurchases: 0,
     graphicResults: {
-        total_iva: 0,
-        total_base: 0,
-        total_without_iva: 0
+        total_iva: undefined,
+        total_base: undefined,
+        total_without_iva: undefined
     },
     deleteRecord: InitialDeleteRecord
 } 
@@ -77,7 +77,7 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
                 totalPurchases: parsePayload.totalPurchases ?? state.totalPurchases,
                 graphicResults: parsePayload.graphicResults ?? state.graphicResults,
                 deleteRecord: InitialDeleteRecord,
-                shouldFetchPurchases: !state.shouldFetchPurchases
+                shouldFetchPurchases: false
             }
         case BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE:
             if(state.isOpenDrawePurchase) {

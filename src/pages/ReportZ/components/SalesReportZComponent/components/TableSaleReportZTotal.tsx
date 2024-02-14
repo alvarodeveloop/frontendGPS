@@ -3,12 +3,17 @@ import { Col, Row, Table } from 'react-bootstrap'
 import { ITableSaleReportZTotalComponent } from '../types/SaleReportZComponent.dto'
 
 const TableSaleReportZTotal: React.FC<ITableSaleReportZTotalComponent> = ({state}) => {
-  const renderTotalAmounts = (text:string , total: number) => (
+  const renderTotalAmounts = (text:string , total: number | undefined) => (
         <Col>
             <p className='mainWordMobileTotal'>{text}</p> 
             <span className='totalMobileTotalTable'>{total}</span>
         </Col>
     )
+
+    const calculateAddedTotal = (num1: number | undefined, number2: number | undefined) => {
+        if(num1 !== undefined && number2 !== undefined) return num1 + number2;
+        return undefined
+    }   
 
   return (
     <>
@@ -39,9 +44,10 @@ const TableSaleReportZTotal: React.FC<ITableSaleReportZTotalComponent> = ({state
                         <td>TOTAL CREDITO FISCAL</td>
                         <td>
                             {
-                                state.graphicResults.total_without_iva
-                                +
-                                state.graphicResults.total_base
+                                calculateAddedTotal(
+                                    state.graphicResults.total_without_iva,
+                                    state.graphicResults.total_base
+                                )
                             }
                         </td>
                         <td></td>
@@ -73,9 +79,10 @@ const TableSaleReportZTotal: React.FC<ITableSaleReportZTotalComponent> = ({state
             <Row className='divTotalTableTotalMobile'>
                 {renderTotalAmounts(
                     'TOTAL CREDITO FISCAL:',
-                    state.graphicResults.total_without_iva
-                    +
-                    state.graphicResults.total_base
+                    calculateAddedTotal(
+                        state.graphicResults.total_without_iva,
+                        state.graphicResults.total_base
+                    )
                 )}
                 {renderTotalAmounts(
                     'TOTAL DEBITO FISCAL:',

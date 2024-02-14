@@ -25,34 +25,43 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         return getCurrentDate();
     },[]);
 
-    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, getValues} = useForm<IFormPurchaseBook>({
+    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, getValues, setFocus} = useForm<IFormPurchaseBook>({
         mode: 'onBlur',
         defaultValues: {
             invoice_date: getValueDateToForms(currentDate),
             type_transaction: commonTypeTransactions[0],
             alicuota: 16,
+            purchases_without_credits_right: 0
         }
     })
+
+    const setDataEdit = useCallback((dataToEdit : IFormPurchaseBook) =>{
+        if(dataToEdit.id && dataToEdit.id > 0){
+                setValue('alicuota',dataToEdit.alicuota);
+                setValue('base',dataToEdit.base);
+                setValue('invoice_date',getValueDateToForms(dataToEdit.invoice_date));
+                setValue('nro_control',dataToEdit.nro_control);
+                setValue('nro_invoice_purchase',dataToEdit.nro_invoice_purchase);
+                setValue('nro_rif',dataToEdit.nro_rif);
+                setValue('purchases_without_credits_right',dataToEdit.purchases_without_credits_right);
+                setValue('razon_social',dataToEdit.razon_social);
+                setValue('tax_iva',dataToEdit.tax_iva);
+                setValue('total_purchases_with_iva',dataToEdit.total_purchases_with_iva);
+                setValue('type_transaction',dataToEdit.type_transaction);
+            }
+    },[setValue])
+    
 
     useEffect(() => {
         if(!isOpenDrawer){
             reset()
         }else{
-            if(editPurchase.id && editPurchase.id > 0){
-                setValue('alicuota',editPurchase.alicuota);
-                setValue('base',editPurchase.base);
-                setValue('invoice_date',getValueDateToForms(editPurchase.invoice_date));
-                setValue('nro_control',editPurchase.nro_control);
-                setValue('nro_invoice_purchase',editPurchase.nro_invoice_purchase);
-                setValue('nro_rif',editPurchase.nro_rif);
-                setValue('purchases_without_credits_right',editPurchase.purchases_without_credits_right);
-                setValue('razon_social',editPurchase.razon_social);
-                setValue('tax_iva',editPurchase.tax_iva);
-                setValue('total_purchases_with_iva',editPurchase.total_purchases_with_iva);
-                setValue('type_transaction',editPurchase.type_transaction);
-            }
+            setDataEdit(editPurchase)
+            setTimeout(() => {
+                setFocus('nro_rif')
+            },200)
         }
-    },[isOpenDrawer,reset,editPurchase,setValue])
+    },[isOpenDrawer,reset,editPurchase,setValue, setDataEdit, setFocus])
 
     const onSubmit : SubmitHandler<IFormPurchaseBook> = async data => {
         try {
@@ -86,7 +95,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     const calculateTotalWithIva = useCallback((value: number) => {
         const totalIva = formatNumbersWithDecimas(+value * 16 /100);
         let totalPurchaseWithoutIva = getValues('purchases_without_credits_right');
-        totalPurchaseWithoutIva = Number(totalPurchaseWithoutIva) ?? 0;
+        totalPurchaseWithoutIva = totalPurchaseWithoutIva ? Number(totalPurchaseWithoutIva) : 0;
         const totalWithIva = formatNumbersWithDecimas(+value + totalIva + totalPurchaseWithoutIva);
 
         setValue('tax_iva',totalIva);
@@ -204,6 +213,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                         register={register}
                         type='number'
                         min={0}
+                        required
                         onChange={setTotalIvaByPurchaseWithoutCredit}
                     />
                 </Col>

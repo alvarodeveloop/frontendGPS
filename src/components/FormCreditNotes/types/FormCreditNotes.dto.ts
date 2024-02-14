@@ -1,14 +1,14 @@
 export interface ICreditNotesData{
-    creditNote: string;
-    idInvoiceAffected: number;
-    totalCreditNote: number;
+    credit_note: string;
+    id_invoice_affected: number;
+    total: number;
     typeInvoice: number;
 }
 
 export interface ICreditNotesForm{
-    creditNote: string;
-    idInvoiceAffected: number;
-    totalCreditNote: number;
+    credit_note: string;
+    id_invoice_affected: number;
+    total: number;
     typeInvoice: number;
 }
 

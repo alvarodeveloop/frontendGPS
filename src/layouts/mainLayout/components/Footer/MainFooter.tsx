@@ -22,7 +22,7 @@ const MainFooter: React.FC<IMainFooter> = ({
         overlay={
             <Tooltip style={{position: 'fixed'}}>
               {currentCompany.idPeriod > 0 ? 
-                'Haga click para cambiar su empresa o el periodo fiscal' : 
+                'Haga click para cambiar su ejercicio fiscal' : 
                 'No tiene empresas asociadas'
               }
             </Tooltip>
@@ -30,7 +30,7 @@ const MainFooter: React.FC<IMainFooter> = ({
         trigger={['focus','hover']}
       >
           <Col xs={12} md={6} lg={4} className='divCompanyFooter' onClick={toggleModalCompanies}>
-              Empresa: {currentCompany.razon_social} - Periodo: {currentCompany.period}
+              Empresa: {currentCompany.razon_social} - Ejercicio: {currentCompany.period}
           </Col>
         </OverlayTrigger>
         <Col md={6} lg={8} className='d-none d-md-block divCopiright'>

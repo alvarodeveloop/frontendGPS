@@ -15,6 +15,7 @@ import { SaleReportZInitialState, SaleReportZReducer } from '../../reducers/sale
 import TableSaleReportZ from './components/TableSaleReportZ';
 import DrawerSaleReportZ from './components/DrawerSaleReportZ';
 import { SALE_REPORT_Z_ACTIONS } from '../../reducers/saleReportZ.action';
+import ModalCreditNotes from '@main/components/ModalCreditNotes/ModalCreditNotes';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -142,6 +143,15 @@ const SaleReportZComponent: React.FC<ISaleReportZComponent> = ({idPeriod}) => {
         }
     }
 
+    const closeModalCreditNotesHandler = () => {
+        dispatch({
+            type: SALE_REPORT_Z_ACTIONS.SET_CREDIT_NOTES_DISPLAY,
+            payload: {
+                creditNotesDisplay: []
+            }
+        })
+    }
+
     return (
         <>
             {state.isLoading && <LoadingComponent />}
@@ -201,6 +211,8 @@ const SaleReportZComponent: React.FC<ISaleReportZComponent> = ({idPeriod}) => {
                 editSale={editSale}
                 state={state}
                 deleteSaleHandler={deletePurchaseHandler}
+                dispatchSale={dispatch}
+
             />
             <Row className='justify-content-center justify-content-md-between p-4 pd-lg-0'>
                 <Col xs={12} lg={2} md={3} className='text-center mt-2 mt-md-4 mt-lg-0'>
@@ -233,6 +245,12 @@ const SaleReportZComponent: React.FC<ISaleReportZComponent> = ({idPeriod}) => {
                 toggleDrawer={toggleDrawerFilter}
                 dispatchSale={dispatch}
                 state={state}
+            />
+            <ModalCreditNotes
+                creditNotes={state.creditNotesDisplay}
+                isOpen={!!state.creditNotesDisplay.length}
+                onCloseModalHandler={closeModalCreditNotesHandler}
+                typeOperation={0} 
             />
         </>        
     )

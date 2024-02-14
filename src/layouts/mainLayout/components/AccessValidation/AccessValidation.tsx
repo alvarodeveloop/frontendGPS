@@ -30,7 +30,7 @@ const AccessValidation: React.FunctionComponent = () => {
             if(!isValid){
                 setIsValid(true);
                 refreshTokenSession(authToken)
-                dispatch(getAllCompanies())
+                dispatch(getAllCompanies(false))
             }
         },[isValid,dispatch])
 
