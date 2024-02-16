@@ -1,10 +1,8 @@
-import React, { ChangeEvent, useCallback, useEffect, useMemo } from 'react'
+import React, { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react'
 import { IFormPurchaseBook, IPurchaseBookFormComponet } from './types/PurchaseBookFormComponent.dto'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { Col, Row } from 'react-bootstrap'
-import Input from '@main/components/Input/Input'
+import { Col, Row, Tab } from 'react-bootstrap'
 import { getCurrentDate, getValueDateToForms } from '@main/utils/time'
-import SelectInput from '@main/components/SelectInput/SelectInput'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
 import CustomButton from '@main/components/Buttons/Button'
 import { formatNumbersWithDecimas } from '@main/utils/numbers'
@@ -13,6 +11,8 @@ import { displayToastErrorMessages, displayToastSuccessMessages } from '@main/ut
 import { BUY_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/buyBook.actions'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
+import PurchaseBookInfoFormComponent from './components/PurchaseBookInfoFormComponent'
+import CustomTabs from '@main/components/Tabs/CustomTabs'
 
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     toggleDrawer,
@@ -20,6 +20,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     dispatchPurchase,
     editPurchase
 }) => {
+
+    const [tabs, setTabs] = useState<string>('main');
 
     const currentDate = useMemo(() => {
         return getCurrentDate();
@@ -115,167 +117,58 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         }
     },[calculateTotalWithIva,getValues,setValue])
 
+    const setTabsHandler = (tabKey: string | null) => {
+        if(!tabKey) return;
+        setTabs(tabKey);
+    }
+
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
-            <Row className=''>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Fecha Factura'
-                        name='invoice_date'
-                        required
-                        register={register}
-                        type='date'
-                        max={getValueDateToForms(currentDate)}
-                    />
-                </Col>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Rif'
-                        name='nro_rif'
-                        maxLength={20}
-                        required
-                        register={register}
-                        type='text'
-                    />
-                </Col>
-            </Row>
-            <Row className=''>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Razon Social'
-                        name='razon_social'
-                        required
-                        register={register}
-                        type='text'
-                    />
-                </Col>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Nro Factura'
-                        name='nro_invoice_purchase'
-                        maxLength={8}
-                        required
-                        register={register}
-                        type='text'
-                    />
-                </Col>
-            </Row>
-            <Row className=''>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Nro Control'
-                        name='nro_control'
-                        required
-                        register={register}
-                        type='text'
-                        maxLength={11}
-                    />
-                </Col>
-                <Col xs={12} md={6} lg={6}>
-                    <SelectInput 
+            <CustomTabs
+                activeKey={tabs}
+                defaultActiveKey='main'
+                onSelect={(k) => setTabsHandler(k)}
+                fill
+                className="mb-3"
+                id="fill-tab-buySellBookPurchaseForm"
+            >   
+                <Tab eventKey={'main'} title='Compra'>
+                    <PurchaseBookInfoFormComponent
+                        changeBaseHandler={changeBaseHandler}
+                        currentDate={currentDate}
                         errors={errors}
                         register={register}
-                        label='Tipo Transacción'
-                        name='type_transaction'
-                        required
-                        options={commonTypeTransactions.map(type => ({
-                            title: type,
-                            value: type
-                        }))}
+                        setTotalIvaByPurchaseWithoutCredit={setTotalIvaByPurchaseWithoutCredit} 
                     />
-                </Col>
-            </Row>
-            <Row className=''>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Base'
-                        name='base'
-                        required
-                        register={register}
-                        type='number'
-                        min={0}
-                        step='0.01'
-                        onChange={changeBaseHandler}
-                    />
-                </Col>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Compras sin derecho a Crédito'
-                        name='purchases_without_credits_right'
-                        step='0.01'
-                        register={register}
-                        type='number'
-                        min={0}
-                        required
-                        onChange={setTotalIvaByPurchaseWithoutCredit}
-                    />
-                </Col>
-            </Row>
-            <Row className=''>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Alicuota'
-                        name='alicuota'
-                        required
-                        register={register}
-                        type='number'
-                        readonly
-                    />
-                </Col>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Impuesto Iva'
-                        name='tax_iva'
-                        required
-                        register={register}
-                        type='number'
-                        readonly
-                    />
-                </Col>
-            </Row>
-            <Row className=''>
-                <Col xs={12} md={6} lg={6}>
-                    <Input 
-                        errors={errors}
-                        label='Total con Iva'
-                        name='total_purchases_with_iva'
-                        required
-                        register={register}
-                        type='number'
-                        readonly
-                    />
-                </Col>
-            </Row>
+                </Tab>
+                <Tab eventKey={'nota_debito'} title='Nota Debito'>
+                    nota debito
+                </Tab>
+                <Tab eventKey={'nota_credito'} title='Nota Credito'>
+                    nota credito
+                </Tab>
+            </CustomTabs>
             <Row className='justify-content-center mt-4'>
-            <Col xs={10} lg={6}>
-                <CustomButton 
-                    color='main'
-                    text='Guardar Compra'
-                    type='submit'
-                    block
-                    isDisabled={!isValid || isSubmitting}
-                    isLoading={isValid && isSubmitting}
-                />
-            </Col>
-            <Col xs={10} lg={6} className='mt-2 mt-lg-0'>
-                <CustomButton 
-                    color='secondary'
-                    text='Cancelar'
-                    type='button'
-                    block
-                    onClick={toggleDrawer}
-                />
-            </Col>
-        </Row>
+                <Col xs={10} lg={6}>
+                    <CustomButton 
+                        color='main'
+                        text='Guardar Compra'
+                        type='submit'
+                        block
+                        isDisabled={!isValid || isSubmitting}
+                        isLoading={isValid && isSubmitting}
+                    />
+                </Col>
+                <Col xs={10} lg={6} className='mt-2 mt-lg-0'>
+                    <CustomButton 
+                        color='secondary'
+                        text='Cancelar'
+                        type='button'
+                        block
+                        onClick={toggleDrawer}
+                    />
+                </Col>
+            </Row>
         </form> 
     )
 }

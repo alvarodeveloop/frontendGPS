@@ -6,6 +6,7 @@ import CustomButton from '../Buttons/Button';
 import CustomTable from '../Table/Table';
 import { useState } from 'react';
 import { PencilFill, Trash } from 'react-bootstrap-icons';
+import CustomSelectPicker from '../CustomSelectPicker/CustomSelectPicker';
 
 const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     creditNotes,
@@ -97,6 +98,17 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                     register={register}
                     type='number'
                     step='0.01'
+                />
+            </Col>
+            <Col>
+                <CustomSelectPicker
+                    options={[{
+                        label: "Test",
+                        value: 'test'
+                    },{
+                        label: "Mama",
+                        value: 'mama'
+                    }]} 
                 />
             </Col>
         </Row>
