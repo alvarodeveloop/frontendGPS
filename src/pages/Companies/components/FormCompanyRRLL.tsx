@@ -50,7 +50,8 @@ const FormCompanyRRLL: React.FC<IFormCompanyRRLL> = ({
                     errors={errors}
                     label='Rif'
                     name='rif_rrll'
-                    maxLength={20}
+                    maxLength={10}
+                    minLength={10}
                     required
                     register={register}
                     type='text'

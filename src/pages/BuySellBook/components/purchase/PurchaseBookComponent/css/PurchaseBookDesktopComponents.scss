@@ -19,6 +19,15 @@
     justify-content: center;
 }
 
+.divRif{
+    >span{
+        background-color: $amber-400;
+        color: white;
+        padding: 5px;
+        border-radius: 10px;
+    }
+}
+
 @media (max-width: 992px) {
     .graphicDoughnutContainer{
         height: 300px;

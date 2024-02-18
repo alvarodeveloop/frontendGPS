@@ -1,11 +1,13 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useForm } from 'react-hook-form';
 import { ICreditNotesForm, IFormCreditNotesComponent } from './types/FormCreditNotes.dto';
 import { Col, Row } from 'react-bootstrap';
 import Input from '../Input/Input';
 import CustomButton from '../Buttons/Button';
 import CustomTable from '../Table/Table';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PencilFill, Trash } from 'react-bootstrap-icons';
+import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import CustomSelectPicker from '../CustomSelectPicker/CustomSelectPicker';
 
 const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
@@ -16,30 +18,43 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
 }) => {
 
     const [indexCreditNote,setIndexCreditNote] = useState<number | undefined>(undefined);
+    const [isResetField, setIsResetField] = useState<boolean>(false);
 
-    const {register, formState: { errors, isValid }, getValues, setValue, reset} = useForm<ICreditNotesForm>({
+    const {register, formState: { errors, isValid }, getValues, setValue, reset, clearErrors} = useForm<ICreditNotesForm>({
         mode: 'onBlur'
     })
+
+    useEffect(() => {
+        if(isResetField){
+            setTimeout(() => {
+                setIsResetField(false);
+            },200)
+        }
+    },[isResetField]);
 
     const onSubmit = async () => {
         const credit_note = getValues('credit_note');
         const id_invoice_affected = getValues('id_invoice_affected');       
         const total = getValues('total');       
+        if(!id_invoice_affected){
+            displayToastErrorMessages('Debe seleccionar el id de una factura')
+            return;
+        }
         reset({
             credit_note: '',
-            id_invoice_affected: 0,
+            id_invoice_affected: '',
             total: 0,
             typeInvoice
         })
         setIndexCreditNote(undefined);
-        const isEdit = indexCreditNote !== undefined ? true : false;
+        setIsResetField(true);
 
         onSubmitHandler({
             credit_note,
             id_invoice_affected,
             total: total,
             typeInvoice
-        },isEdit,indexCreditNote);
+        },!!indexCreditNote,indexCreditNote);
 
     }
 
@@ -53,15 +68,24 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     const cancelEditCreditNote = () => {
         reset({
             credit_note: '',
-            id_invoice_affected: 0,
+            id_invoice_affected: '',
             total: 0,
             typeInvoice
         })
+        setIsResetField(true);
         setIndexCreditNote(undefined);
     }
 
     const customRemoveCreditNote = (index: number) => {
         removeCreditNoteHandler(index);
+    }
+
+    const setValuesSelectPickerHandler = (field: string, value: string | number) => {
+        setValue(field as keyof ICreditNotesForm,value);
+        if(value){
+            clearErrors('id_invoice_affected');
+        }
+
     }
     
   return (
@@ -78,13 +102,19 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                 />
             </Col>
             <Col xs={10} sm={6}>
-                <Input 
-                    errors={errors}
+                <CustomSelectPicker
+                    options={[{
+                        title: "Test",
+                        value: 'test'
+                    },{
+                        title: "Mama",
+                        value: 'mama'
+                    }]} 
+                    required
                     label='Nro Factura Afectada'
                     name='id_invoice_affected'
-                    required
-                    register={register}
-                    type='number'
+                    setValuesSelectPickerHandler={setValuesSelectPickerHandler}
+                    isResetField={isResetField}
                 />
             </Col>
         </Row>
@@ -98,17 +128,6 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                     register={register}
                     type='number'
                     step='0.01'
-                />
-            </Col>
-            <Col>
-                <CustomSelectPicker
-                    options={[{
-                        label: "Test",
-                        value: 'test'
-                    },{
-                        label: "Mama",
-                        value: 'mama'
-                    }]} 
                 />
             </Col>
         </Row>

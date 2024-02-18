@@ -45,7 +45,12 @@ export const PurchaseAccordionMobileBookComponent: React.FC<IPurchaseAccordionMo
                                 <Row className='mt-4'>
                                     <Col className='text-center' xs={6}>
                                         <p className='labelInfoAccordion'>Empresa</p>
-                                        {purchase.razon_social} - {purchase.nro_rif}
+                                        <div>
+                                            {purchase.razon_social}
+                                        </div>
+                                        <div className='divRif mt-2'>
+                                            <span>{purchase.rif_provider}</span>
+                                        </div>
                                     </Col>
                                 </Row>
                                 <Row className='mt-4'>

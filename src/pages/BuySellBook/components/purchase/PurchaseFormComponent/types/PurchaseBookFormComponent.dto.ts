@@ -13,6 +13,10 @@ export interface IFormPurchaseBook {
   total_purchases_with_iva: number;
   purchases_without_credits_right: number;
   type_transaction: string;
+  phone_provider: string;
+  address_provider: string;
+  is_special_provider: number;
+  isRegisteredProvider?: boolean;
 }
 
 export interface IPurchaseBookFormComponet{

@@ -55,7 +55,8 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
                                     {purchase.type_transaction}
                                 </td>
                                 <td>
-                                    {purchase.razon_social} - {purchase.nro_rif} 
+                                    <div>{purchase.razon_social}</div>
+                                    <div className='divRif'><span>{purchase.rif_provider}</span></div> 
                                 </td>
                                 <td>
                                     {purchase.nro_invoice_purchase}

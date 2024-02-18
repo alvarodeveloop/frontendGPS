@@ -39,7 +39,7 @@ const MobileCompanyView: React.FC<ICompaniesMobileView> = ({
             <Col xs={10}>
                 <Accordion defaultActiveKey="0">
                     {state.companies.map((company, index: number) => (
-                        <Accordion.Item className='accordionCompany' eventKey={index.toString()} key={`${index}-${company.razon_social}`}>
+                            <Accordion.Item className='accordionCompany' eventKey={index.toString()} key={`${index}-${company.razon_social}`}>
                             <Accordion.Header className='headerCompanyAccordion'>
                                 {company.razon_social}
                             </Accordion.Header>

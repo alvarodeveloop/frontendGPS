@@ -1,58 +1,87 @@
-import React, { ChangeEvent, useState } from 'react';
+import React, { ChangeEvent, useEffect, useMemo, useState } from 'react'
 import { Form, ListGroup } from 'react-bootstrap';
+import { ICustomSelectPicker } from './types/CustomSelectPicker.dto';
+import { ISelectOptions } from '../SelectInput/css/types/SelectInput.dto';
+import styles from './css/CustomSelectPicker.module.scss';
 
-export interface ICustomSelectPickerOption {
-  label: string;
-  value: string;
+const CustomSelectPicker: React.FC<ICustomSelectPicker> = ({
+    label,
+    name,
+    options,
+    setValuesSelectPickerHandler,
+    divClassName,
+    required,
+    isResetField
+}) => {
+
+    const [searchParam, setSearchParam] = useState<string>('');
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+
+    useEffect(() => {
+        if(isResetField){
+            setSearchParam('');
+        }
+    },[isResetField]);
+
+    const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        setIsOpen(true);
+        setSearchParam(value);
+        if(!value) setValuesSelectPickerHandler(name, '');
+    };
+
+    const handleSelectOption = (option: ISelectOptions) => {
+        setValuesSelectPickerHandler(name, option.title);
+        setSearchParam(option.title);
+        setTimeout(() => {
+            setIsOpen(false);
+        },300)
+    };
+
+    const filteredOptions = useMemo(() => {
+        if(!searchParam) return options;
+
+        return options.filter(option =>
+            option.title.toLowerCase().includes(searchParam?.toLowerCase())
+        );
+    },[searchParam, options]);
+
+    return (
+        <div className={`form-floating mb-3 customInputFloating ${divClassName}`}>
+            <Form.Control
+                type="text"
+                id={`${name}-selectPicker`}
+                className={`form-select customInput`}
+                value={searchParam} 
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                    handleSearch(e)
+                }}
+                onBlur={() => {
+                    setTimeout(() => {
+                        setIsOpen(false);
+                    },300)
+                }}
+                onFocus={() => setIsOpen(true)}      
+            />
+            {isOpen && (
+                <ListGroup className={styles.customListGroupItems}>
+                {filteredOptions.map((option, index) => (
+                    <ListGroup.Item
+                    key={index}
+                    action
+                    onClick={() => handleSelectOption(option)}
+                    >
+                    {option.title}
+                    </ListGroup.Item>
+                ))}
+                </ListGroup>
+            )}
+            <label htmlFor={`${label}-selectPicker`} >
+                {label}
+                {required && <span className='markedRequiredField'>*</span>}
+            </label>
+        </div>
+    )
 }
-export interface ICustomSelectPicker {
-  options: ICustomSelectPickerOption[]
-}
 
-const CustomSelectPicker: React.FC<ICustomSelectPicker> = ({ options }) => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedOption, setSelectedOption] = useState<ICustomSelectPickerOption | null>(null);
-
-  const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value);
-    setIsOpen(true);
-  };
-
-  const handleSelectOption = (option: ICustomSelectPickerOption) => {
-    setSelectedOption(option);
-    setIsOpen(false);
-  };
-
-  const filteredOptions = options.filter(option =>
-    option.label.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  return (
-    <div>
-      <Form.Control
-        type="text"
-        placeholder="Search..."
-        value={searchTerm}
-        onChange={handleSearch}
-        onClick={() => setIsOpen(true)}
-      />
-      {isOpen && (
-        <ListGroup>
-          {filteredOptions.map((option, index) => (
-            <ListGroup.Item
-              key={index}
-              action
-              onClick={() => handleSelectOption(option)}
-            >
-              {option.label}
-            </ListGroup.Item>
-          ))}
-        </ListGroup>
-      )}
-      {selectedOption && <p>Selected option: {selectedOption.label}</p>}
-    </div>
-  );
-};
-
-export default CustomSelectPicker;
+export default CustomSelectPicker

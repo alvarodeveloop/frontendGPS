@@ -19,7 +19,7 @@ export interface GetSaleOperationsResult{
 export interface IPurchaseOperationsResult {
   id: number;
   invoice_date: string;
-  nro_rif: string;
+  rif_provider: string;
   razon_social: string;
   nro_invoice_purchase: string;
   nro_control: string;

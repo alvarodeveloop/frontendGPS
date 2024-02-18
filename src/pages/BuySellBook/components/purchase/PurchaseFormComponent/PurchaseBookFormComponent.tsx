@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react'
+import React, { ChangeEvent, useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { IFormPurchaseBook, IPurchaseBookFormComponet } from './types/PurchaseBookFormComponent.dto'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { Col, Row, Tab } from 'react-bootstrap'
@@ -7,12 +7,13 @@ import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContad
 import CustomButton from '@main/components/Buttons/Button'
 import { formatNumbersWithDecimas } from '@main/utils/numbers'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
-import { displayToastErrorMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
+import { GENERAL_TOAST_ERROR_MESSAGE, displayToastErrorMessages, displayToastInfoMessages, displayToastSuccessMessages } from '@main/utils/generalConfigsToast'
 import { BUY_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/buyBook.actions'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
-import PurchaseBookInfoFormComponent from './components/PurchaseBookInfoFormComponent'
+import PurchaseBookMainFormComponent from './components/PurchaseBookMainFormComponent'
 import CustomTabs from '@main/components/Tabs/CustomTabs'
+import providersRoutes from '@main/api/routes/providers.routes'
 
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     toggleDrawer,
@@ -21,13 +22,17 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     editPurchase
 }) => {
 
+    const isSpecialProviderFetched = useRef(0);
+
     const [tabs, setTabs] = useState<string>('main');
+    const [readonlyProviderFields, setReadonlyProviderFields] = useState<boolean>(false);
+
 
     const currentDate = useMemo(() => {
         return getCurrentDate();
     },[]);
 
-    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, getValues, setFocus} = useForm<IFormPurchaseBook>({
+    const {register,handleSubmit, formState: { errors, isValid, isSubmitting }, reset, watch, setValue, getValues, setFocus} = useForm<IFormPurchaseBook>({
         mode: 'onBlur',
         defaultValues: {
             invoice_date: getValueDateToForms(currentDate),
@@ -36,6 +41,9 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             purchases_without_credits_right: 0
         }
     })
+
+    const watchRif = watch('nro_rif') 
+    const watchIsSpecial = watch('is_special_provider') 
 
     const setDataEdit = useCallback((dataToEdit : IFormPurchaseBook) =>{
         if(dataToEdit.id && dataToEdit.id > 0){
@@ -65,6 +73,49 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         }
     },[isOpenDrawer,reset,editPurchase,setValue, setDataEdit, setFocus])
 
+    const onChangeRifHandler = useCallback(async (rifValue: string) => {
+        try {
+            const result = await providersRoutes.findOneProvider(rifValue);
+            if(result.data){
+                const {data} = result; 
+                const valueSpecial = !data.is_special ? 0 : 1;
+                setValue('razon_social',data.razon_social);
+                setValue('phone_provider',data.phone);
+                setValue('address_provider',data.address);
+                setValue('is_special_provider',valueSpecial);
+                
+                isSpecialProviderFetched.current = valueSpecial;
+
+                setReadonlyProviderFields(true);
+            }else{
+                setReadonlyProviderFields(false);
+                setValue('razon_social','');
+                setValue('phone_provider','');
+                setValue('address_provider','');
+                setValue('is_special_provider',0);
+                isSpecialProviderFetched.current = 0
+                displayToastInfoMessages('No se encuentra registrado el proveedor, complete los campos');
+            }
+        } catch (error) {
+            displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE);
+            setReadonlyProviderFields(false);    
+        }
+    },[setValue])
+
+    useEffect(() => {   
+        if(watchRif){
+            const delayDebounceFn = setTimeout(() => {
+                if(watchRif.length !== 10){
+                    displayToastInfoMessages('Debe colocar un rif de 10 caracteres')
+                }else{
+                    onChangeRifHandler(watchRif)
+                }
+            }, 1500)
+
+            return () => clearTimeout(delayDebounceFn)
+        }
+    },[watchRif, onChangeRifHandler])
+
     const onSubmit : SubmitHandler<IFormPurchaseBook> = async data => {
         try {
             data.alicuota = data.alicuota ?? 16
@@ -73,6 +124,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             data.tax_iva = Number(data.tax_iva);
             data.total_purchases_with_iva = Number(data.total_purchases_with_iva);
             const isUpdate = !!(editPurchase.id && editPurchase.id > 0); 
+            data.isRegisteredProvider = readonlyProviderFields;
+            data.is_special_provider = readonlyProviderFields ? isSpecialProviderFetched.current : Number(data.is_special_provider)
             if(isUpdate){
                 await buySellBookRoutes.updatePurchase(Number(editPurchase.id),data);
             }else{
@@ -133,12 +186,14 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                 id="fill-tab-buySellBookPurchaseForm"
             >   
                 <Tab eventKey={'main'} title='Compra'>
-                    <PurchaseBookInfoFormComponent
+                    <PurchaseBookMainFormComponent
                         changeBaseHandler={changeBaseHandler}
                         currentDate={currentDate}
                         errors={errors}
                         register={register}
+                        readonlyProviderFields={readonlyProviderFields}
                         setTotalIvaByPurchaseWithoutCredit={setTotalIvaByPurchaseWithoutCredit} 
+                        watchIsSpecial={watchIsSpecial}
                     />
                 </Tab>
                 <Tab eventKey={'nota_debito'} title='Nota Debito'>

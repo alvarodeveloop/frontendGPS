@@ -15,7 +15,10 @@ const initialEditPurchaseRecord: IFormPurchaseBook = {
     tax_iva: 0,
     total_purchases_with_iva: 0,
     type_transaction: '',
-    id: 0
+    id: 0,
+    address_provider: '',
+    is_special_provider: 0,
+    phone_provider:''
 }
 
 const initialCustomFiltersPurchaseBook : ICustomFiltersPurchaseBook = {

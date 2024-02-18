@@ -135,11 +135,14 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
       payload:{
         editPurchaseRecord: {
           alicuota: purchaseEdit.alicuota,
+          address_provider: '',
+          is_special_provider: 0,
+          phone_provider: '',
           base: purchaseEdit.base,
           invoice_date: purchaseEdit.invoice_date,
           nro_control: purchaseEdit.nro_control,
           nro_invoice_purchase: purchaseEdit.nro_invoice_purchase,
-          nro_rif: purchaseEdit.nro_rif,
+          nro_rif: purchaseEdit.rif_provider,
           purchases_without_credits_right: purchaseEdit.purchases_without_credits_right,
           razon_social: purchaseEdit.razon_social,
           tax_iva: purchaseEdit.tax_iva,
