@@ -11,7 +11,7 @@ import { ArrowLeftCircleFill } from 'react-bootstrap-icons';
 const CustomDrawer: React.FC<IDrawerCompanies> = ({isOpen,toggleDrawer, children, title}) => {
 
   const customDrawerProperties: IDrawerCustomProperties = useMemo(() => {
-    if(window && window.screen.width > 767){
+    if(window && window.screen.width > 992){
       return {
         orientation : 'right',
         class: 'customDrawerDimentionsDesktop',

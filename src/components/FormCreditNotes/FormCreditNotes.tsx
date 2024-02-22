@@ -35,7 +35,8 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     const onSubmit = async () => {
         const credit_note = getValues('credit_note');
         const id_invoice_affected = getValues('id_invoice_affected');       
-        const total = getValues('total');       
+        const base = getValues('base');       
+        const base_excenta = getValues('base_excenta');       
         if(!id_invoice_affected){
             displayToastErrorMessages('Debe seleccionar el id de una factura')
             return;
@@ -43,7 +44,8 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         reset({
             credit_note: '',
             id_invoice_affected: '',
-            total: 0,
+            base: 0,
+            base_excenta: 0,
             typeInvoice
         })
         setIndexCreditNote(undefined);
@@ -52,7 +54,8 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         onSubmitHandler({
             credit_note,
             id_invoice_affected,
-            total: total,
+            base,
+            base_excenta,
             typeInvoice
         },!!indexCreditNote,indexCreditNote);
 
@@ -61,7 +64,8 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     const editCreditNote = (data: ICreditNotesForm, index: number) => {
         setValue('credit_note',data.credit_note);
         setValue('id_invoice_affected',data.id_invoice_affected);
-        setValue('total',data.total);
+        setValue('base',data.base);
+        setValue('base_excenta',data.base_excenta);
         setIndexCreditNote(index);
     } 
 
@@ -69,7 +73,8 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         reset({
             credit_note: '',
             id_invoice_affected: '',
-            total: 0,
+            base: 0,
+            base_excenta: 0,
             typeInvoice
         })
         setIsResetField(true);
@@ -77,7 +82,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     }
 
     const customRemoveCreditNote = (index: number) => {
-        removeCreditNoteHandler(index);
+        removeCreditNoteHandler(index,typeInvoice);
     }
 
     const setValuesSelectPickerHandler = (field: string, value: string | number) => {
@@ -94,7 +99,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             <Col xs={10} sm={6}>
                 <Input 
                     errors={errors}
-                    label='Nota Credito'
+                    label={typeInvoice === 1 ? 'Nota de debito' : 'Nota de Credito'}
                     name='credit_note'
                     required
                     register={register}
@@ -122,9 +127,18 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             <Col xs={10} sm={6}>
                 <Input 
                     errors={errors}
-                    label='Total'
-                    name='total'
-                    required
+                    label='Base'
+                    name='base'
+                    register={register}
+                    type='number'
+                    step='0.01'
+                />
+            </Col>
+            <Col xs={10} sm={6}>
+                <Input 
+                    errors={errors}
+                    label='Base Excenta'
+                    name='base_excenta'
                     register={register}
                     type='number'
                     step='0.01'
@@ -158,13 +172,14 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             )}
         </Row>
         <CustomTable
-            theads={['Nota Credito', 'Nro Factura Afectada','Total','']}
+            theads={['Nota Credito', 'Nro Factura Afectada','Base','Base Excenta','']}
         >
             {creditNotes.map((creditNote, index: number) => (
                 <tr key={`${creditNote.credit_note}-${creditNote.id_invoice_affected}-tr-${index}`}>
                     <td>{creditNote.credit_note}</td>
                     <td>{creditNote.id_invoice_affected}</td>
-                    <td>{creditNote.total}</td>
+                    <td>{creditNote.base}</td>
+                    <td>{creditNote.base_excenta}</td>
                     <td>
                         <CustomButton
                             type='button'

@@ -14,6 +14,9 @@ import { IErrorAxios } from '@main/common/errorAxios.dto'
 import PurchaseBookMainFormComponent from './components/PurchaseBookMainFormComponent'
 import CustomTabs from '@main/components/Tabs/CustomTabs'
 import providersRoutes from '@main/api/routes/providers.routes'
+import { AccordionEventKey } from 'react-bootstrap/esm/AccordionContext'
+import FormCreditNotes from '@main/components/FormCreditNotes/FormCreditNotes'
+import { ICreditNotesData, ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
 
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     toggleDrawer,
@@ -25,7 +28,10 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     const isSpecialProviderFetched = useRef(0);
 
     const [tabs, setTabs] = useState<string>('main');
+    const [activeKey,setActiveKey] = useState<string>('0');
     const [readonlyProviderFields, setReadonlyProviderFields] = useState<boolean>(false);
+    const [debitNotes, setDebitNotes] = useState<ICreditNotesData[]>([]);
+    const [creditNotes, setCreditNotes] = useState<ICreditNotesData[]>([]);
 
 
     const currentDate = useMemo(() => {
@@ -65,6 +71,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     useEffect(() => {
         if(!isOpenDrawer){
             reset()
+            setTabs('main');
+            setActiveKey('0');
         }else{
             setDataEdit(editPurchase)
             setTimeout(() => {
@@ -113,6 +121,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             }, 1500)
 
             return () => clearTimeout(delayDebounceFn)
+        }else{
+            setReadonlyProviderFields(false);
         }
     },[watchRif, onChangeRifHandler])
 
@@ -175,7 +185,42 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         setTabs(tabKey);
     }
 
-    return (
+    const setActiveControlHandler = (value: AccordionEventKey) => {
+        if(!value) return
+        setActiveKey(value.toString());
+    }
+
+    const onSubmitNotesHandler = useCallback((creditNote: ICreditNotesForm, isEdit: boolean, index? : number) => {
+        
+        const applyFc = creditNote.typeInvoice === 1 ? setDebitNotes : setCreditNotes;
+        
+        if(!isEdit){
+            applyFc([...creditNotes,{
+                credit_note: creditNote.credit_note,
+                id_invoice_affected: creditNote.id_invoice_affected,
+                base: creditNote.base,
+                typeInvoice: creditNote.typeInvoice
+            }]);
+        }else{
+            applyFc(currentNotes => {
+                    return currentNotes.map((curentNote, currentIndex: number) => {
+                    if(index !== undefined && currentIndex === index){
+                        return creditNote
+                    }
+
+                    return curentNote;
+                });
+            })
+        }
+    },[creditNotes])
+
+    const onSubmitRemoveNotesHandler = useCallback((index: number, typeOperation?: number) => {
+        const applyFc = typeOperation === 1 ? setDebitNotes : setCreditNotes;
+        const notes = typeOperation === 1 ? debitNotes : creditNotes;
+        applyFc(notes.filter((_note,indexNote) => index !== indexNote));
+    },[creditNotes,debitNotes])
+
+    return (    
         <form onSubmit={handleSubmit(onSubmit)}>
             <CustomTabs
                 activeKey={tabs}
@@ -188,7 +233,9 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                 <Tab eventKey={'main'} title='Compra'>
                     <PurchaseBookMainFormComponent
                         changeBaseHandler={changeBaseHandler}
+                        setActiveControlKeyHandler={setActiveControlHandler}
                         currentDate={currentDate}
+                        activeControlkey={activeKey}
                         errors={errors}
                         register={register}
                         readonlyProviderFields={readonlyProviderFields}
@@ -197,10 +244,22 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                     />
                 </Tab>
                 <Tab eventKey={'nota_debito'} title='Nota Debito'>
-                    nota debito
+                    <FormCreditNotes 
+                        isSpecial={watchIsSpecial}
+                        creditNotes={debitNotes}
+                        onSubmitHandler={onSubmitNotesHandler}
+                        removeCreditNoteHandler={onSubmitRemoveNotesHandler}
+                        typeInvoice={1}
+                    />
                 </Tab>
                 <Tab eventKey={'nota_credito'} title='Nota Credito'>
-                    nota credito
+                    <FormCreditNotes 
+                        isSpecial={watchIsSpecial}
+                        creditNotes={creditNotes}
+                        onSubmitHandler={onSubmitNotesHandler}
+                        removeCreditNoteHandler={onSubmitRemoveNotesHandler}
+                        typeInvoice={0}
+                    />
                 </Tab>
             </CustomTabs>
             <Row className='justify-content-center mt-4'>

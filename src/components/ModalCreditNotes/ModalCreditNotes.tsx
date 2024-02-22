@@ -21,13 +21,14 @@ const ModalCreditNotes: React.FC<IModalCreditNotes> = ({
             </Modal.Header>
             <Modal.Body>
                 <CustomTable
-                    theads={['Nota Credito', 'Nro Factura Afectada','Total']}
+                    theads={['Nota Credito', 'Nro Factura Afectada','Base','Base Excenta']}
                 >
                     {creditNotes.map((creditNote, index: number) => (
                         <tr key={`${creditNote.credit_note}-${creditNote.id_invoice_affected}-tr-${index}`}>
                             <td>{creditNote.credit_note}</td>
                             <td>{creditNote.id_invoice_affected}</td>
-                            <td>{creditNote.total}</td>
+                            <td>{creditNote.base}</td>
+                            <td>{creditNote.base_excenta}</td>
                         </tr>
                     ))}
                 </CustomTable>

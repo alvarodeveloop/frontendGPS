@@ -23,3 +23,15 @@
 .EZDrawer .EZDrawer__overlay{
     height: 100% !important;
 }
+
+@media (max-width: 1230px) {
+    .customDrawerDimentionsDesktop{
+        width: 60% !important;
+    }   
+}
+
+@media (max-width: 1020px) {
+    .customDrawerDimentionsDesktop{
+        width: 65% !important;
+    }   
+}

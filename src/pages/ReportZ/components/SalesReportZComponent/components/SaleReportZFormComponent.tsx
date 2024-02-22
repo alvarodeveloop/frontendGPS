@@ -144,7 +144,7 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
             setCreditNotes([...creditNotes,{
                 credit_note: creditNote.credit_note,
                 id_invoice_affected: creditNote.id_invoice_affected,
-                total: creditNote.total,
+                base: creditNote.base,
                 typeInvoice: creditNote.typeInvoice
             }]);
         }else{
@@ -307,6 +307,7 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
                         onSubmitHandler={onSubmitHandlerCreditNote}
                         removeCreditNoteHandler={removeCreditNoteHandler}
                         typeInvoice={0}
+                        isSpecial={0}
                     />
                 </Tab>
             </CustomTabs>
