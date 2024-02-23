@@ -1,4 +1,4 @@
-import { GetPurchaseOperationsResult, GetSaleOperationsResult, ICustomFiltersPurchaseBook, ITotalSUmPurchaseBook } from "@main/pages/BuySellBook/types/BuySellBook.dto";
+import { GetPurchaseOperationsResult, GetSaleOperationsResult, ICustomFiltersPurchaseBook, ILastMonthRecords, ITotalSUmPurchaseBook } from "@main/pages/BuySellBook/types/BuySellBook.dto";
 import AxiosInstance from "../axios.confg"
 import { buildQueryParams } from "@main/utils/buildQueryParams";
 import { IFormSaleBook } from "@main/pages/BuySellBook/components/sale/SaleFormComponent/types/SaleBookFormComponent.dto";
@@ -47,5 +47,9 @@ export default {
     getSumTotalSales: (customFilters: ICustomFiltersPurchaseBook) => {
         const buildParams = buildQueryParams(customFilters);
         return AxiosInstance.get<ITotalSUmPurchaseBook>(`buySellBook/getSales/totalSumados?${buildParams}`);
+    },
+
+    getLastMonthRecords: (type: number) => {
+        return AxiosInstance.get<ILastMonthRecords[]>(`buySellBook/getLasthMonthRecords/${type}`);
     },
 }

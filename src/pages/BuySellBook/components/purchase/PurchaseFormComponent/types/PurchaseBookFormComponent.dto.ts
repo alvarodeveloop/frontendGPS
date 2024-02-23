@@ -1,4 +1,4 @@
-import { IPurchaseBookActionReducer } from "@main/pages/BuySellBook/types/BuySellBook.dto";
+import { ILastMonthRecords, IPurchaseBookActionReducer } from "@main/pages/BuySellBook/types/BuySellBook.dto";
 
 export interface IFormPurchaseBook {
   id?: number;
@@ -23,5 +23,6 @@ export interface IPurchaseBookFormComponet{
   toggleDrawer: () => void
   isOpenDrawer: boolean
   dispatchPurchase: (action : IPurchaseBookActionReducer) => void
-  editPurchase: IFormPurchaseBook
+  editPurchase: IFormPurchaseBook,
+  lastMonthRecords: ILastMonthRecords[]
 }

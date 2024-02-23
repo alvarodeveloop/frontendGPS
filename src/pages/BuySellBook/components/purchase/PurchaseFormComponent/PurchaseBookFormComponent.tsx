@@ -22,7 +22,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     toggleDrawer,
     isOpenDrawer,
     dispatchPurchase,
-    editPurchase
+    editPurchase,
+    lastMonthRecords    
 }) => {
 
     const isSpecialProviderFetched = useRef(0);
@@ -49,7 +50,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     })
 
     const watchRif = watch('nro_rif') 
-    const watchIsSpecial = watch('is_special_provider') 
+    const watchIsSpecial = watch('is_special_provider')
 
     const setDataEdit = useCallback((dataToEdit : IFormPurchaseBook) =>{
         if(dataToEdit.id && dataToEdit.id > 0){
@@ -157,15 +158,33 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         calculateTotalWithIva(+valueFormat);
     }
 
+    const setCurrentBaseByNotes = useCallback((currentBase: number) => {
+        creditNotes.forEach(creditNote => {
+            currentBase-= +creditNote.base;
+            currentBase-= +creditNote.base;
+        })
+
+        debitNotes.forEach(debitNote => {
+            currentBase+= +debitNote.base;
+            currentBase+= +debitNote.base;
+        })
+
+        return currentBase;
+    },[creditNotes,debitNotes])
+
     const calculateTotalWithIva = useCallback((value: number) => {
-        const totalIva = formatNumbersWithDecimas(+value * 16 /100);
+        const currentBase = setCurrentBaseByNotes(value);
+        
+        const totalIva = formatNumbersWithDecimas(+currentBase * 16 /100);
         let totalPurchaseWithoutIva = getValues('purchases_without_credits_right');
         totalPurchaseWithoutIva = totalPurchaseWithoutIva ? Number(totalPurchaseWithoutIva) : 0;
-        const totalWithIva = formatNumbersWithDecimas(+value + totalIva + totalPurchaseWithoutIva);
-
+        const totalWithIva = formatNumbersWithDecimas(+currentBase + totalIva + totalPurchaseWithoutIva);
+        if(currentBase !== value){
+            setValue('base',currentBase)
+        }
         setValue('tax_iva',totalIva);
         setValue('total_purchases_with_iva',totalWithIva);
-    },[setValue, getValues])
+    },[setValue, getValues,setCurrentBaseByNotes])
 
     const setTotalIvaByPurchaseWithoutCredit = useCallback((event: ChangeEvent<HTMLInputElement>) =>{
         const value =  event.target.value ?? 0;
@@ -195,11 +214,12 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         const applyFc = creditNote.typeInvoice === 1 ? setDebitNotes : setCreditNotes;
         
         if(!isEdit){
-            applyFc([...creditNotes,{
+            applyFc(preveNotes => [...preveNotes,{
                 credit_note: creditNote.credit_note,
                 id_invoice_affected: creditNote.id_invoice_affected,
                 base: creditNote.base,
-                typeInvoice: creditNote.typeInvoice
+                typeInvoice: creditNote.typeInvoice,
+                base_excenta: creditNote.base_excenta 
             }]);
         }else{
             applyFc(currentNotes => {
@@ -212,7 +232,10 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                 });
             })
         }
-    },[creditNotes])
+
+        const currentBase = +getValues('base');
+        calculateTotalWithIva(currentBase);
+    },[calculateTotalWithIva,getValues])
 
     const onSubmitRemoveNotesHandler = useCallback((index: number, typeOperation?: number) => {
         const applyFc = typeOperation === 1 ? setDebitNotes : setCreditNotes;
@@ -250,6 +273,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                         onSubmitHandler={onSubmitNotesHandler}
                         removeCreditNoteHandler={onSubmitRemoveNotesHandler}
                         typeInvoice={1}
+                        lastMonthRecords={lastMonthRecords}
                     />
                 </Tab>
                 <Tab eventKey={'nota_credito'} title='Nota Credito'>
@@ -259,6 +283,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                         onSubmitHandler={onSubmitNotesHandler}
                         removeCreditNoteHandler={onSubmitRemoveNotesHandler}
                         typeInvoice={0}
+                        lastMonthRecords={lastMonthRecords}
                     />
                 </Tab>
             </CustomTabs>

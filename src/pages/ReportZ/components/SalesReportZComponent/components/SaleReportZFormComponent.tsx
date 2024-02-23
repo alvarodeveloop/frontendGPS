@@ -308,6 +308,7 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
                         removeCreditNoteHandler={removeCreditNoteHandler}
                         typeInvoice={0}
                         isSpecial={0}
+                        lastMonthRecords={[]}
                     />
                 </Tab>
             </CustomTabs>

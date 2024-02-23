@@ -78,9 +78,10 @@ export interface IInitalReducerPurchaseBook{
     editPurchaseRecord: IFormPurchaseBook;
     customFilters: ICustomFiltersPurchaseBook;
     totalPurchases: number;
-    graphicResults : ITotalSUmPurchaseBook
-    isOpenDrawerFilterPurchase: boolean
-    deleteRecord: IDeleteRecordPurchaseBook
+    graphicResults : ITotalSUmPurchaseBook;
+    isOpenDrawerFilterPurchase: boolean;
+    deleteRecord: IDeleteRecordPurchaseBook;
+    lastMonthRecords: ILastMonthRecords[]
 }
 
 export interface IInitalReducerSaleBook{
@@ -105,4 +106,9 @@ export interface IPurchaseBookActionReducer {
 export interface ISaleBookActionReducer {
     type: SELL_BOOK_ACTIONS;
     payload?: Partial<IInitalReducerSaleBook>;
+}
+
+export interface ILastMonthRecords {
+  invoice: string;
+  id: number; 
 }

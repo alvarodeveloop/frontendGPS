@@ -1,3 +1,5 @@
+import { ILastMonthRecords } from "@main/pages/BuySellBook/types/BuySellBook.dto";
+
 export interface ICreditNotesData{
     credit_note: string;
     id_invoice_affected: string;
@@ -20,4 +22,5 @@ export interface IFormCreditNotesComponent{
     removeCreditNoteHandler: (param: number, typeOperation? : number) => void;
     typeInvoice: number; //0 credito | 1 debito
     isSpecial: number; //0 ordinario | 1 especial
+    lastMonthRecords: ILastMonthRecords[]
 }

@@ -5,23 +5,29 @@ import { Col, Row } from 'react-bootstrap';
 import Input from '../Input/Input';
 import CustomButton from '../Buttons/Button';
 import CustomTable from '../Table/Table';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PencilFill, Trash } from 'react-bootstrap-icons';
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import CustomSelectPicker from '../CustomSelectPicker/CustomSelectPicker';
+import { ISelectOptions } from '../SelectInput/css/types/SelectInput.dto';
 
 const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     creditNotes,
     onSubmitHandler,
     removeCreditNoteHandler,
-    typeInvoice
+    typeInvoice,
+    lastMonthRecords
 }) => {
 
     const [indexCreditNote,setIndexCreditNote] = useState<number | undefined>(undefined);
     const [isResetField, setIsResetField] = useState<boolean>(false);
 
     const {register, formState: { errors, isValid }, getValues, setValue, reset, clearErrors} = useForm<ICreditNotesForm>({
-        mode: 'onBlur'
+        mode: 'onBlur',
+        defaultValues: {
+            base: 0,
+            base_excenta: 0
+        }
     })
 
     useEffect(() => {
@@ -35,12 +41,13 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     const onSubmit = async () => {
         const credit_note = getValues('credit_note');
         const id_invoice_affected = getValues('id_invoice_affected');       
-        const base = getValues('base');       
+        const base = +getValues('base');       
         const base_excenta = getValues('base_excenta');       
         if(!id_invoice_affected){
             displayToastErrorMessages('Debe seleccionar el id de una factura')
             return;
         }
+
         reset({
             credit_note: '',
             id_invoice_affected: '',
@@ -54,8 +61,8 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         onSubmitHandler({
             credit_note,
             id_invoice_affected,
-            base,
-            base_excenta,
+            base : base ?? 0,
+            base_excenta: base_excenta  ?? 0,
             typeInvoice
         },!!indexCreditNote,indexCreditNote);
 
@@ -92,6 +99,19 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         }
 
     }
+
+    const optionInvoices: ISelectOptions[] = useMemo(() => {
+        const records = lastMonthRecords.map(record => ({
+            title: record.invoice,
+            value: record.id
+        }))
+        records.unshift({
+            title: 'Actual',
+            value: 0
+        })
+
+        return records;
+    },[lastMonthRecords])
     
   return (
     <>
@@ -108,13 +128,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             </Col>
             <Col xs={10} sm={6}>
                 <CustomSelectPicker
-                    options={[{
-                        title: "Test",
-                        value: 'test'
-                    },{
-                        title: "Mama",
-                        value: 'mama'
-                    }]} 
+                    options={optionInvoices} 
                     required
                     label='Nro Factura Afectada'
                     name='id_invoice_affected'

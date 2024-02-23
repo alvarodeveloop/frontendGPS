@@ -46,6 +46,7 @@ export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
     editPurchaseRecord: initialEditPurchaseRecord,
     customFilters: initialCustomFiltersPurchaseBook,
     totalPurchases: 0,
+    lastMonthRecords: [],
     graphicResults: {
         total_iva: undefined,
         total_base: undefined,
@@ -79,6 +80,7 @@ export const BookPurchaseReducer =  (state: IInitalReducerPurchaseBook,action: I
                 purchases: parsePayload.purchases, 
                 totalPurchases: parsePayload.totalPurchases ?? state.totalPurchases,
                 graphicResults: parsePayload.graphicResults ?? state.graphicResults,
+                lastMonthRecords: parsePayload.lastMonthRecords ?? state.lastMonthRecords,
                 deleteRecord: InitialDeleteRecord,
                 shouldFetchPurchases: false
             }

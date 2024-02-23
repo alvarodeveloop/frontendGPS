@@ -50,6 +50,7 @@ const CustomSelectPicker: React.FC<ICustomSelectPicker> = ({
         <div className={`form-floating mb-3 customInputFloating ${divClassName}`}>
             <Form.Control
                 type="text"
+                autoComplete={'off'}
                 id={`${name}-selectPicker`}
                 className={`form-select customInput`}
                 value={searchParam} 

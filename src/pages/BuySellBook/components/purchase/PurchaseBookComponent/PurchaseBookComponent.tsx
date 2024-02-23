@@ -36,11 +36,16 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         try {
         
             const result = await buySellBookRoutes.getPurchases(state.customFilters);
-            let sumGraphics = undefined;
-        
+            let totalSumGraphics = undefined;
+            let lastMonthRecords = undefined;
             if(state.customFilters.isFullFetched){
-                const totalSumGraphics = await buySellBookRoutes.getSumTotalPurchase(state.customFilters);
-                sumGraphics = totalSumGraphics.data
+                const fetchPromises = await Promise.all([
+                    buySellBookRoutes.getSumTotalPurchase(state.customFilters),
+                    buySellBookRoutes.getLastMonthRecords(0)
+
+                ])
+                totalSumGraphics = fetchPromises[0].data
+                lastMonthRecords = fetchPromises[1].data
             }
 
             dispatch({
@@ -50,7 +55,8 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                     purchases: result.data.purchases,
                     shouldFetchPurchases: false,
                     totalPurchases: result.data.total,
-                    graphicResults: sumGraphics
+                    graphicResults: totalSumGraphics,
+                    lastMonthRecords
                 }
             })
         } catch (error) {
@@ -244,6 +250,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
                 isOpen={state.isOpenDrawePurchase}
                 dispatchPurchase={dispatch}
                 editPurchase={state.editPurchaseRecord}
+                lastMonthRecords={state.lastMonthRecords}
             />
             <DrawerPurchaseFilterBook
                 toggleDrawer={toggleDrawerFilter}
