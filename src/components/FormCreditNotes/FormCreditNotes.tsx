@@ -10,6 +10,7 @@ import { PencilFill, Trash } from 'react-bootstrap-icons';
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import CustomSelectPicker from '../CustomSelectPicker/CustomSelectPicker';
 import { ISelectOptions } from '../SelectInput/css/types/SelectInput.dto';
+import { formatNumbersWithDecimas } from '@main/utils/numbers';
 
 const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     creditNotes,
@@ -57,14 +58,14 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         })
         setIndexCreditNote(undefined);
         setIsResetField(true);
-
+        const isEdit = indexCreditNote !== undefined;
         onSubmitHandler({
             credit_note,
             id_invoice_affected,
-            base : base ?? 0,
-            base_excenta: base_excenta  ?? 0,
+            base : formatNumbersWithDecimas(Number(base)),
+            base_excenta: formatNumbersWithDecimas(Number(base_excenta)),
             typeInvoice
-        },!!indexCreditNote,indexCreditNote);
+        },isEdit,indexCreditNote);
 
     }
 

@@ -27,6 +27,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
 }) => {
 
     const isSpecialProviderFetched = useRef(0);
+    const currentDebitNotes = useRef<ICreditNotesData[]>([]);
+    const currentCreditNotes = useRef<ICreditNotesData[]>([]);
 
     const [tabs, setTabs] = useState<string>('main');
     const [activeKey,setActiveKey] = useState<string>('0');
@@ -52,6 +54,148 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     const watchRif = watch('nro_rif') 
     const watchIsSpecial = watch('is_special_provider')
 
+    /**
+     * Funcion para calcular el total del registro 
+     * tomando en cuenta el iva
+     * @param { number } value
+     * @memberof setCurrentBaseByNotes|setTotalIvaByPurchaseWithoutCredit|changeBaseHandler
+     */
+    const calculateTotalWithIva = useCallback((value: number) => {
+        const totalPurchaseWithoutIva = +getValues('purchases_without_credits_right');
+
+        const totalIva = formatNumbersWithDecimas(value * 16 /100);
+        const totalWithIva = formatNumbersWithDecimas(value + totalIva + totalPurchaseWithoutIva);
+
+        setValue('tax_iva',totalIva);
+        setValue('total_purchases_with_iva',totalWithIva);
+    },[setValue, getValues])
+
+    /**
+     * Funcion manejar los cambios en las notas de credito o debito (updates)
+     * @param { ICreditNotesData } incomeChange Variable que contiene la nota del cambio
+     * @param { React.MutableRefObject<ICreditNotesData[]> } currentRefNotes Variable que contiene las notas de credito | debito que aun no se han mutado
+     * @param { number } currentBase Valor de la base actualmente
+     * @param { boolean } isCredit Variable para saber si las operacion matematicas son del tipo de credito o debito
+     * @memberof handleDiffNotesChanges
+     */
+    const handleUpdateNotesChanges = useCallback((
+        incomeChange: ICreditNotesData[],
+        currentRefNotes: React.MutableRefObject<ICreditNotesData[]>,
+        currentBase: number,
+        isCredit: boolean
+    ) => {
+        if(incomeChange.length > 0) {
+            const currentNote = currentRefNotes.current.find(note => note.id_invoice_affected === incomeChange[0].id_invoice_affected);
+            if(currentNote) {
+                const diffBase = Number(currentNote.base) - Number(incomeChange[0].base);
+                const diffExcemptBase = Number(currentNote.base_excenta) - Number(incomeChange[0].base_excenta);
+                let exceptAmount = +getValues('purchases_without_credits_right');
+                if(isCredit){
+                    if(diffBase < 0) currentBase-= (diffBase * -1);
+                    if(diffBase > 0) currentBase+= diffBase;
+                    if(diffExcemptBase < 0) exceptAmount-= (diffExcemptBase * -1);
+                    if(diffExcemptBase > 0) exceptAmount+= diffExcemptBase;
+                }else{
+                    if(diffBase < 0) currentBase+= (diffBase * -1);
+                    if(diffBase > 0) currentBase-= diffBase;
+                    if(diffExcemptBase < 0) exceptAmount+= (diffExcemptBase * -1);
+                    if(diffExcemptBase > 0) exceptAmount-= diffExcemptBase;
+                }
+
+
+                setValue('purchases_without_credits_right',exceptAmount);
+            }
+        }
+
+        return currentBase;
+    },[setValue,getValues])
+
+    /**
+     * Funcion manejar los cambios en las notas de credito o debito (Insert | Deletes)
+     * @param { ICreditNotesData[] } currentNotes Variable que contiene las notas de credito | debito que ya sufrieron los cambios
+     * @param { React.MutableRefObject<ICreditNotesData[]> } currentRefNotes Variable que contiene las notas de credito | debito que aun no se han mutado
+     * @param { boolean } isCredit Variable para saber si las operacion matematicas son del tipo de credito o debito
+     * @param { number } currentBase Valor de la base actualmente
+     * @memberof setCurrentBaseByNotes
+     */
+
+    const handleDiffNotesChanges = useCallback((
+        currentNotes: ICreditNotesData[],
+        currentRefNotes: React.MutableRefObject<ICreditNotesData[]>,
+        isCredit: boolean,
+        currentBase: number
+    ) => {
+        if(currentNotes.length > currentRefNotes.current.length){
+            let incomeChange : ICreditNotesData[] | undefined = undefined;
+            incomeChange = currentNotes.filter(currentNote => !currentRefNotes.current.some(currentNote2 => currentNote.credit_note === currentNote2.credit_note));                
+            if(isCredit){
+                currentBase-= +incomeChange[0].base;
+                let exceptAmount = +getValues('purchases_without_credits_right');
+                exceptAmount-= Number(incomeChange[0].base_excenta);
+                setValue('purchases_without_credits_right',exceptAmount);
+            }else{
+                currentBase+= +incomeChange[0].base;
+                let exceptAmount = +getValues('purchases_without_credits_right');
+                exceptAmount+= Number(incomeChange[0].base_excenta);
+                setValue('purchases_without_credits_right',exceptAmount);
+            }
+
+        }else if(currentNotes.length < currentRefNotes.current.length){
+            let incomeChange : ICreditNotesData[] | undefined = undefined;
+            incomeChange = currentRefNotes.current.filter(currentNote => !currentNotes.some(currentNote2 => currentNote.credit_note === currentNote2.credit_note));                
+            if(isCredit){
+                currentBase+= +incomeChange[0].base;
+                let exceptAmount = +getValues('purchases_without_credits_right');
+                exceptAmount+= Number(incomeChange[0].base_excenta);
+                setValue('purchases_without_credits_right',formatNumbersWithDecimas(exceptAmount));
+            }else{
+                currentBase-= +incomeChange[0].base;
+                let exceptAmount = +getValues('purchases_without_credits_right');
+                exceptAmount-= Number(incomeChange[0].base_excenta);
+                setValue('purchases_without_credits_right',formatNumbersWithDecimas(exceptAmount));
+            }
+        }else{
+            let incomeChange : ICreditNotesData[] = [];
+            incomeChange = currentNotes.filter((currentNote,index) => 
+                Number(currentRefNotes.current[index].base) !== Number(currentNote.base) || 
+                Number(currentRefNotes.current[index].base_excenta) !== Number(currentNote.base_excenta)
+            );
+            currentBase = handleUpdateNotesChanges(incomeChange,currentRefNotes,currentBase,isCredit);
+        }                
+            
+
+        return formatNumbersWithDecimas(currentBase);
+    },[getValues,setValue,handleUpdateNotesChanges])
+
+    /**
+     * Funcion que orquesta los cambios en la base de acuerdo a los cambios que sufran 
+     * las notas de debito | credito
+     * 
+     * @param { number } currentBase base actual de factura
+     * @param { boolean } isCredit si el cambio en las notas es de credito o debito
+     * @memberof useEffect
+     */
+    const setCurrentBaseByNotes = useCallback((
+        currentBase: number,
+        isCredit: boolean
+    ) => {
+        const currentRefNotes = isCredit ? currentCreditNotes : currentDebitNotes;
+        const currentNotes = isCredit ? creditNotes : debitNotes;
+        let baseResult = currentBase;
+        baseResult = handleDiffNotesChanges(currentNotes,currentRefNotes,isCredit,baseResult);     
+
+        if(isCredit) currentCreditNotes.current = creditNotes
+        if(!isCredit) currentDebitNotes.current = debitNotes;
+
+        setValue('base',baseResult);
+        if(currentBase !== baseResult) calculateTotalWithIva(baseResult);
+    },[creditNotes,debitNotes, setValue, calculateTotalWithIva, handleDiffNotesChanges])
+
+    /**
+     * Funcion para actualizar los valores en el formulario con los datos a editar
+     * @param { IFormPurchaseBook } dataToEdit
+     * @memberof useEffect
+     */
     const setDataEdit = useCallback((dataToEdit : IFormPurchaseBook) =>{
         if(dataToEdit.id && dataToEdit.id > 0){
                 setValue('alicuota',dataToEdit.alicuota);
@@ -68,20 +212,11 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             }
     },[setValue])
     
-
-    useEffect(() => {
-        if(!isOpenDrawer){
-            reset()
-            setTabs('main');
-            setActiveKey('0');
-        }else{
-            setDataEdit(editPurchase)
-            setTimeout(() => {
-                setFocus('nro_rif')
-            },200)
-        }
-    },[isOpenDrawer,reset,editPurchase,setValue, setDataEdit, setFocus])
-
+    /**
+     * Funcion para buscar los datos del proveedor de la factura
+     * @param { string } rifValue
+     * @memberof useEffect
+     */
     const onChangeRifHandler = useCallback(async (rifValue: string) => {
         try {
             const result = await providersRoutes.findOneProvider(rifValue);
@@ -111,6 +246,27 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         }
     },[setValue])
 
+    /**
+     * useEffect que reacciona a los cambios de las notas de credito
+     */
+    useEffect(() => {       
+        if(creditNotes.length === 0 && currentCreditNotes.current.length === 0) return
+        const currentBase = +getValues('base');
+        setCurrentBaseByNotes(currentBase, true)
+    },[creditNotes, setCurrentBaseByNotes,getValues]);
+
+    /**
+     * useEffect que reacciona a los cambios de las notas de debito
+     */
+    useEffect(() => {       
+        if(debitNotes.length === 0 && currentDebitNotes.current.length === 0) return
+        const currentBase = +getValues('base');
+        setCurrentBaseByNotes(currentBase, false)
+    },[debitNotes, setCurrentBaseByNotes,getValues]);
+
+    /**
+     * useEffect que reacciona a los cambios del input del rif
+     */
     useEffect(() => {   
         if(watchRif){
             const delayDebounceFn = setTimeout(() => {
@@ -127,6 +283,26 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         }
     },[watchRif, onChangeRifHandler])
 
+    /**
+     * useEffect que reacciona al evento de abrir o cerrar el drawer
+     */
+    useEffect(() => {
+        if(!isOpenDrawer){
+            reset()
+            setTabs('main');
+            setActiveKey('0');
+        }else{
+            setDataEdit(editPurchase)
+            setTimeout(() => {
+                setFocus('nro_rif')
+            },200)
+        }
+    },[isOpenDrawer,reset,editPurchase,setValue, setDataEdit, setFocus])
+
+    /**
+     * Funcion que maneja el evento submit del formulario de compras
+     * @param { IFormPurchaseBook } data 
+     */
     const onSubmit : SubmitHandler<IFormPurchaseBook> = async data => {
         try {
             data.alicuota = data.alicuota ?? 16
@@ -152,40 +328,21 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         }
     }
 
+    /**
+     * Funcion binded al evento onChange del input base de la factura
+     * @param { ChangeEvent<HTMLInputElement> } event 
+     */
     const changeBaseHandler = (event:  ChangeEvent<HTMLInputElement>) => {
         const { value } = event.target;
         const valueFormat = value ?? 0
         calculateTotalWithIva(+valueFormat);
     }
 
-    const setCurrentBaseByNotes = useCallback((currentBase: number) => {
-        creditNotes.forEach(creditNote => {
-            currentBase-= +creditNote.base;
-            currentBase-= +creditNote.base;
-        })
-
-        debitNotes.forEach(debitNote => {
-            currentBase+= +debitNote.base;
-            currentBase+= +debitNote.base;
-        })
-
-        return currentBase;
-    },[creditNotes,debitNotes])
-
-    const calculateTotalWithIva = useCallback((value: number) => {
-        const currentBase = setCurrentBaseByNotes(value);
-        
-        const totalIva = formatNumbersWithDecimas(+currentBase * 16 /100);
-        let totalPurchaseWithoutIva = getValues('purchases_without_credits_right');
-        totalPurchaseWithoutIva = totalPurchaseWithoutIva ? Number(totalPurchaseWithoutIva) : 0;
-        const totalWithIva = formatNumbersWithDecimas(+currentBase + totalIva + totalPurchaseWithoutIva);
-        if(currentBase !== value){
-            setValue('base',currentBase)
-        }
-        setValue('tax_iva',totalIva);
-        setValue('total_purchases_with_iva',totalWithIva);
-    },[setValue, getValues,setCurrentBaseByNotes])
-
+    /**
+     * Funcion que calcula el total de la factura tomando en cuenta la base excenta
+     * y esta binded al input de base excenta
+     * @param { ChangeEvent<HTMLInputElement> } event
+     */
     const setTotalIvaByPurchaseWithoutCredit = useCallback((event: ChangeEvent<HTMLInputElement>) =>{
         const value =  event.target.value ?? 0;
         if(value){
@@ -199,16 +356,30 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         }
     },[calculateTotalWithIva,getValues,setValue])
 
+    /**
+     * Funcion que controla el cambio de las tabs del formulario
+     * @param { string | null } tabKey 
+     */
     const setTabsHandler = (tabKey: string | null) => {
         if(!tabKey) return;
         setTabs(tabKey);
     }
 
+    /**
+     * Funcion que controla el accordion del tabs de la compra
+     * @param { AccordionEventKey } value 
+     */
     const setActiveControlHandler = (value: AccordionEventKey) => {
         if(!value) return
         setActiveKey(value.toString());
     }
 
+    /**
+     * Funcion que controla el evento submit del fomulario de las notas de credito | debito
+     * @param { ICreditNotesForm } creditNote variable que contiene la nota de credito agregada o modificada
+     * @param { boolean } isEdit
+     * @param { number | undefined } index variable que contiene el index de la nota que se va a modificar
+     */
     const onSubmitNotesHandler = useCallback((creditNote: ICreditNotesForm, isEdit: boolean, index? : number) => {
         
         const applyFc = creditNote.typeInvoice === 1 ? setDebitNotes : setCreditNotes;
@@ -232,11 +403,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                 });
             })
         }
+    },[])
 
-        const currentBase = +getValues('base');
-        calculateTotalWithIva(currentBase);
-    },[calculateTotalWithIva,getValues])
-
+    /**
+     * Funcion para remover una nota de credito o debito
+     * @param { number } index index de la nota que se va a eliminar
+     * @param { number } typeOperation indica si la nota es de credito | debito 
+     */ 
     const onSubmitRemoveNotesHandler = useCallback((index: number, typeOperation?: number) => {
         const applyFc = typeOperation === 1 ? setDebitNotes : setCreditNotes;
         const notes = typeOperation === 1 ? debitNotes : creditNotes;
