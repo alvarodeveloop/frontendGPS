@@ -5,7 +5,7 @@ import { Col, Row } from 'react-bootstrap';
 import Input from '../Input/Input';
 import CustomButton from '../Buttons/Button';
 import CustomTable from '../Table/Table';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { PencilFill, Trash } from 'react-bootstrap-icons';
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import CustomSelectPicker from '../CustomSelectPicker/CustomSelectPicker';
@@ -21,23 +21,15 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
 }) => {
 
     const [indexCreditNote,setIndexCreditNote] = useState<number | undefined>(undefined);
-    const [isResetField, setIsResetField] = useState<boolean>(false);
+    const [defaultSearchParam,setDefaultSearchParam] = useState<string | null>(null);
 
-    const {register, formState: { errors, isValid }, getValues, setValue, reset, clearErrors} = useForm<ICreditNotesForm>({
+    const {register, formState: { errors, isValid }, getValues, setValue, reset, trigger} = useForm<ICreditNotesForm>({
         mode: 'onBlur',
         defaultValues: {
             base: 0,
             base_excenta: 0
         }
     })
-
-    useEffect(() => {
-        if(isResetField){
-            setTimeout(() => {
-                setIsResetField(false);
-            },200)
-        }
-    },[isResetField]);
 
     const onSubmit = async () => {
         const credit_note = getValues('credit_note');
@@ -48,17 +40,14 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             displayToastErrorMessages('Debe seleccionar el id de una factura')
             return;
         }
-
-        reset({
-            credit_note: '',
-            id_invoice_affected: '',
-            base: 0,
-            base_excenta: 0,
-            typeInvoice
-        })
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         setIndexCreditNote(undefined);
-        setIsResetField(true);
+
+        const paramDefault = defaultSearchParam === null ? '' : null;
+        setDefaultSearchParam(paramDefault);
+
         const isEdit = indexCreditNote !== undefined;
+        
         onSubmitHandler({
             credit_note,
             id_invoice_affected,
@@ -67,6 +56,13 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             typeInvoice
         },isEdit,indexCreditNote);
 
+        reset({
+            credit_note: '',
+            id_invoice_affected: '',
+            base: 0,
+            base_excenta: 0,
+            typeInvoice
+        })
     }
 
     const editCreditNote = (data: ICreditNotesForm, index: number) => {
@@ -75,6 +71,8 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         setValue('base',data.base);
         setValue('base_excenta',data.base_excenta);
         setIndexCreditNote(index);
+        const searchParam = data.id_invoice_affected === '0' ? 'Actual' : data.id_invoice_affected
+        setDefaultSearchParam(searchParam)
     } 
 
     const cancelEditCreditNote = () => {
@@ -85,7 +83,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             base_excenta: 0,
             typeInvoice
         })
-        setIsResetField(true);
+        setDefaultSearchParam('');
         setIndexCreditNote(undefined);
     }
 
@@ -95,10 +93,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
 
     const setValuesSelectPickerHandler = (field: string, value: string | number) => {
         setValue(field as keyof ICreditNotesForm,value);
-        if(value){
-            clearErrors('id_invoice_affected');
-        }
-
+        trigger('id_invoice_affected')
     }
 
     const optionInvoices: ISelectOptions[] = useMemo(() => {
@@ -134,7 +129,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                     label='Nro Factura Afectada'
                     name='id_invoice_affected'
                     setValuesSelectPickerHandler={setValuesSelectPickerHandler}
-                    isResetField={isResetField}
+                    defaultSearchParam={defaultSearchParam}
                 />
             </Col>
         </Row>

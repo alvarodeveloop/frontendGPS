@@ -7,5 +7,5 @@ export interface ICustomSelectPicker{
     label: string;
     required?: boolean
     divClassName?: string 
-    isResetField : boolean;
+    defaultSearchParam: string | null
 }

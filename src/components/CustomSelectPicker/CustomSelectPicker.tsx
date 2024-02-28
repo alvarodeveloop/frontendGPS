@@ -11,17 +11,19 @@ const CustomSelectPicker: React.FC<ICustomSelectPicker> = ({
     setValuesSelectPickerHandler,
     divClassName,
     required,
-    isResetField
+    defaultSearchParam
 }) => {
 
     const [searchParam, setSearchParam] = useState<string>('');
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
     useEffect(() => {
-        if(isResetField){
+        if(defaultSearchParam === null){
             setSearchParam('');
+        }else{
+            setSearchParam(defaultSearchParam);
         }
-    },[isResetField]);
+    },[defaultSearchParam]);
 
     const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;

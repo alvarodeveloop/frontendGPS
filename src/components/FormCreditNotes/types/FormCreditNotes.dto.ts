@@ -24,3 +24,13 @@ export interface IFormCreditNotesComponent{
     isSpecial: number; //0 ordinario | 1 especial
     lastMonthRecords: ILastMonthRecords[]
 }
+
+export interface IcalculateDiffAmountNoteResult{
+    currentBase: number;
+    exceptAmount: number;
+}
+
+export interface IExistNoteToUpdate {
+    incomeChange: ICreditNotesData[] 
+    indexSelected: number
+}
