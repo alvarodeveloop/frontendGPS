@@ -28,14 +28,14 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
 }) => {
 
     const isSpecialProviderFetched = useRef(0);
-    const currentDebitNotes = useRef<ICreditNotesData[]>([]);
-    const currentCreditNotes = useRef<ICreditNotesData[]>([]);
+    const currentDebitNotes = useRef<ICreditNotesForm[]>([]);
+    const currentCreditNotes = useRef<ICreditNotesForm[]>([]);
 
     const [tabs, setTabs] = useState<string>('main');
     const [activeKey,setActiveKey] = useState<string>('0');
     const [readonlyProviderFields, setReadonlyProviderFields] = useState<boolean>(false);
-    const [debitNotes, setDebitNotes] = useState<ICreditNotesData[]>([]);
-    const [creditNotes, setCreditNotes] = useState<ICreditNotesData[]>([]);
+    const [debitNotes, setDebitNotes] = useState<ICreditNotesForm[]>([]);
+    const [creditNotes, setCreditNotes] = useState<ICreditNotesForm[]>([]);
 
 
     const currentDate = useMemo(() => {
@@ -436,7 +436,14 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                 id_invoice_affected: creditNote.id_invoice_affected,
                 base: creditNote.base,
                 typeInvoice: creditNote.typeInvoice,
-                base_excenta: creditNote.base_excenta 
+                base_excenta: creditNote.base_excenta,
+                alicuota: creditNote.alicuota,
+                igtf: creditNote.igtf,
+                percentage_retained_iva: creditNote.percentage_retained_iva,
+                retained_iva: creditNote.retained_iva,
+                tax_iva: creditNote.tax_iva,
+                total: creditNote.total,
+                voucher: creditNote.voucher
             }]);
         }else{
             applyFc(currentNotes => {

@@ -14,10 +14,17 @@ export interface ICreditNotesForm{
     typeInvoice: number;
     base: number;
     base_excenta?: number;
+    alicuota: number;
+    tax_iva: number;
+    retained_iva: number;
+    percentage_retained_iva: number;
+    voucher: string;
+    igtf: number;
+    total: number;
 }
 
 export interface IFormCreditNotesComponent{
-    creditNotes: ICreditNotesData[],
+    creditNotes: ICreditNotesForm[],
     onSubmitHandler: (param: ICreditNotesForm, isEdit: boolean, index?: number) => void;
     removeCreditNoteHandler: (param: number, typeOperation? : number) => void;
     typeInvoice: number; //0 credito | 1 debito

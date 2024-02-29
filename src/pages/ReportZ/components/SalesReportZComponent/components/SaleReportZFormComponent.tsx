@@ -303,7 +303,7 @@ const SaleReportZFormComponent: React.FC<ISaleReportZFormComponet> = ({
                 </Tab>
                 <Tab eventKey={'nota_credito'} title="Nota Crédito">
                     <FormCreditNotes 
-                        creditNotes={creditNotes}
+                        creditNotes={[]}
                         onSubmitHandler={onSubmitHandlerCreditNote}
                         removeCreditNoteHandler={removeCreditNoteHandler}
                         typeInvoice={0}

@@ -39,14 +39,14 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
                         <React.Fragment key={`tr-purchase-${index}-${purchase.nro_invoice_purchase}`}>
                             <tr className={purchase.type_transaction === "03-Reg" ? 'anulatePurchase' : ''} key={`${purchase.nro_invoice_purchase}-purchase-${index}`}>
                                 <td className="tdFlex">
-                                    <b>{index + 1}</b>
                                     {purchase.purchases_without_credits_right > 0 && (
                                         <RenderExpansibleBottonPurchaseBook
-                                            index={index}
-                                            isOpen={expandedRows.includes(index)}
-                                            toggleRow={toggleRow}
+                                        index={index}
+                                        isOpen={expandedRows.includes(index)}
+                                        toggleRow={toggleRow}
                                         />
                                     )}
+                                    <b>{index + 1}</b>
                                 </td>
                                 <td>
                                     {getValueDateToDisplay(purchase.invoice_date)}
