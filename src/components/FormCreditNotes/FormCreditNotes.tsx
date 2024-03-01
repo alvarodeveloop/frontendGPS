@@ -37,6 +37,19 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         }
     })
 
+    /**
+     * UseEffect para setear la alicuota al inicio del componente
+     */
+    useEffect(() => {
+        setValue('alicuota',16)
+    },[setValue])
+
+    const watchBase = watch('base');
+    const watchBaseExcenta = watch('base_excenta');
+
+    /**
+     * Funcion para resetear el formulario de guardar o cancelar una edicion
+     */
     const cleanForm = () => {
         reset({
             credit_note: '',
@@ -53,14 +66,6 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             alicuota: 16
         })
     }
-    /**
-     * UseEffect para setear la alicuota al inicio del componente
-     */
-    useEffect(() => {
-        setValue('alicuota',16)
-    },[setValue])
-
-    const watchBase = watch('base');
 
     /**
      * Funcion para desplegar las celdas ocultas de la tabla
@@ -101,6 +106,23 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         setValue('total',totalWithIva);
 
     },[setValue, getValues, isSpecial])
+
+    /**
+     * Funcion para calcular el total de la nota 
+     * tomando en cuenta el iva
+     * @param { number } value
+     * @memberof useEffect
+     */
+    const calculateTotalExcemptIva = useCallback((value: number | undefined) => {
+        const excemptFormat = value ?? 0;
+
+        const base = getValues('base');
+        const totalIva = getValues('tax_iva');
+        const totalWithIva = formatNumbersWithDecimas(Number(excemptFormat) + Number(totalIva) + Number(base));
+
+        setValue('total',totalWithIva);
+
+    },[setValue, getValues])
     
     /**
      * useEffect para calcular el total en base al cambio de la base de la nota
@@ -112,6 +134,17 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
 
         return () => clearTimeout(delayDebounceFn)
     },[watchBase, calculateTotalWithIva])
+
+    /**
+     * Use effect para calcular el total de luego de cambiar la base excenta
+     */
+    useEffect(() => {   
+        const delayDebounceFn = setTimeout(() => {
+            calculateTotalExcemptIva(watchBaseExcenta)
+        }, 500)
+
+        return () => clearTimeout(delayDebounceFn)
+    },[watchBaseExcenta, calculateTotalExcemptIva])
 
     /**
      * Funcion que maneja el evento submit del formulario de notas
@@ -298,6 +331,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                     register={register}
                     type='number'
                     step='0.01'
+                    readonly
                     required
                 />
             </Col>
@@ -311,6 +345,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                     register={register}
                     type='number'
                     required
+                    step='0.01'
                     readonly
                 />
             </Col>
@@ -345,6 +380,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                         register={register}
                         type='number'
                         readonly
+                        step='0.01'
                         required
                     />
                 </Col>

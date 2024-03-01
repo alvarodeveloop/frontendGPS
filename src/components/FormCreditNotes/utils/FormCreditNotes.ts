@@ -1,4 +1,5 @@
-import { ICreditNotesData, IExistNoteToUpdate, IcalculateDiffAmountNoteResult } from "../types/FormCreditNotes.dto";
+import { formatNumbersWithDecimas } from "@main/utils/numbers";
+import { ICreditNotesData, ICreditNotesForm, IExistNoteToUpdate, IcalculateDiffAmountNoteResult } from "../types/FormCreditNotes.dto";
 const actualIdInvoice = 'Actual'
 
 /**
@@ -209,3 +210,28 @@ export const checkIfThereIsNoteToUpdate = (
         indexSelected
     }
 }
+
+export const addNotesAmountsToBase = (
+    base: number,
+    baseExcempt : number | undefined,
+    creditNotes: ICreditNotesForm[],
+    debitNotes: ICreditNotesForm[],
+    isExcempt: boolean
+) => {  
+    const field = isExcempt ? 'base_excenta' : 'base';
+    let totalCreditNoteAmout = 0
+    let totalDebitNoteAmout = 0
+    let totalBase = isExcempt ? baseExcempt ?? 0 : base;
+    creditNotes.forEach((creditNote) => {
+        totalCreditNoteAmout+= creditNote[field] ?? 0;
+    })
+
+    debitNotes.forEach((creditNote) => {
+        totalDebitNoteAmout+= creditNote[field] ?? 0;
+    })
+
+    totalBase+= totalDebitNoteAmout;
+    totalBase-= totalCreditNoteAmout;
+
+    return formatNumbersWithDecimas(totalBase);
+} 

@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useCallback, useEffect, useMemo, useState, useRef } from 'react'
+import React, { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { IFormPurchaseBook, IPurchaseBookFormComponet } from './types/PurchaseBookFormComponent.dto'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { Col, Row, Tab } from 'react-bootstrap'
@@ -17,7 +17,7 @@ import providersRoutes from '@main/api/routes/providers.routes'
 import { AccordionEventKey } from 'react-bootstrap/esm/AccordionContext'
 import FormCreditNotes from '@main/components/FormCreditNotes/FormCreditNotes'
 import { ICreditNotesData, ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
-import { addAmountToInvoiceByIncomeNote, calculateDiffAmountNoteByUpdate, checkIfThereIsNoteToUpdate, checkIsNotCurrentInvoiceOfIncomeChange, getTypeUpdateCreditNote, handleAmountsNoteByIdInvoiceChange, removeAmountToInvoiceByOutcomingNote } from '@main/components/FormCreditNotes/utils/FormCreditNotes'
+import { addAmountToInvoiceByIncomeNote, addNotesAmountsToBase, calculateDiffAmountNoteByUpdate, checkIfThereIsNoteToUpdate, checkIsNotCurrentInvoiceOfIncomeChange, getTypeUpdateCreditNote, handleAmountsNoteByIdInvoiceChange, removeAmountToInvoiceByOutcomingNote } from '@main/components/FormCreditNotes/utils/FormCreditNotes'
 
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     toggleDrawer,
@@ -27,9 +27,26 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     lastMonthRecords    
 }) => {
 
+    
+    // Se usa para saber si el campo tipoContribuyente fue llenado mediante el fetch del provider
+    // y mandar en el formulario de guardar la factura el valor de tipoContribuyente 
     const isSpecialProviderFetched = useRef(0);
+    
+    // Variables para comparar el estado viejo de las notas con los cambios nuevos que puedan tener
     const currentDebitNotes = useRef<ICreditNotesForm[]>([]);
     const currentCreditNotes = useRef<ICreditNotesForm[]>([]);
+
+    // variable para saber si se debe ejecutar la funcion de calcular el total
+    // por cambios de la base excenta
+    const shouldCalculateTotalByExcempt = useRef<boolean>(true);
+
+    // variable para saber si el cambio de las bases es ejecutado por los input del form o por 
+    // el cambio de las notas
+    const isByInputBaseChange = useRef<boolean>(true);
+
+    // variable para saber si se debe ejecutar el useEffect del calculo de las bases
+    // luego de haber actualizado las mismas debido de que cambiaron y hay notas agregadas que alteran su valor
+    const shouldExecuteUseEffectBase = useRef<boolean>(false);
 
     const [tabs, setTabs] = useState<string>('main');
     const [activeKey,setActiveKey] = useState<string>('0');
@@ -54,6 +71,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
 
     const watchRif = watch('nro_rif') 
     const watchIsSpecial = watch('is_special_provider')
+    const watchBase = watch('base')
+    const watchBaseExcempt = watch('purchases_without_credits_right') 
 
     /**
      * Funcion para calcular el total del registro 
@@ -63,30 +82,75 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
      */
     const calculateTotalWithIva = useCallback((value: number) => {
         const totalPurchaseWithoutIva = +getValues('purchases_without_credits_right');
+        let valueAmoutWithNotes = 0;
+        if(isByInputBaseChange.current){
+            valueAmoutWithNotes = addNotesAmountsToBase(
+                Number(value),
+                totalPurchaseWithoutIva,
+                creditNotes,
+                debitNotes,
+                false
+            )
+        }else{
+            valueAmoutWithNotes = value;
+        }
 
-        const totalIva = formatNumbersWithDecimas(value * 16 /100);
-        const totalWithIva = formatNumbersWithDecimas(value + totalIva + totalPurchaseWithoutIva);
+        const totalIva = formatNumbersWithDecimas(valueAmoutWithNotes * 16 /100);
+        const totalWithIva = formatNumbersWithDecimas(Number(valueAmoutWithNotes) + Number(totalIva) + Number(totalPurchaseWithoutIva));
 
         setValue('tax_iva',totalIva);
         setValue('total_purchases_with_iva',totalWithIva);
-    },[setValue, getValues])
+        if(isByInputBaseChange.current){
+            shouldExecuteUseEffectBase.current = false
+            setValue('base',valueAmoutWithNotes);
+        }else{
+           isByInputBaseChange.current = true
+        }
+    },[setValue, getValues,creditNotes,debitNotes])
 
     /**
      * Funcion que calcula el total de la factura tomando en cuenta la base excenta
      * y esta binded al input de base excenta
      * @param { ChangeEvent<HTMLInputElement> } event
      */
-    const setTotalIvaByPurchaseWithoutCredit = useCallback((event: ChangeEvent<HTMLInputElement>) =>{
-        const value =  event.target.value ?? 0;
+    const setTotalIvaByPurchaseWithoutCredit = useCallback((amount: number | undefined) =>{
+        const value = amount ?? 0;
         if(value){
+
+            if(!shouldCalculateTotalByExcempt.current){
+                shouldCalculateTotalByExcempt.current = true;
+                return;
+            }
+
+            let totalAmountWithNotes = 0;
+            if(isByInputBaseChange.current){
+                totalAmountWithNotes = addNotesAmountsToBase(
+                    0,
+                    Number(value),
+                    creditNotes,
+                    debitNotes,
+                    true
+                )
+            }else{
+                totalAmountWithNotes = value;
+            }
+
             const totalBase = +getValues('base');
             const totalIva = formatNumbersWithDecimas(totalBase * 16 / 100);
-            const totalWithIva = formatNumbersWithDecimas(Number(totalBase) + Number(totalIva) + Number(value));
+            const totalWithIva = formatNumbersWithDecimas(Number(totalBase) + Number(totalIva) + Number(totalAmountWithNotes));
             setValue('total_purchases_with_iva',totalWithIva)
+
+            if(isByInputBaseChange.current){
+                shouldExecuteUseEffectBase.current = false
+                setValue('purchases_without_credits_right',totalAmountWithNotes)
+            }else{
+                isByInputBaseChange.current = true
+            }
+
         }else{
             calculateTotalWithIva(getValues('base'));
         }
-    },[calculateTotalWithIva,getValues,setValue])
+    },[calculateTotalWithIva,getValues,setValue,creditNotes,debitNotes])
 
     /**
      * Funcion manejar los cambios en las notas de credito o debito (updates)
@@ -127,7 +191,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                     exceptAmount,
                     currentBase
                 )
-                setValue('purchases_without_credits_right',currentChanges.exceptAmount);
                 outputResult.currentBase = currentChanges.currentBase;
                 outputResult.exceptAmount = currentChanges.exceptAmount;
 
@@ -140,14 +203,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                     exceptAmount,
                     currentBase
                 )
-                setValue('purchases_without_credits_right',currentChanges.exceptAmount);
                 outputResult.currentBase = currentChanges.currentBase;
                 outputResult.exceptAmount = currentChanges.exceptAmount;
             }
         }
 
         return outputResult;
-    },[setValue,getValues])
+    },[getValues])
 
     /**
      * Funcion manejar los cambios en las notas de credito o debito (Insert | Deletes)
@@ -183,7 +245,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                 exceptAmount,
                 currentBase
             )
-            setValue('purchases_without_credits_right',result.exceptAmount);
 
             outputResult.currentBase = result.currentBase
             outputResult.exceptAmount = result.exceptAmount
@@ -202,8 +263,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                 exceptAmount,
                 currentBase
             )
-
-            setValue('purchases_without_credits_right',formatNumbersWithDecimas(outComeResult.exceptAmount));
             outputResult.currentBase = outComeResult.currentBase
             outputResult.exceptAmount = outComeResult.exceptAmount
         }else{
@@ -215,7 +274,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             
 
         return outputResult
-    },[getValues,setValue,handleUpdateNotesChanges])
+    },[getValues,handleUpdateNotesChanges])
 
     /**
      * Funcion que orquesta los cambios en la base de acuerdo a los cambios que sufran 
@@ -237,23 +296,22 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
 
         if(isCredit) currentCreditNotes.current = creditNotes
         if(!isCredit) currentDebitNotes.current = debitNotes
-        setValue('base',outComingResult.currentBase);
 
         if(outComingResult.currentBase !== currentBase){
-            calculateTotalWithIva(outComingResult.currentBase);
+            isByInputBaseChange.current = false;
+            shouldCalculateTotalByExcempt.current = false;
+            setValue('purchases_without_credits_right',outComingResult.exceptAmount)
+            setValue('base',outComingResult.currentBase);
             return
         }
 
         if(
             outComingResult.exceptAmount !== exceptAmount    
         ){
-            setTotalIvaByPurchaseWithoutCredit({
-                target: {
-                    value: outComingResult.exceptAmount.toString()
-                }
-            } as ChangeEvent<HTMLInputElement>)
+            isByInputBaseChange.current = false;
+            setValue('purchases_without_credits_right',outComingResult.exceptAmount)
         }
-    },[creditNotes,debitNotes, setValue, getValues, setTotalIvaByPurchaseWithoutCredit, calculateTotalWithIva, handleDiffNotesChanges])
+    },[creditNotes,debitNotes, setValue, getValues, handleDiffNotesChanges])
 
     /**
      * Funcion para actualizar los valores en el formulario con los datos a editar
@@ -364,6 +422,36 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     },[isOpenDrawer,reset,editPurchase,setValue, setDataEdit, setFocus])
 
     /**
+     * useEffect para calcular el total en base al cambio de la base de la factura
+     */
+    useEffect(() => {   
+        if(!shouldExecuteUseEffectBase.current){
+            shouldExecuteUseEffectBase.current = true;
+            return () => {}
+        }
+        const delayDebounceFn = setTimeout(() => {
+            calculateTotalWithIva(watchBase ?? 0)
+        }, 500)
+
+        return () => clearTimeout(delayDebounceFn)
+    },[watchBase, calculateTotalWithIva])
+
+    /**
+     * useEffect para calcular el total en base al cambio de la base excenta de la factura
+     */
+    useEffect(() => {   
+        if(!shouldExecuteUseEffectBase.current){
+            shouldExecuteUseEffectBase.current = true;
+            return () => {}
+        }
+        const delayDebounceFn = setTimeout(() => {
+            setTotalIvaByPurchaseWithoutCredit(watchBaseExcempt)
+        }, 500)
+
+        return () => clearTimeout(delayDebounceFn)
+    },[watchBaseExcempt, setTotalIvaByPurchaseWithoutCredit])
+
+    /**
      * Funcion que maneja el evento submit del formulario de compras
      * @param { IFormPurchaseBook } data 
      */
@@ -393,16 +481,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     }
 
     /**
-     * Funcion binded al evento onChange del input base de la factura
-     * @param { ChangeEvent<HTMLInputElement> } event 
-     */
-    const changeBaseHandler = (event:  ChangeEvent<HTMLInputElement>) => {
-        const { value } = event.target;
-        const valueFormat = value ?? 0
-        calculateTotalWithIva(+valueFormat);
-    }
-
-    /**
      * Funcion que controla el cambio de las tabs del formulario
      * @param { string | null } tabKey 
      */
@@ -429,7 +507,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     const onSubmitNotesHandler = useCallback((creditNote: ICreditNotesForm, isEdit: boolean, index? : number) => {
         
         const applyFc = creditNote.typeInvoice === 1 ? setDebitNotes : setCreditNotes;
-        
+
         if(!isEdit){
             applyFc(preveNotes => [...preveNotes,{
                 credit_note: creditNote.credit_note,
@@ -481,14 +559,12 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             >   
                 <Tab eventKey={'main'} title='Compra'>
                     <PurchaseBookMainFormComponent
-                        changeBaseHandler={changeBaseHandler}
                         setActiveControlKeyHandler={setActiveControlHandler}
                         currentDate={currentDate}
                         activeControlkey={activeKey}
                         errors={errors}
                         register={register}
                         readonlyProviderFields={readonlyProviderFields}
-                        setTotalIvaByPurchaseWithoutCredit={setTotalIvaByPurchaseWithoutCredit} 
                         watchIsSpecial={watchIsSpecial}
                     />
                 </Tab>

@@ -11,8 +11,6 @@ const PurchaseBookMainFormComponent: React.FC<PurchaseBookMainFormComponent<IFor
     currentDate,
     errors,
     register,
-    setTotalIvaByPurchaseWithoutCredit,
-    changeBaseHandler,
     readonlyProviderFields,
     watchIsSpecial,
     activeControlkey,
@@ -172,7 +170,6 @@ const PurchaseBookMainFormComponent: React.FC<PurchaseBookMainFormComponent<IFor
                             type='number'
                             min={0}
                             step='0.01'
-                            onChange={changeBaseHandler}
                         />
                     </Col>
                     <Col xs={12} md={6} lg={6}>
@@ -185,7 +182,6 @@ const PurchaseBookMainFormComponent: React.FC<PurchaseBookMainFormComponent<IFor
                             type='number'
                             min={0}
                             required
-                            onChange={setTotalIvaByPurchaseWithoutCredit}
                         />
                     </Col>
                 </Row>
