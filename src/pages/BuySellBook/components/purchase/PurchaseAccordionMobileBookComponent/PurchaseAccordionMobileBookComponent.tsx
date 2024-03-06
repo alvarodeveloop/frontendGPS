@@ -66,11 +66,11 @@ export const PurchaseAccordionMobileBookComponent: React.FC<IPurchaseAccordionMo
                                 <Row className='mt-4'>
                                     <Col className='text-center'>
                                         <p className='labelInfoAccordion'>Total sin derecho Iva</p>
-                                        {purchase.purchases_without_credits_right}
+                                        {purchase.excempt_amount}
                                     </Col>
                                     <Col className='text-center'>
                                         <p className='labelInfoAccordion'>Total con Iva</p>
-                                        {purchase.total_purchases_with_iva}
+                                        {purchase.total}
                                     </Col>
                                 </Row>
                                 <Row className='mt-4 justify-content-center'>

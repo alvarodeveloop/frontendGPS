@@ -87,7 +87,7 @@ export const removeAmountToInvoiceByOutcomingNote = (
         currentBase-= +outcomeNote.base;
         exceptAmount-= Number(outcomeNote.base_excenta);
     }
-
+    debugger
     return {
         currentBase, 
         exceptAmount

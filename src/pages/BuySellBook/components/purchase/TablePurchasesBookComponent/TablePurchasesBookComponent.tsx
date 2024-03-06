@@ -39,7 +39,7 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
                         <React.Fragment key={`tr-purchase-${index}-${purchase.nro_invoice_purchase}`}>
                             <tr className={purchase.type_transaction === "03-Reg" ? 'anulatePurchase' : ''} key={`${purchase.nro_invoice_purchase}-purchase-${index}`}>
                                 <td className="tdFlex">
-                                    {purchase.purchases_without_credits_right > 0 && (
+                                    {purchase.excempt_amount > 0 && (
                                         <RenderExpansibleBottonPurchaseBook
                                         index={index}
                                         isOpen={expandedRows.includes(index)}
@@ -71,7 +71,7 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
                                     {purchase.tax_iva} - {purchase.alicuota}%
                                 </td>
                                 <td>
-                                    {purchase.total_purchases_with_iva}
+                                    {purchase.total}
                                 </td>
                                 <td className="">
                                     <RenderTooltip
@@ -108,7 +108,7 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
                                 expanded={expandedRows.includes(index)}
                             >
                                 <td className="trExpansibleStyle"></td>
-                                <td className="trExpansibleStyle">Compras Excentas de Iva: <b>{purchase.purchases_without_credits_right}</b></td>
+                                <td className="trExpansibleStyle">Compras Excentas de Iva: <b>{purchase.excempt_amount}</b></td>
                                 <td colSpan={8} className="trExpansibleStyle"></td>
                             </RowExpansiblePurchaseBookComponent>
                         </React.Fragment>
