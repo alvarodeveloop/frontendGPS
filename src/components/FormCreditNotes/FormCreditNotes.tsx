@@ -462,7 +462,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
           />
         </Col>
       </Row>
-      {!!isSpecial && (
+      {+isSpecial === 1 && (
         <>
           <Row>
             <Col xs={10} sm={6}>

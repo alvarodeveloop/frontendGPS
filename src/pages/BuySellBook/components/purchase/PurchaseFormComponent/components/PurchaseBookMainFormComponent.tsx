@@ -1,6 +1,6 @@
 import Input from '@main/components/Input/Input'
 import { getValueDateToForms } from '@main/utils/time'
-import React from 'react'
+import React, { ChangeEvent } from 'react'
 import { Accordion, Col, Form, Row } from 'react-bootstrap'
 import { PurchaseBookMainFormComponent } from './types/PurchaseBookMainFormComponent.dto'
 import { IFormPurchaseBook } from '../types/PurchaseBookFormComponent.dto'
@@ -17,10 +17,14 @@ const PurchaseBookMainFormComponent: React.FC<
   watchIsSpecial,
   activeControlkey,
   setActiveControlKeyHandler,
+  ivaRetainedHandler,
 }) => {
-  const ivaRetainedHandler = () => {
-    console.log('aquo')
+  const ivaRetainedSelectHandler = (event: ChangeEvent<HTMLSelectElement>) => {
+    const value = event.target.value
+    const parseValue: number = +value ?? 0
+    ivaRetainedHandler(parseValue)
   }
+
   return (
     <Accordion
       defaultActiveKey="0"
@@ -275,7 +279,7 @@ const PurchaseBookMainFormComponent: React.FC<
                   errors={errors}
                   label="Porcentaje Retencion"
                   name="iva_retained_percentage"
-                  onChange={ivaRetainedHandler}
+                  onChange={ivaRetainedSelectHandler}
                   options={[
                     {
                       title: '75%',

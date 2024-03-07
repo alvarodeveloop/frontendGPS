@@ -9,4 +9,5 @@ export interface PurchaseBookMainFormComponent<T extends FieldValues> {
   watchIsSpecial: number
   activeControlkey: string
   setActiveControlKeyHandler: (param: AccordionEventKey) => void
+  ivaRetainedHandler: (percetage: number) => void
 }
