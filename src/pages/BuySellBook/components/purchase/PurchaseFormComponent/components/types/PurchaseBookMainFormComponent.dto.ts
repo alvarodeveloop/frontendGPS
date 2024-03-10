@@ -10,4 +10,6 @@ export interface PurchaseBookMainFormComponent<T extends FieldValues> {
   activeControlkey: string
   setActiveControlKeyHandler: (param: AccordionEventKey) => void
   ivaRetainedHandler: (percetage: number) => void
+  watchBaseIgtf: number
+  igtfAmountHandler: (amount: number) => void
 }

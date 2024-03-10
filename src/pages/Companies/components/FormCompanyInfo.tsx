@@ -93,7 +93,7 @@ const FormCompanyInfo: React.FC<IFormCompanyInfo<ICompaniesForm>> = ({
             max={getCurrentDate().toDateString()}
           />
         </Col>
-        <Col xs={12} lg={6}>
+        <Col xs={12} sm={6}>
           <Row>
             <Col>
               <p className="text-center">Tipo de Contribuyente</p>

@@ -1,11 +1,12 @@
 import Input from '@main/components/Input/Input'
 import { getValueDateToForms } from '@main/utils/time'
-import React, { ChangeEvent } from 'react'
+import React, { ChangeEvent, useEffect } from 'react'
 import { Accordion, Col, Form, Row } from 'react-bootstrap'
 import { PurchaseBookMainFormComponent } from './types/PurchaseBookMainFormComponent.dto'
 import { IFormPurchaseBook } from '../types/PurchaseBookFormComponent.dto'
 import SelectInput from '@main/components/SelectInput/SelectInput'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
+import styles from '../css/PurchaseBookFormComponent.module.scss'
 
 const PurchaseBookMainFormComponent: React.FC<
   PurchaseBookMainFormComponent<IFormPurchaseBook>
@@ -18,11 +19,67 @@ const PurchaseBookMainFormComponent: React.FC<
   activeControlkey,
   setActiveControlKeyHandler,
   ivaRetainedHandler,
+  watchBaseIgtf,
+  igtfAmountHandler,
 }) => {
   const ivaRetainedSelectHandler = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value
     const parseValue: number = +value ?? 0
     ivaRetainedHandler(parseValue)
+  }
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(() => {
+      const amount = watchBaseIgtf ?? 0
+      igtfAmountHandler(Number(amount))
+    }, 500)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [watchBaseIgtf, igtfAmountHandler])
+
+  const renderIsSpecialInput = () => {
+    if (!readonlyProviderFields) {
+      return (
+        <Row>
+          <Col xs={6} md={3} className="text-center">
+            <Form.Check // prettier-ignore
+              type={'radio'}
+              id={`contribuyente-radio-especial`}
+              label={`Especial`}
+              checked={+watchIsSpecial === 1}
+              {...register('is_special_provider', {
+                required: true,
+              })}
+              value={1}
+            />
+          </Col>
+          <Col xs={6} md={3} className="text-center">
+            <Form.Check // prettier-ignore
+              type={'radio'}
+              id={`contribuyente-radio-ordinario`}
+              label={`Ordinario`}
+              checked={+watchIsSpecial === 0}
+              {...register('is_special_provider', {
+                required: true,
+                disabled: readonlyProviderFields,
+              })}
+              value={0}
+            />
+          </Col>
+        </Row>
+      )
+    }
+
+    return (
+      <Row>
+        <Col xs={12} sm={6} className="text-center">
+          <p className={styles.badgeTypeContributorValue}>
+            {watchIsSpecial === 1 && 'Especial'}
+            {watchIsSpecial === 0 && 'Ordinario'}
+          </p>
+        </Col>
+      </Row>
+    )
   }
 
   return (
@@ -91,34 +148,7 @@ const PurchaseBookMainFormComponent: React.FC<
               <p className="text-center">Tipo de Contribuyente</p>
             </Col>
           </Row>
-          <Row>
-            <Col xs={6} md={3} className="text-center">
-              <Form.Check // prettier-ignore
-                type={'radio'}
-                id={`contribuyente-radio-especial`}
-                label={`Especial`}
-                checked={+watchIsSpecial === 1}
-                {...register('is_special_provider', {
-                  required: true,
-                  disabled: readonlyProviderFields,
-                })}
-                value={1}
-              />
-            </Col>
-            <Col xs={6} md={3} className="text-center">
-              <Form.Check // prettier-ignore
-                type={'radio'}
-                id={`contribuyente-radio-ordinario`}
-                label={`Ordinario`}
-                checked={+watchIsSpecial === 0}
-                {...register('is_special_provider', {
-                  required: true,
-                  disabled: readonlyProviderFields,
-                })}
-                value={0}
-              />
-            </Col>
-          </Row>
+          {renderIsSpecialInput()}
         </Accordion.Body>
       </Accordion.Item>
       <Accordion.Item className="accordionCompany" eventKey="1">

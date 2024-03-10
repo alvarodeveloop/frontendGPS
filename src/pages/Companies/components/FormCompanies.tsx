@@ -50,6 +50,7 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
     reset,
     setFocus,
     watch,
+    setValue,
   } = useForm<ICompaniesForm>({
     mode: 'onBlur',
     defaultValues: {
@@ -88,22 +89,23 @@ const FormCompanies: React.FC<ICompaniesFormComponent> = ({
           },
         } as ChangeEvent<HTMLSelectElement>
 
-        handleStateChange(id_estado)
         setTimeout(() => {
-          reset({
-            direccion: dataToEdit.direccion,
-            razon_social: dataToEdit.razon_social,
-            rif: dataToEdit.rif,
-            id_estado: dataToEdit.id_estado,
-            id_municipio: dataToEdit.id_municipio,
-            fecha_impositiva: getValueDateToForms(dataToEdit.fecha_impositiva),
-            contribuyente_especial: dataToEdit.contribuyente_especial,
-          })
-        }, 200)
+          setValue('direccion', dataToEdit.direccion)
+          setValue('razon_social', dataToEdit.razon_social)
+          setValue('rif', dataToEdit.rif)
+          setValue('id_estado', dataToEdit.id_estado)
+          setValue('id_municipio', dataToEdit.id_municipio)
+          setValue(
+            'fecha_impositiva',
+            getValueDateToForms(dataToEdit.fecha_impositiva)
+          )
+          setValue('contribuyente_especial', dataToEdit.contribuyente_especial)
+        }, 500)
+        handleStateChange(id_estado)
         getExtraInfoCompanyRequest(dataToEdit.id)
       }
     },
-    [handleStateChange, reset]
+    [handleStateChange, setValue]
   )
 
   useEffect(() => {

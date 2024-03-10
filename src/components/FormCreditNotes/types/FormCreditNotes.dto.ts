@@ -14,7 +14,7 @@ export interface ICreditNotesForm {
   id_invoice_affected: string
   typeInvoice: number
   base: number
-  base_excenta?: number
+  base_excenta: number
   alicuota: number
   tax_iva: number
   retained_iva: number

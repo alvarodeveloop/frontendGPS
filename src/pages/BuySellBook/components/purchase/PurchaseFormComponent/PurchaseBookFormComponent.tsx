@@ -96,6 +96,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   const watchIsSpecial = watch('is_special_provider')
   const watchBase = watch('base')
   const watchBaseExcempt = watch('excempt_amount')
+  const watchBaseIgtf = watch('igtf_base')
 
   /**
    * Funcion para que ningun useEffect de calculo de bases o notas se ejecute
@@ -349,7 +350,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   )
 
   /**
-   * Funcion para calcular el total del registro tomando en cuenta el iva
+   * Funcion para calcular el total de la factura tomando en cuenta el iva
    * @param { number } value
    * @memberof setCurrentBaseByNotes|setTotalIvaByExcemptPurchases|changeBaseHandler
    */
@@ -360,6 +361,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       creditNotes: ICreditNotesForm[],
       debitNotes: ICreditNotesForm[]
     ) => {
+      const baseIgtf = +getValues('igtf_base')
+
       const amountWithNotesCalculated = setCurrentBaseByNotes(
         base,
         excemptBase,
@@ -370,7 +373,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         alicuouta: 16,
         base: amountWithNotesCalculated.currentBase,
         excempt_base: amountWithNotesCalculated.exceptAmount,
-        igtf_base: 0,
+        igtf_base: baseIgtf,
         igtf_percentage: 3,
       })
 
@@ -381,7 +384,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       const isSpecialContributor = +getValues('is_special_provider')
 
       if (isSpecialContributor === 1) {
-        const percentage_retained = getValues('iva_retained_percentage')
+        const percentage_retained = +getValues('iva_retained_percentage')
         if (percentage_retained > 0) {
           const totalIvaRetained = formatNumbersWithDecimas(
             (amountCalculates.totalIva * percentage_retained) / 100
@@ -426,6 +429,11 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         setValue('razon_social', dataToEdit.razon_social)
         setValue('tax_iva', dataToEdit.tax_iva)
         setValue('total', dataToEdit.total)
+        setValue('igtf_base', dataToEdit.igtf_base)
+        setValue('igtf_total', dataToEdit.igtf_total)
+        setValue('iva_retained_amount', dataToEdit.iva_retained_amount)
+        setValue('iva_retained_percentage', dataToEdit.iva_retained_percentage)
+        setValue('voucher', dataToEdit.voucher)
         setValue('type_transaction', dataToEdit.type_transaction)
       }
     },
@@ -575,28 +583,44 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   ])
 
   /**
+   * Funcion para parsear de string a numbers los datos que se enviaran al backend
+   * @param { IFormPurchaseBook } data
+   * @returns { IFormPurchaseBook }
+   * @memberof onSubmit
+   */
+  const parseOnSubmitData = (data: IFormPurchaseBook) => {
+    return Object.assign({}, data, {
+      alicuota: Number(data.alicuota) ?? 16,
+      base: Number(data.base),
+      excempt_amount: Number(data.excempt_amount ?? 0),
+      tax_iva: Number(data.tax_iva),
+      total: Number(data.total),
+      igtf_base: Number(data.igtf_base),
+      igtf_total: Number(data.igtf_total),
+      iva_retained_amount: Number(data.iva_retained_amount),
+      iva_retained_percentage: Number(data.iva_retained_percentage),
+      isRegisteredProvider: readonlyProviderFields,
+      is_special_provider: Number(data.is_special_provider),
+      igtf_percentage: 3,
+    })
+  }
+  /**
    * Funcion que maneja el evento submit del formulario de compras
    * @param { IFormPurchaseBook } data
    */
   const onSubmit: SubmitHandler<IFormPurchaseBook> = async (data) => {
     try {
-      data.alicuota = data.alicuota ?? 16
-      data.base = Number(data.base)
-      data.excempt_amount = Number(data.excempt_amount ?? 0)
-      data.tax_iva = Number(data.tax_iva)
-      data.total = Number(data.total)
+      data = parseOnSubmitData(data)
       const isUpdate = !!(editPurchase.id && editPurchase.id > 0)
-      data.isRegisteredProvider = readonlyProviderFields
-      data.is_special_provider = readonlyProviderFields
-        ? isSpecialProviderFetched.current
-        : Number(data.is_special_provider)
+      let word = 'guardada'
       if (isUpdate) {
+        word = 'modificada'
         await buySellBookRoutes.updatePurchase(Number(editPurchase.id), data)
       } else {
         await buySellBookRoutes.storePurchase(data)
       }
 
-      displayToastSuccessMessages('Compra guardada con éxito')
+      displayToastSuccessMessages(`Compra ${word} con éxito`)
       dispatchPurchase({
         type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,
       })
@@ -704,6 +728,33 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     }
   }
 
+  /**
+   * Funcion que calcula el impuesto del igtf luego de cambiar la base del mismo
+   * @param { number } value
+   * @returns { void }
+   * @memberof PurchaseBookMainFormComponent
+   */
+  const igtfAmountHandler = useCallback(
+    (value: number) => {
+      if (!shouldExecuteUseEffectIGTF.current) {
+        shouldExecuteUseEffectIGTF.current = true
+        return
+      }
+      const excempt_base = getValues('excempt_amount')
+      const base = getValues('base')
+
+      const amountCalculates = calculateTotalInvoices({
+        alicuouta: 16,
+        base,
+        excempt_base: excempt_base ?? 0,
+        igtf_base: value,
+        igtf_percentage: 3,
+      })
+      setValue('igtf_total', amountCalculates.igtfTotal)
+      setValue('total', amountCalculates.total)
+    },
+    [setValue, getValues]
+  )
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <CustomTabs
@@ -724,6 +775,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             readonlyProviderFields={readonlyProviderFields}
             watchIsSpecial={watchIsSpecial}
             ivaRetainedHandler={ivaRetainedHandler}
+            igtfAmountHandler={igtfAmountHandler}
+            watchBaseIgtf={watchBaseIgtf}
           />
         </Tab>
         <Tab eventKey={'nota_debito'} title="Nota Debito">
