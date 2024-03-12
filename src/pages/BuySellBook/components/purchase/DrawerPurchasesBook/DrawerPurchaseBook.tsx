@@ -5,25 +5,27 @@ import { IDrawerPurchaseBook } from './types/DrawerPurchaseBook.dto'
 import PurchaseBookFormComponent from '../PurchaseFormComponent/PurchaseBookFormComponent'
 
 const DrawerPurchaseBook: React.FC<IDrawerPurchaseBook> = ({
-    isOpen,
-    toggleDrawer,
-    dispatchPurchase,
-    editPurchase,
-    lastMonthRecords
+  isOpen,
+  toggleDrawer,
+  dispatchPurchase,
+  editPurchase,
+  lastMonthRecords,
 }) => {
   return (
     <CustomDrawer
       isOpen={isOpen}
-      title='Registro de Compras'
+      title="Registro de Compras"
       toggleDrawer={toggleDrawer}
     >
-        <PurchaseBookFormComponent 
+      {isOpen && (
+        <PurchaseBookFormComponent
           toggleDrawer={toggleDrawer}
           isOpenDrawer={isOpen}
           dispatchPurchase={dispatchPurchase}
           editPurchase={editPurchase}
           lastMonthRecords={lastMonthRecords}
         />
+      )}
     </CustomDrawer>
   )
 }

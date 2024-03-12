@@ -13,15 +13,12 @@ const actualIdInvoice = 'Actual'
  *
  * @param { ICreditNotesData } incomeNote
  * @param { ICreditNotesData } currentNote
- * @returns { number } 0 no sufrio cambios | 1 por id de la factura | 2 por el monto de la nota
+ * @returns { number } 0 no sufrio cambios | 1 por cambios de la base
  */
 export const getTypeUpdateCreditNote = (
   incomeNote: ICreditNotesData,
   currentNote: ICreditNotesData
 ) => {
-  if (incomeNote.id_invoice_affected !== currentNote.id_invoice_affected)
-    return 1
-
   if (
     Number(incomeNote.base) !== Number(currentNote.base) ||
     Number(incomeNote.base_excenta) !== Number(currentNote.base_excenta)

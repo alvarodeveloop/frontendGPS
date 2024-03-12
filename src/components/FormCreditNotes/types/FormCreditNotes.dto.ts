@@ -22,6 +22,7 @@ export interface ICreditNotesForm {
   voucher: string
   igtf_base: number
   igtf_total: number
+  igtf_percentage?: number
   total: number
 }
 
@@ -37,6 +38,7 @@ export interface IFormCreditNotesComponent {
   isSpecial: number //0 ordinario | 1 especial
   lastMonthRecords: ILastMonthRecords[]
   isPurchase?: boolean
+  itsJustCurrently?: boolean
 }
 
 export interface IcalculateDiffAmountNoteResult {

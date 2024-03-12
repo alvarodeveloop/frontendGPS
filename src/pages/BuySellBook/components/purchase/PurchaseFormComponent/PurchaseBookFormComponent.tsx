@@ -31,7 +31,6 @@ import { ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCre
 import {
   addAmountToInvoiceByIncomeNote,
   addNotesAmountsToBase,
-  calculateDiffAmountNoteByUpdate,
   checkIfThereIsNoteToUpdate,
   checkIsNotCurrentInvoiceOfIncomeChange,
   getTypeUpdateCreditNote,
@@ -77,7 +76,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     register,
     handleSubmit,
     formState: { errors, isValid, isSubmitting },
-    reset,
     watch,
     setValue,
     getValues,
@@ -136,18 +134,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         const currentNote = currentRefNotes.current[indexSelected]
         const typeChange = getTypeUpdateCreditNote(incomeChange[0], currentNote)
 
-        if (currentNote && typeChange === 2) {
-          const exceptAmount = +getValues('excempt_amount')
-          const currentChanges = calculateDiffAmountNoteByUpdate(
-            incomeChange[0],
-            currentNote,
-            isCredit,
-            exceptAmount,
-            currentBase
-          )
-          outputResult.currentBase = currentChanges.currentBase
-          outputResult.exceptAmount = currentChanges.exceptAmount
-        } else if (currentNote && typeChange === 1) {
+        if (currentNote && typeChange > 0) {
           const exceptAmount = +getValues('excempt_amount')
           const currentChanges = handleAmountsNoteByIdInvoiceChange(
             incomeChange[0],
@@ -540,17 +527,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
    * useEffect que reacciona al evento de abrir o cerrar el drawer
    */
   useEffect(() => {
-    if (!isOpenDrawer) {
-      reset()
-      setTabs('main')
-      setActiveKey('0')
-    } else {
+    if (isOpenDrawer) {
       setDataEdit(editPurchase)
       setTimeout(() => {
         setFocus('nro_rif')
       }, 200)
     }
-  }, [isOpenDrawer, reset, editPurchase, setValue, setDataEdit, setFocus])
+  }, [isOpenDrawer, editPurchase, setDataEdit, setFocus])
 
   /**
    * useEffect para calcular el total en base al cambio de la base de la factura
@@ -589,8 +572,9 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
    * @memberof onSubmit
    */
   const parseOnSubmitData = (data: IFormPurchaseBook) => {
-    return Object.assign({}, data, {
-      alicuota: Number(data.alicuota) ?? 16,
+    return {
+      ...data,
+      alicuota: data.alicuota ? data.alicuota : 16,
       base: Number(data.base),
       excempt_amount: Number(data.excempt_amount ?? 0),
       tax_iva: Number(data.tax_iva),
@@ -602,7 +586,9 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       isRegisteredProvider: readonlyProviderFields,
       is_special_provider: Number(data.is_special_provider),
       igtf_percentage: 3,
-    })
+      creditNote: creditNotes,
+      debitNote: debitNotes,
+    }
   }
   /**
    * Funcion que maneja el evento submit del formulario de compras
@@ -613,6 +599,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       data = parseOnSubmitData(data)
       const isUpdate = !!(editPurchase.id && editPurchase.id > 0)
       let word = 'guardada'
+
       if (isUpdate) {
         word = 'modificada'
         await buySellBookRoutes.updatePurchase(Number(editPurchase.id), data)
@@ -679,6 +666,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             voucher: creditNote.voucher,
             igtf_total: creditNote.igtf_total,
             igtf_base: creditNote.igtf_base,
+            igtf_percentage: 3,
           },
         ])
       } else {
@@ -788,6 +776,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             typeInvoice={1}
             lastMonthRecords={lastMonthRecords}
             isPurchase
+            itsJustCurrently
           />
         </Tab>
         <Tab eventKey={'nota_credito'} title="Nota Credito">
@@ -799,6 +788,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             typeInvoice={0}
             lastMonthRecords={lastMonthRecords}
             isPurchase
+            itsJustCurrently
           />
         </Tab>
       </CustomTabs>
