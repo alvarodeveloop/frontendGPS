@@ -34,7 +34,7 @@ import {
   checkIfThereIsNoteToUpdate,
   checkIsNotCurrentInvoiceOfIncomeChange,
   getTypeUpdateCreditNote,
-  handleAmountsNoteByIdInvoiceChange,
+  handleAmountsByBaseChanges,
   removeAmountToInvoiceByOutcomingNote,
 } from '@main/components/FormCreditNotes/utils/FormCreditNotes'
 
@@ -133,10 +133,9 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       if (incomeChange.length > 0) {
         const currentNote = currentRefNotes.current[indexSelected]
         const typeChange = getTypeUpdateCreditNote(incomeChange[0], currentNote)
-
         if (currentNote && typeChange > 0) {
           const exceptAmount = +getValues('excempt_amount')
-          const currentChanges = handleAmountsNoteByIdInvoiceChange(
+          const currentChanges = handleAmountsByBaseChanges(
             incomeChange[0],
             currentNote,
             isCredit,
@@ -147,7 +146,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           outputResult.exceptAmount = currentChanges.exceptAmount
         }
       }
-
       return outputResult
     },
     [getValues]
@@ -291,7 +289,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         currentBase,
         excemptBase
       )
-
       const outComingFinalResult = handleDiffNotesChanges(
         debitNotes,
         currentDebitNotes,
@@ -349,7 +346,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       debitNotes: ICreditNotesForm[]
     ) => {
       const baseIgtf = +getValues('igtf_base')
-
       const amountWithNotesCalculated = setCurrentBaseByNotes(
         base,
         excemptBase,
@@ -396,13 +392,38 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     [setValue, getValues, setCurrentBaseByNotes]
   )
 
+  const fetchNotesToEdit = useCallback(
+    async (idInvoice: number) => {
+      try {
+        unableTriggerEffects()
+
+        const result = await buySellBookRoutes.fetchNotesByInvoice(idInvoice)
+        setCreditNotes(() => {
+          return result.data.filter((note) => note.typeInvoice === 0)
+        })
+
+        setDebitNotes(() => {
+          return result.data.filter((note) => note.typeInvoice === 1)
+        })
+      } catch (error) {
+        displayToastErrorMessages(
+          'Ha ocurrido un error buscando las notas, contacte con soporte si el problema persiste'
+        )
+        dispatchPurchase({
+          type: BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE,
+        })
+      }
+    },
+    [dispatchPurchase]
+  )
+
   /**
    * Funcion para actualizar los valores en el formulario con los datos a editar
    * @param { IFormPurchaseBook } dataToEdit
    * @memberof useEffect
    */
   const setDataEdit = useCallback(
-    (dataToEdit: IFormPurchaseBook) => {
+    async (dataToEdit: IFormPurchaseBook) => {
       if (dataToEdit.id && dataToEdit.id > 0) {
         unableTriggerEffects()
 
@@ -422,9 +443,10 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         setValue('iva_retained_percentage', dataToEdit.iva_retained_percentage)
         setValue('voucher', dataToEdit.voucher)
         setValue('type_transaction', dataToEdit.type_transaction)
+        fetchNotesToEdit(dataToEdit.id).catch((err) => console.log(err))
       }
     },
-    [setValue]
+    [setValue, fetchNotesToEdit]
   )
 
   /**
@@ -547,7 +569,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     const delayDebounceFn = setTimeout(() => {
       const formatBase = Number(watchBase) ?? 0
       const formatExcemptBase = watchBaseExcempt ?? 0
-
       calculateTotalWithIva(
         formatBase,
         Number(formatExcemptBase),

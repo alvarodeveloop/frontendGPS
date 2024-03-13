@@ -133,33 +133,23 @@ export const addAmountToInvoiceByIncomeNote = (
  * @param { number } currentBase
  * @returns { IcalculateDiffAmountNoteResult }
  */
-export const handleAmountsNoteByIdInvoiceChange = (
+export const handleAmountsByBaseChanges = (
   incomeNote: ICreditNotesData,
   currentNote: ICreditNotesData,
   isCredit: boolean,
   exceptAmount: number,
   currentBase: number
 ): IcalculateDiffAmountNoteResult => {
-  if (incomeNote.id_invoice_affected === actualIdInvoice) {
-    const addResult = addAmountToInvoiceByIncomeNote(
-      incomeNote,
-      isCredit,
-      exceptAmount,
-      currentBase
-    )
+  const baseDiff = Number(incomeNote.base) - Number(currentNote.base)
+  const baseExcemptDiff =
+    Number(incomeNote.base_excenta) - Number(currentNote.base_excenta)
 
-    currentBase = addResult.currentBase
-    exceptAmount = addResult.exceptAmount
+  if (isCredit) {
+    currentBase -= baseDiff
+    exceptAmount -= baseExcemptDiff
   } else {
-    const outcomeResult = removeAmountToInvoiceByOutcomingNote(
-      currentNote,
-      isCredit,
-      exceptAmount,
-      currentBase
-    )
-
-    currentBase = outcomeResult.currentBase
-    exceptAmount = outcomeResult.exceptAmount
+    currentBase += baseDiff
+    exceptAmount += baseExcemptDiff
   }
 
   return {
@@ -202,9 +192,7 @@ export const checkIfThereIsNoteToUpdate = (
       Number(currentRefNotes.current[index].base) !==
         Number(currentNote.base) ||
       Number(currentRefNotes.current[index].base_excenta) !==
-        Number(currentNote.base_excenta) ||
-      currentRefNotes.current[index].id_invoice_affected !==
-        currentNote.id_invoice_affected
+        Number(currentNote.base_excenta)
     ) {
       incomeChange = [currentNote]
       indexSelected = index

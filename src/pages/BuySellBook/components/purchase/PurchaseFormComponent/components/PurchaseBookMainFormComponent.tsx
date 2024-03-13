@@ -24,7 +24,7 @@ const PurchaseBookMainFormComponent: React.FC<
 }) => {
   const ivaRetainedSelectHandler = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value
-    const parseValue: number = +value ?? 0
+    const parseValue: number = value ? +value : 0
     ivaRetainedHandler(parseValue)
   }
 
