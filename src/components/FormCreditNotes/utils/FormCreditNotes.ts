@@ -83,8 +83,10 @@ export const removeAmountToInvoiceByOutcomingNote = (
   currentBase: number
 ): IcalculateDiffAmountNoteResult => {
   if (isCredit) {
-    currentBase += +outcomeNote.base
-    exceptAmount += Number(outcomeNote.base_excenta)
+    currentBase += formatNumbersWithDecimas(outcomeNote.base)
+    exceptAmount += formatNumbersWithDecimas(
+      outcomeNote.base_excenta ? outcomeNote.base_excenta : 0
+    )
   } else {
     currentBase -= +outcomeNote.base
     exceptAmount -= Number(outcomeNote.base_excenta)

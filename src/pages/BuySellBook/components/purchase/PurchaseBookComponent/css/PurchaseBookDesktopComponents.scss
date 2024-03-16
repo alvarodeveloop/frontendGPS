@@ -1,35 +1,29 @@
 @import '../../../../../../assets/css/Colors.scss';
 
-.tdFlex{
-    >b{
-        margin-left: 5px;
-    }
+.tdFlex {
+  > b {
+    margin-left: 5px;
+  }
 }
 
-.trExpansibleStyle{
-    background-color: $sky-100 !important;
-    color: black !important;
-    text-align: center;
+.graphicDoughnutContainer {
+  text-align: center;
+  height: 300px;
+  display: flex;
+  justify-content: center;
 }
 
-.graphicDoughnutContainer{
-    text-align: center;
-    height: 300px;
-    display: flex;
-    justify-content: center;
-}
-
-.divRif{
-    >span{
-        background-color: $amber-400;
-        color: white;
-        padding: 5px;
-        border-radius: 10px;
-    }
+.divRif {
+  > span {
+    background-color: $amber-400;
+    color: white;
+    padding: 5px;
+    border-radius: 10px;
+  }
 }
 
 @media (max-width: 992px) {
-    .graphicDoughnutContainer{
-        height: 300px;
-    }
+  .graphicDoughnutContainer {
+    height: 300px;
+  }
 }

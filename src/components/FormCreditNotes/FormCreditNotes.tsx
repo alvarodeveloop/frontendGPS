@@ -236,16 +236,16 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     }
 
     const credit_note = getValues('credit_note')
-    const base = +getValues('base')
-    const base_excenta = getValues('base_excenta')
-    const alicuota = getValues('alicuota')
-    const tax_iva = getValues('tax_iva')
-    const retained_iva = getValues('retained_iva')
+    const base = Number(getValues('base'))
+    const base_excenta = Number(getValues('base_excenta'))
+    const alicuota = Number(getValues('alicuota'))
+    const tax_iva = Number(getValues('tax_iva'))
+    const retained_iva = Number(getValues('retained_iva'))
     const voucher = getValues('voucher')
-    const igtf_total = getValues('igtf_total')
-    const igtf_base = getValues('igtf_base')
-    const percentage_retained_iva = getValues('percentage_retained_iva')
-    const total = getValues('total')
+    const igtf_total = Number(getValues('igtf_total'))
+    const igtf_base = Number(getValues('igtf_base'))
+    const percentage_retained_iva = Number(getValues('percentage_retained_iva'))
+    const total = Number(getValues('total'))
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     setIndexCreditNote(undefined)
 

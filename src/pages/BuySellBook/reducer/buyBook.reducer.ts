@@ -78,12 +78,12 @@ export const BookPurchaseReducer = (
       return {
         ...state,
         isLoading: true,
-        isOpenDrawePurchase: false,
+        isOpenDrawePurchase: parsePayload.isOpenDrawePurchase ?? false,
         shouldFetchPurchases: true,
         customFilters: {
           ...state.customFilters,
           offset: 1,
-          isFullFetched: parsePayload?.customFilters.isFullFetched ?? 1,
+          isFullFetched: parsePayload?.customFilters?.isFullFetched ?? 1,
         },
       }
     case BUY_BOOK_ACTIONS.FETCHED_PURCHASES:

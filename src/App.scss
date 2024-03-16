@@ -1,45 +1,57 @@
-@import "./assets/css/Colors.scss";
+@import './assets/css/Colors.scss';
 
-:root{
-    --bs-font-sans-serif: 'Roboto', sans-serif;
+:root {
+  --bs-font-sans-serif: 'Roboto', sans-serif;
 }
 
-.font-bold{
-    font-weight: bold;
+.font-bold {
+  font-weight: bold;
 }
 
-.full-height{
-    height: 100%;
+.full-height {
+  height: 100%;
 }
 
-.full-width{
-    width: 100%;
+.full-width {
+  width: 100%;
 }
 
-.divTotalTableTotalMobile{
-    margin-bottom: 25px !important;
-    text-align: center;
+.divTotalTableTotalMobile {
+  margin-bottom: 25px !important;
+  text-align: center;
 }
 
-.mainWordMobileTotal{
-    font-weight: bold;
+.mainWordMobileTotal {
+  font-weight: bold;
 }
 
-.totalMobileTotalTable{
-    background-color: $red-100;
-    padding: 10px;
-    border-radius: 10px;
-    color: black;
+.totalMobileTotalTable {
+  background-color: $red-100;
+  padding: 10px;
+  border-radius: 10px;
+  color: black;
 }
 
-.customHeaderTotalTable > tr:first-child > th{
-    background-color: $slate-700 !important;
-    color: white !important;
-    text-align: center !important;
+.customHeaderTotalTable > tr:first-child > th {
+  background-color: $slate-700 !important;
+  color: white !important;
+  text-align: center !important;
 }
 
-.customHeaderTotalTable > tr:last-child  th{
-    background-color: $amber-200 !important;
-    color: black !important;
-    text-align: center !important;
+.customHeaderTotalTable > tr:last-child th {
+  background-color: $amber-200 !important;
+  color: black !important;
+  text-align: center !important;
+}
+
+.trExpansibleStyle {
+  background-color: $sky-100 !important;
+  color: black !important;
+  text-align: center;
+}
+
+.trExpansibleNotesStyle {
+  background-color: $pink-100 !important;
+  color: black !important;
+  text-align: center;
 }

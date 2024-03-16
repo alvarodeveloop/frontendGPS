@@ -1,150 +1,254 @@
 /* ==================================== SLATES =========================================  */
 
-$slate-50 : #f8fafc;    $slate-100: #f1f5f9;     $slate-200: #e2e8f0;
+$slate-50: #f8fafc;
+$slate-100: #f1f5f9;
+$slate-200: #e2e8f0;
 
-$slate-300 : #cbd5e1;   $slate-400: #94a3b8;     $slate-500: #64748b;
+$slate-300: #cbd5e1;
+$slate-400: #94a3b8;
+$slate-500: #64748b;
 
-$slate-600 : #475569;   $slate-700: #334155;     $slate-800: #1e293b;
+$slate-600: #475569;
+$slate-700: #334155;
+$slate-800: #1e293b;
 
-$slate-900 : #0f172a;   $slate-950: #020617;
+$slate-900: #0f172a;
+$slate-950: #020617;
 
 /* ==================================== GRAY =========================================  */
 
-$gray-50 : #f9fafb;    $gray-100: #f3f4f6;     $gray-200: #e5e7eb;
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
 
-$gray-300 : #d1d5db;   $gray-400: #9ca3af;     $gray-500: #6b7280;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
 
-$gray-600 : #4b5563;   $gray-700: #374151;     $gray-800: #1f2937;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
 
-$gray-900 : #111827;   $gray-950: #030712;
+$gray-900: #111827;
+$gray-950: #030712;
 
 /* ==================================== ZINC =========================================  */
 
-$zinc-50 : #fafafa;    $zinc-100: #f4f4f5;     $zinc-200: #e4e4e7;
+$zinc-50: #fafafa;
+$zinc-100: #f4f4f5;
+$zinc-200: #e4e4e7;
 
-$zinc-300 : #d4d4d8;   $zinc-400: #a1a1aa;     $zinc-500: #71717a;
+$zinc-300: #d4d4d8;
+$zinc-400: #a1a1aa;
+$zinc-500: #71717a;
 
-$zinc-600 : #52525b;   $zinc-700: #3f3f46;     $zinc-800: #27272a;
+$zinc-600: #52525b;
+$zinc-700: #3f3f46;
+$zinc-800: #27272a;
 
-$zinc-900 : #18181b;   $zinc-950: #09090b;
+$zinc-900: #18181b;
+$zinc-950: #09090b;
 
 /* ==================================== RED =========================================  */
 
-$red-50 : #fef2f2;    $red-100: #fee2e2;     $red-200: #fecaca;
+$red-50: #fef2f2;
+$red-100: #fee2e2;
+$red-200: #fecaca;
 
-$red-300 : #fca5a5;   $red-400: #f87171;     $red-500: #ef4444;
+$red-300: #fca5a5;
+$red-400: #f87171;
+$red-500: #ef4444;
 
-$red-600 : #dc2626;   $red-700: #b91c1c;     $red-800: #991b1b;
+$red-600: #dc2626;
+$red-700: #b91c1c;
+$red-800: #991b1b;
 
-$red-900 : #7f1d1d;   $red-950: #450a0a;
+$red-900: #7f1d1d;
+$red-950: #450a0a;
 
 /* ==================================== ORANGE =========================================  */
 
-$orange-50 : #fff7ed;    $orange-100: #ffedd5;     $orange-200: #fed7aa;
+$orange-50: #fff7ed;
+$orange-100: #ffedd5;
+$orange-200: #fed7aa;
 
-$orange-300 : #fdba74;   $orange-400: #fb923c;     $orange-500: #f97316;
+$orange-300: #fdba74;
+$orange-400: #fb923c;
+$orange-500: #f97316;
 
-$orange-600 : #ea580c;   $orange-700: #c2410c;     $orange-800: #9a3412;
+$orange-600: #ea580c;
+$orange-700: #c2410c;
+$orange-800: #9a3412;
 
-$orange-900 : #7c2d12;   $orange-950: #431407;
+$orange-900: #7c2d12;
+$orange-950: #431407;
 
 /* ==================================== AMBER =========================================  */
 
-$amber-50 : #fff7ed;    $amber-100: #ffedd5;     $amber-200: #fed7aa;
+$amber-50: #fff7ed;
+$amber-100: #ffedd5;
+$amber-200: #fed7aa;
 
-$amber-300 : #fdba74;   $amber-400: #fb923c;     $amber-500: #f97316;
+$amber-300: #fdba74;
+$amber-400: #fb923c;
+$amber-500: #f97316;
 
-$amber-600 : #ea580c;   $amber-700: #c2410c;     $amber-800: #9a3412;
+$amber-600: #ea580c;
+$amber-700: #c2410c;
+$amber-800: #9a3412;
 
-$amber-900 : #7c2d12;   $amber-950: #431407;
+$amber-900: #7c2d12;
+$amber-950: #431407;
 
 /* ==================================== YELLOW =========================================  */
 
-$yellow-50 : #fefce8;    $yellow-100: #fef9c3;     $yellow-200: #fef08a;
+$yellow-50: #fefce8;
+$yellow-100: #fef9c3;
+$yellow-200: #fef08a;
 
-$yellow-300 : #fde047;   $yellow-400: #facc15;     $yellow-500: #eab308;
+$yellow-300: #fde047;
+$yellow-400: #facc15;
+$yellow-500: #eab308;
 
-$yellow-600 : #ca8a04;   $yellow-700: #a16207;     $yellow-800: #854d0e;
+$yellow-600: #ca8a04;
+$yellow-700: #a16207;
+$yellow-800: #854d0e;
 
-$yellow-900 : #713f12;   $yellow-950: #422006;
+$yellow-900: #713f12;
+$yellow-950: #422006;
 
 /* ==================================== ESMERALD =========================================  */
 
-$esmerald-50 : #ecfdf5;    $esmerald-100: #d1fae5;     $esmerald-200: #a7f3d0;
+$esmerald-50: #ecfdf5;
+$esmerald-100: #d1fae5;
+$esmerald-200: #a7f3d0;
 
-$esmerald-300 : #6ee7b7;   $esmerald-400: #34d399;     $esmerald-500: #10b981;
+$esmerald-300: #6ee7b7;
+$esmerald-400: #34d399;
+$esmerald-500: #10b981;
 
-$esmerald-600 : #059669;   $esmerald-700: #047857;     $esmerald-800: #065f46;
+$esmerald-600: #059669;
+$esmerald-700: #047857;
+$esmerald-800: #065f46;
 
-$esmerald-900 : #064e3b;   $esmerald-950: #022c22;
+$esmerald-900: #064e3b;
+$esmerald-950: #022c22;
 
 /* ==================================== TEAL =========================================  */
 
-$teal-50 : #f0fdfa;    $teal-100: #ccfbf1;     $teal-200: #99f6e4;
+$teal-50: #f0fdfa;
+$teal-100: #ccfbf1;
+$teal-200: #99f6e4;
 
-$teal-300 : #5eead4;   $teal-400: #2dd4bf;     $teal-500: #14b8a6;
+$teal-300: #5eead4;
+$teal-400: #2dd4bf;
+$teal-500: #14b8a6;
 
-$teal-600 : #0d9488;   $teal-700: #0f766e;     $teal-800: #115e59;
+$teal-600: #0d9488;
+$teal-700: #0f766e;
+$teal-800: #115e59;
 
-$teal-900 : #134e4a;   $teal-950: #042f2e;
+$teal-900: #134e4a;
+$teal-950: #042f2e;
 
 /* ==================================== CYAN =========================================  */
 
-$cyan-50 : #ecfeff;    $cyan-100: #cffafe;     $cyan-200: #a5f3fc;
+$cyan-50: #ecfeff;
+$cyan-100: #cffafe;
+$cyan-200: #a5f3fc;
 
-$cyan-300 : #67e8f9;   $cyan-400: #22d3ee;     $cyan-500: #06b6d4;
+$cyan-300: #67e8f9;
+$cyan-400: #22d3ee;
+$cyan-500: #06b6d4;
 
-$cyan-600 : #0891b2;   $cyan-700: #0e7490;     $cyan-800: #155e75;
+$cyan-600: #0891b2;
+$cyan-700: #0e7490;
+$cyan-800: #155e75;
 
-$cyan-900 : #164e63;   $cyan-950: #083344;
+$cyan-900: #164e63;
+$cyan-950: #083344;
 
 /* ==================================== SKY =========================================  */
 
-$sky-50 : #f0f9ff;    $sky-100: #e0f2fe;     $sky-200: #bae6fd;
+$sky-50: #f0f9ff;
+$sky-100: #e0f2fe;
+$sky-200: #bae6fd;
 
-$sky-300 : #7dd3fc;   $sky-400: #38bdf8;     $sky-500: #0ea5e9;
+$sky-300: #7dd3fc;
+$sky-400: #38bdf8;
+$sky-500: #0ea5e9;
 
-$sky-600 : #0284c7;   $sky-700: #0369a1;     $sky-800: #075985;
+$sky-600: #0284c7;
+$sky-700: #0369a1;
+$sky-800: #075985;
 
-$sky-900 : #0c4a6e;   $sky-950: #082f49;
+$sky-900: #0c4a6e;
+$sky-950: #082f49;
 
 /* ==================================== BLUE =========================================  */
 
-$blue-50 : #eff6ff;    $blue-100: #dbeafe;     $blue-200: #bfdbfe;
+$blue-50: #eff6ff;
+$blue-100: #dbeafe;
+$blue-200: #bfdbfe;
 
-$blue-300 : #93c5fd;   $blue-400: #60a5fa;     $blue-500: #3b82f6;
+$blue-300: #93c5fd;
+$blue-400: #60a5fa;
+$blue-500: #3b82f6;
 
-$blue-600 : #2563eb;   $blue-700: #1d4ed8;     $blue-800: #1e40af;
+$blue-600: #2563eb;
+$blue-700: #1d4ed8;
+$blue-800: #1e40af;
 
-$blue-900 : #1e3a8a;   $blue-950: #172554;
+$blue-900: #1e3a8a;
+$blue-950: #172554;
 
 /* ==================================== VIOLET =========================================  */
 
-$violet-50 : #f5f3ff;    $violet-100: #ede9fe;     $violet-200: #ddd6fe;
+$violet-50: #f5f3ff;
+$violet-100: #ede9fe;
+$violet-200: #ddd6fe;
 
-$violet-300 : #c4b5fd;   $violet-400: #a78bfa;     $violet-500: #8b5cf6;
+$violet-300: #c4b5fd;
+$violet-400: #a78bfa;
+$violet-500: #8b5cf6;
 
-$violet-600 : #7c3aed;   $violet-700: #6d28d9;     $violet-800: #5b21b6;
+$violet-600: #7c3aed;
+$violet-700: #6d28d9;
+$violet-800: #5b21b6;
 
-$violet-900 : #4c1d95;   $violet-950: #2e1065;
+$violet-900: #4c1d95;
+$violet-950: #2e1065;
 
 /* ==================================== PINK =========================================  */
 
-$pink-50 : #fdf2f8;    $pink-100: #fce7f3;     $pink-200: #fbcfe8;
+$pink-50: #fdf2f8;
+$pink-100: #fce7f3;
+$pink-200: #fbcfe8;
 
-$pink-300 : #f9a8d4;   $pink-400: #f472b6;     $pink-500: #ec4899;
+$pink-300: #f9a8d4;
+$pink-400: #f472b6;
+$pink-500: #ec4899;
 
-$pink-600 : #db2777;   $pink-700: #be185d;     $pink-800: #9d174d;
+$pink-600: #db2777;
+$pink-700: #be185d;
+$pink-800: #9d174d;
 
-$pink-900 : #831843;   $pink-950: #500724;
+$pink-900: #831843;
+$pink-950: #500724;
 
 /* ==================================== ROSE =========================================  */
 
-$pink-50 : #fff1f2;    $pink-100: #ffe4e6;     $pink-200: #fecdd3;
+$rose-50: #fff1f2;
+$rose-100: #ffe4e6;
+$rose-200: #fecdd3;
 
-$pink-300 : #fda4af;   $pink-400: #fb7185;     $pink-500: #f43f5e;
+$rose-300: #fda4af;
+$rose-400: #fb7185;
+$rose-500: #f43f5e;
 
-$pink-600 : #e11d48;   $pink-700: #be123c;     $pink-800: #9f1239;
+$rose-600: #e11d48;
+$rose-700: #be123c;
+$rose-800: #9f1239;
 
-$pink-900 : #881337;   $pink-950: #4c0519;
-
+$rose-900: #881337;
+$rose-950: #4c0519;

@@ -47,6 +47,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     BookPurchaseReducer,
     BookPurchaseReducerInitialState
   )
+  const [changeByPagination, setChangeByPagination] = useState<boolean>(false)
   const idPeriodRef = useRef(idPeriod)
 
   const fetchData = useCallback(async () => {
@@ -97,6 +98,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
   }, [dispatch, idPeriod])
 
   const handleChangePagination = (offset: number) => {
+    setChangeByPagination(!changeByPagination)
     dispatch({
       type: BUY_BOOK_ACTIONS.FETCH_PURCHASES_BY_PAGINATION,
       payload: {
@@ -155,9 +157,9 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         payload: {
           editPurchaseRecord: {
             alicuota: purchaseEdit.alicuota,
-            address_provider: '',
-            is_special_provider: 0,
-            phone_provider: '',
+            address_provider: purchaseEdit.address,
+            is_special_provider: Number(purchaseEdit.is_special),
+            phone_provider: purchaseEdit.phone,
             base: purchaseEdit.base,
             invoice_date: purchaseEdit.invoice_date,
             nro_control: purchaseEdit.nro_control,
@@ -241,6 +243,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         editPurchase={editPurchase}
         state={state}
         deletePurchaseHandler={deletePurchaseHandler}
+        changeByPagination={changeByPagination}
       />
       <PurchaseAccordionMobileBookComponent
         editPurchase={editPurchase}

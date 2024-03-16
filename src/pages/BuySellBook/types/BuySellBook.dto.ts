@@ -19,7 +19,6 @@ export interface IPurchaseOperationsResult {
   id: number
   invoice_date: string
   rif_provider: string
-  razon_social: string
   nro_invoice_purchase: string
   nro_control: string
   base: number
@@ -27,12 +26,16 @@ export interface IPurchaseOperationsResult {
   tax_iva: number
   total: number
   excempt_amount: number
+  type_transaction: string
   iva_retained_amount: number
   iva_retained_percentage: number
   igtf_base: number
   igtf_total: number
-  type_transaction: string
   voucher: string
+  razon_social: string
+  phone: string
+  address: string
+  is_special: boolean
 }
 
 export interface ISaleOperationsResult {
