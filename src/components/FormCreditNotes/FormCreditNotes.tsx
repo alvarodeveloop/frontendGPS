@@ -12,14 +12,11 @@ import React, {
   ChangeEvent,
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from 'react'
 import { PencilFill, Trash } from 'react-bootstrap-icons'
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
-import CustomSelectPicker from '../CustomSelectPicker/CustomSelectPicker'
-import { ISelectOptions } from '../SelectInput/css/types/SelectInput.dto'
 import {
   calculateTotalInvoices,
   formatNumbersWithDecimas,
@@ -34,7 +31,6 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   onSubmitHandler,
   removeCreditNoteHandler,
   typeInvoice,
-  lastMonthRecords,
   isSpecial,
   isPurchase,
   itsJustCurrently,
@@ -60,7 +56,6 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     getValues,
     setValue,
     reset,
-    trigger,
     watch,
   } = useForm<ICreditNotesForm>({
     mode: 'onBlur',
@@ -324,19 +319,6 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   }
 
   /**
-   * Funcion que setea el id de la factura afectada por la nota
-   * @param { string } field
-   * @param { string | number} value
-   */
-  const setValuesSelectPickerHandler = useCallback(
-    (field: string, value: string | number) => {
-      setValue(field as keyof ICreditNotesForm, value)
-      trigger('id_invoice_affected')
-    },
-    [setValue, trigger]
-  )
-
-  /**
    * Funcion para calcular el monto de retencion de iva cuando el select de porcetaje de retecion de iva cambie
    * @param { ChangeEvent<HTMLSelectElement> } event
    */
@@ -373,63 +355,6 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     [setValue, getValues]
   )
 
-  /**
-   * Funcion que construye el arreglo de facturas para seleccionar cual sera la afectada
-   */
-  const optionInvoices: ISelectOptions[] = useMemo(() => {
-    let records: ISelectOptions[] = []
-    if (!itsJustCurrently) {
-      records = lastMonthRecords.map((record) => ({
-        title: record.invoice,
-        value: record.id,
-      }))
-    }
-    records.unshift({
-      title: 'Actual',
-      value: 0,
-    })
-
-    return records
-  }, [lastMonthRecords, itsJustCurrently])
-
-  /**
-   * Funcion para desplegar el campo de id factura afectada, dependiendo del tipo de formulario que sea
-   * Si es formulario de compras o ventas despliega el input
-   * Si es formulario de notas despliega el selectPicker
-   */
-  const DisplayIdInvoiceAffectedField = useMemo(() => {
-    if (itsJustCurrently) {
-      return (
-        <Input
-          type="text"
-          readonly
-          register={register}
-          errors={errors}
-          label="Nro Factura Afectada"
-          name="id_invoice_affected"
-        />
-      )
-    } else {
-      return (
-        <CustomSelectPicker
-          options={optionInvoices}
-          required
-          label="Nro Factura Afectada"
-          name="id_invoice_affected"
-          setValuesSelectPickerHandler={setValuesSelectPickerHandler}
-          defaultSearchParam={defaultSearchParam}
-        />
-      )
-    }
-  }, [
-    setValuesSelectPickerHandler,
-    itsJustCurrently,
-    defaultSearchParam,
-    errors,
-    optionInvoices,
-    register,
-  ])
-
   return (
     <>
       <Row className="justify-content-center">
@@ -444,7 +369,14 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
           />
         </Col>
         <Col xs={10} sm={6}>
-          {DisplayIdInvoiceAffectedField}
+          <Input
+            type="text"
+            readonly
+            register={register}
+            errors={errors}
+            label="Nro Factura Afectada"
+            name="id_invoice_affected"
+          />
         </Col>
       </Row>
       <Row>

@@ -12,9 +12,8 @@ import {
   displayToastErrorMessages,
   displayToastSuccessMessages,
 } from '@main/utils/generalConfigsToast'
-import { Col, Row } from 'react-bootstrap'
+import { Col, Dropdown, DropdownButton, Row } from 'react-bootstrap'
 import CustomButton from '@main/components/Buttons/Button'
-import { CartPlus } from 'react-bootstrap-icons'
 import './css/PurchaseBookDesktopComponents.scss'
 import { IPurchaseBookDesktopComponent } from './types/PurchaseBookComponent.dto'
 import CustomPagination from '@main/components/Pagination/CustomPagination'
@@ -36,6 +35,7 @@ import {
 import DrawerPurchaseBook from '../DrawerPurchasesBook/DrawerPurchaseBook'
 import DrawerPurchaseFilterBook from '../DrawerPurchaseFilterBook/DrawerPurchaseFilterBook'
 import ModalDelete from '@main/components/ModalDelete/ModalDelete'
+import DrawerPurchaseNoteBook from '../DrawerPurchaseNoteBook/DrawerPurchaseNoteBook'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -183,6 +183,12 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     []
   )
 
+  const toggleDrawerNotes = () => {
+    dispatch({
+      type: BUY_BOOK_ACTIONS.OPEN_DRAWER_NOTES_PURCHASE,
+    })
+  }
+
   return (
     <>
       {state.isLoading && <LoadingComponent />}
@@ -215,18 +221,16 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
           />
         </Col>
         <Col md={4} lg={3} className="mt-4">
-          <CustomButton
-            size="sm"
-            color="main"
-            text={
-              <span>
-                Crear nueva compra <CartPlus />
-              </span>
-            }
-            type="button"
-            block
-            onClick={toggleDrawer}
-          />
+          <DropdownButton
+            id="dropdown-basic-button"
+            className="dropdownActionButton"
+            title="Crear Factura"
+          >
+            <Dropdown.Item onClick={toggleDrawer}>Compra</Dropdown.Item>
+            <Dropdown.Item onClick={toggleDrawerNotes}>
+              Nota Deb / Cred
+            </Dropdown.Item>
+          </DropdownButton>
           <CustomButton
             size="sm"
             color="secondary"
@@ -280,6 +284,11 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         isOpen={state.isOpenDrawePurchase}
         dispatchPurchase={dispatch}
         editPurchase={state.editPurchaseRecord}
+        lastMonthRecords={state.lastMonthRecords}
+      />
+      <DrawerPurchaseNoteBook
+        toggleDrawer={toggleDrawerNotes}
+        isOpenDrawer={state.isOpenDrawerNotesPurchase}
         lastMonthRecords={state.lastMonthRecords}
       />
       <DrawerPurchaseFilterBook

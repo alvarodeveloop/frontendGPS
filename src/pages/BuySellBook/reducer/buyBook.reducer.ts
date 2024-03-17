@@ -51,6 +51,7 @@ export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
   isLoading: false,
   purchases: [],
   isOpenDrawePurchase: false,
+  isOpenDrawerNotesPurchase: false,
   isOpenDrawerFilterPurchase: false,
   shouldFetchPurchases: true,
   editPurchaseRecord: initialEditPurchaseRecord,
@@ -160,6 +161,12 @@ export const BookPurchaseReducer = (
           id: parsePayload.deleteRecord.id,
           nroInvoice: parsePayload.deleteRecord.nroInvoice,
         },
+      }
+
+    case BUY_BOOK_ACTIONS.OPEN_DRAWER_NOTES_PURCHASE:
+      return {
+        ...state,
+        isOpenDrawerNotesPurchase: !state.isOpenDrawerNotesPurchase,
       }
     default:
       return state

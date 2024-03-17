@@ -55,3 +55,35 @@
   color: black !important;
   text-align: center;
 }
+
+.dropdownActionButton {
+  width: 100% !important;
+  > button {
+    width: 100%;
+    --bs-btn-padding-y: 0.25rem;
+    --bs-btn-padding-x: 0.5rem;
+    --bs-btn-font-size: 0.875rem;
+    --bs-btn-border-radius: var(--bs-border-radius-sm);
+    background-color: $teal-500 !important;
+    border-color: $teal-800 !important;
+    &:hover {
+      background-color: $teal-700 !important;
+    }
+    &:active {
+      background-color: $teal-700 !important;
+    }
+  }
+  > .dropdown-menu {
+    width: 100%;
+    > .dropdown-item {
+      text-align: center;
+      border-bottom: 1px solid $gray-300;
+      &:active {
+        background-color: $teal-500 !important;
+      }
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}

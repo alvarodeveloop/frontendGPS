@@ -81,6 +81,7 @@ export interface IInitalReducerPurchaseBook {
   purchases: IPurchaseOperationsResult[]
   isLoading: boolean
   isOpenDrawePurchase: boolean
+  isOpenDrawerNotesPurchase: boolean
   shouldFetchPurchases: boolean
   editPurchaseRecord: IFormPurchaseBook
   customFilters: ICustomFiltersPurchaseBook
@@ -117,4 +118,5 @@ export interface ISaleBookActionReducer {
 export interface ILastMonthRecords {
   invoice: string
   id: number
+  is_special: boolean
 }
