@@ -115,7 +115,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       iva_retained_amount: 0,
       iva_retained_percentage: 0,
       nro_control: '',
-      nro_invoice_purchase: '',
+      nro_invoice: '',
       nro_rif: '',
       phone_provider: '',
       razon_social: '',
@@ -461,7 +461,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           setValue('base', dataToEdit.base)
           setValue('invoice_date', getValueDateToForms(dataToEdit.invoice_date))
           setValue('nro_control', dataToEdit.nro_control)
-          setValue('nro_invoice_purchase', dataToEdit.nro_invoice_purchase)
+          setValue('nro_invoice', dataToEdit.nro_invoice)
           setValue('nro_rif', dataToEdit.nro_rif)
           setValue('excempt_amount', dataToEdit.excempt_amount)
           setValue('razon_social', dataToEdit.razon_social)

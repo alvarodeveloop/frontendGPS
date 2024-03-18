@@ -12,7 +12,7 @@ const initialEditPurchaseRecord: IFormPurchaseBook = {
   base: 0,
   invoice_date: '',
   nro_control: '',
-  nro_invoice_purchase: '',
+  nro_invoice: '',
   nro_rif: '',
   excempt_amount: 0,
   razon_social: '',
@@ -80,6 +80,8 @@ export const BookPurchaseReducer = (
         ...state,
         isLoading: true,
         isOpenDrawePurchase: parsePayload.isOpenDrawePurchase ?? false,
+        isOpenDrawerNotesPurchase:
+          parsePayload.isOpenDrawerNotesPurchase ?? false,
         shouldFetchPurchases: true,
         customFilters: {
           ...state.customFilters,

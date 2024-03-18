@@ -167,32 +167,6 @@ const FormCreditNotesByInvoices: React.FC<
   )
 
   /**
-   * Funcion para calcular el total de la nota
-   * tomando en cuenta el iva
-   * @param { number } value
-   * @memberof useEffect
-   */
-  const calculateTotalExcemptIva = useCallback(
-    (value: number | undefined) => {
-      const base = getValues('base')
-      const igtf_base = getValues('igtf_base')
-
-      const excemptFormat = value ?? 0
-
-      const amountCalculates = calculateTotalInvoices({
-        alicuouta: 16,
-        base,
-        excempt_base: excemptFormat,
-        igtf_base,
-        igtf_percentage: 3,
-      })
-
-      setValue('total', amountCalculates.total)
-    },
-    [setValue, getValues]
-  )
-
-  /**
    * useEffect para calcular el total en base al cambio de la base de la nota
    */
   useEffect(() => {
@@ -205,22 +179,7 @@ const FormCreditNotesByInvoices: React.FC<
     }, 500)
 
     return () => clearTimeout(delayDebounceFn)
-  }, [watchBase, calculateTotalWithIva])
-
-  /**
-   * Use effect para calcular el total de luego de cambiar la base excenta
-   */
-  useEffect(() => {
-    if (!shouldCalculateExcemptBase.current) {
-      shouldCalculateExcemptBase.current = true
-      return
-    }
-    const delayDebounceFn = setTimeout(() => {
-      calculateTotalExcemptIva(watchBaseExcenta)
-    }, 500)
-
-    return () => clearTimeout(delayDebounceFn)
-  }, [watchBaseExcenta, calculateTotalExcemptIva])
+  }, [watchBase, watchBaseExcenta, calculateTotalWithIva])
 
   /**
    * Funcion que maneja el evento submit del formulario de notas
@@ -325,18 +284,21 @@ const FormCreditNotesByInvoices: React.FC<
    */
   const setValuesSelectPickerHandler = useCallback(
     (field: string, value: string | number) => {
-      if (value.toString() === '0') {
+      if (value.toString() === '0' || value.toString() === '') {
         setValue(field as keyof ICreditNotesForm, '')
         setIsSpecial(0)
         trigger('id_invoice_affected')
       } else {
-        const splitValue = value.toString().split('-')
-        setValue(field as keyof ICreditNotesForm, splitValue[0])
-        setIsSpecial(Number(splitValue[1]))
+        const invoiceRecord = lastMonthRecords.find(
+          (invoice) => invoice.invoice === value
+        )
+        setValue(field as keyof ICreditNotesForm, value)
+
+        setIsSpecial(invoiceRecord?.is_special === true ? 1 : 0)
         trigger('id_invoice_affected')
       }
     },
-    [setValue, trigger]
+    [setValue, trigger, lastMonthRecords]
   )
 
   /**
@@ -383,13 +345,12 @@ const FormCreditNotesByInvoices: React.FC<
     let records: ISelectOptions[] = []
     records = lastMonthRecords.map((record) => ({
       title: record.invoice,
-      value: `${record.id}-${record.is_special}`,
+      value: `${record.id}`,
     }))
     records.unshift({
       title: '',
       value: 0,
     })
-
     return records
   }, [lastMonthRecords])
 

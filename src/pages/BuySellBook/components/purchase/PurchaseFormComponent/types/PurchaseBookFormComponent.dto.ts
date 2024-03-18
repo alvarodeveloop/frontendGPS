@@ -8,7 +8,7 @@ export interface IFormPurchaseBook {
   invoice_date: string
   nro_rif: string
   razon_social: string
-  nro_invoice_purchase: string
+  nro_invoice: string
   nro_control: string
   base: number
   alicuota: number

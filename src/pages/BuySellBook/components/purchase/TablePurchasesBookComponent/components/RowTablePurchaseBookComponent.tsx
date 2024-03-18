@@ -54,7 +54,7 @@ const RowTablePurchaseBookComponent: React.FC<
         className={
           purchase.type_transaction === '03-Reg' ? 'anulatePurchase' : ''
         }
-        key={`${purchase.nro_invoice_purchase}-purchase-${index}`}
+        key={`${purchase.nro_invoice}-purchase-${index}`}
       >
         <td className="tdFlex">
           <RenderExpansibleBottonPurchaseBook
@@ -72,7 +72,7 @@ const RowTablePurchaseBookComponent: React.FC<
             <span>{purchase.rif_provider}</span>
           </div>
         </td>
-        <td>{purchase.nro_invoice_purchase}</td>
+        <td>{purchase.nro_invoice}</td>
         <td>{purchase.nro_control}</td>
         <td>{purchase.base}</td>
         <td>
@@ -105,7 +105,7 @@ const RowTablePurchaseBookComponent: React.FC<
               onClick={() =>
                 deletePurchaseHandler({
                   id: purchase.id,
-                  nroInvoice: purchase.nro_invoice_purchase,
+                  nroInvoice: purchase.nro_invoice,
                 })
               }
             />
@@ -129,10 +129,10 @@ const RowTablePurchaseBookComponent: React.FC<
           Voucher: <b>{purchase.voucher}</b>
         </td>
         <td className="trExpansibleStyle">
-          IGTF Total: <b>{purchase.igtf_total}</b>
+          IGTF Base: <b>{purchase.igtf_base}</b>
         </td>
         <td className="trExpansibleStyle">
-          IGTF Base: <b>{purchase.igtf_base}</b>
+          IGTF Total: <b>{purchase.igtf_total}</b>
         </td>
         <td className="trExpansibleStyle" colSpan={4}></td>
       </RowExpansiblePurchaseBookComponent>

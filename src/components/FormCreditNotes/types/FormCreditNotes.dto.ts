@@ -26,6 +26,10 @@ export interface ICreditNotesForm {
   total: number
 }
 
+export interface ICreditNotesDisplay extends ICreditNotesForm {
+  nro_invoice: string
+}
+
 export interface IFormCreditNotesComponent {
   creditNotes: ICreditNotesForm[]
   onSubmitHandler: (

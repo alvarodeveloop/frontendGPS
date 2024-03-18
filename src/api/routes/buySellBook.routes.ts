@@ -9,7 +9,10 @@ import AxiosInstance from '../axios.confg'
 import { buildQueryParams } from '@main/utils/buildQueryParams'
 import { IFormSaleBook } from '@main/pages/BuySellBook/components/sale/SaleFormComponent/types/SaleBookFormComponent.dto'
 import { IFormPurchaseBook } from '@main/pages/BuySellBook/components/purchase/PurchaseFormComponent/types/PurchaseBookFormComponent.dto'
-import { ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
+import {
+  ICreditNotesDisplay,
+  ICreditNotesForm,
+} from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
 
 export default {
   getPurchases: (customFilters: ICustomFiltersPurchaseBook) => {
@@ -74,9 +77,22 @@ export default {
     )
   },
 
+  fetchAllNotes: (isPurchase: number) => {
+    return AxiosInstance.get<ICreditNotesDisplay[]>(
+      `buySellBook/getAllNotes?isPurchase=${isPurchase}`
+    )
+  },
+
   fetchNotesByInvoice: (idInvoice: number) => {
     return AxiosInstance.get<ICreditNotesForm[]>(
       `buySellBook/getNotesByInvoice/${idInvoice}`
     )
+  },
+
+  storeNotes: (notes: ICreditNotesForm[], isPurchase: boolean) => {
+    return AxiosInstance.post(`buySellBook/storeNotes`, {
+      notes,
+      isPurchase,
+    })
   },
 }

@@ -19,7 +19,7 @@ export interface IPurchaseOperationsResult {
   id: number
   invoice_date: string
   rif_provider: string
-  nro_invoice_purchase: string
+  nro_invoice: string
   nro_control: string
   base: number
   alicuota: number

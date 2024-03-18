@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import 'react-modern-drawer/dist/index.css'
 import CustomDrawer from '@main/components/Drawer/CustomDrawer'
 import { Col, Form, Row, Tab } from 'react-bootstrap'
@@ -10,10 +10,12 @@ import { IPurchaseBookFormComponet } from '../PurchaseFormComponent/types/Purcha
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
+import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
+import { BUY_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/buyBook.actions'
 
 const DrawerPurchaseNoteBook: React.FC<
-  Omit<IPurchaseBookFormComponet, 'editPurchase' | 'dispatchPurchase'>
-> = ({ toggleDrawer, isOpenDrawer, lastMonthRecords }) => {
+  Omit<IPurchaseBookFormComponet, 'editPurchase'>
+> = ({ toggleDrawer, isOpenDrawer, lastMonthRecords, dispatchPurchase }) => {
   const [tabs, setTabs] = useState<string>('nota_debito')
   const [keepOpenForm, setKeepFormOpen] = useState<number>(0)
   const [debitNotes, setDebitNotes] = useState<ICreditNotesForm[]>([])
@@ -24,8 +26,14 @@ const DrawerPurchaseNoteBook: React.FC<
     setDebitNotes([])
     setCreditNotes([])
     setTabs('nota_debito')
-    setIsLoading(false)
   }
+
+  useEffect(() => {
+    if (!isOpenDrawer) {
+      clearForm()
+    }
+  }, [isOpenDrawer])
+
   /**
    * Funcion que controla el cambio de las tabs del formulario
    * @param { string | null } tabKey
@@ -101,7 +109,7 @@ const DrawerPurchaseNoteBook: React.FC<
     setKeepFormOpen(value)
   }
 
-  const onSubmitHandler = () => {
+  const onSubmitHandler = async () => {
     try {
       setIsLoading((_prevState) => !_prevState)
       if (creditNotes.length === 0 && debitNotes.length === 0) {
@@ -111,7 +119,16 @@ const DrawerPurchaseNoteBook: React.FC<
         setIsLoading(false)
         return
       }
+      const notes = creditNotes.concat(debitNotes)
+      debugger
+      await buySellBookRoutes.storeNotes(notes, true)
       clearForm()
+      dispatchPurchase({
+        type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,
+        payload: {
+          isOpenDrawerNotesPurchase: !!keepOpenForm,
+        },
+      })
     } catch (error) {
       displayToastErrorMessages(error as AxiosError<IErrorAxios>)
     } finally {
@@ -125,68 +142,72 @@ const DrawerPurchaseNoteBook: React.FC<
       title="Registro de Notas"
       toggleDrawer={toggleDrawer}
     >
-      <CustomTabs
-        activeKey={tabs}
-        defaultActiveKey="nota_debito"
-        onSelect={(k) => setTabsHandler(k)}
-        fill
-        className="mb-3"
-        id="fill-tab-buySellBookPurchaseForm"
-      >
-        <Tab eventKey={'nota_debito'} title="Nota Debito">
-          <FormCreditNotesByInvoices
-            creditNotes={debitNotes}
-            onSubmitHandler={onSubmitNotesHandler}
-            removeCreditNoteHandler={onSubmitRemoveNotesHandler}
-            typeInvoice={1}
-            lastMonthRecords={lastMonthRecords}
-            isPurchase
-          />
-        </Tab>
-        <Tab eventKey={'nota_credito'} title="Nota Credito">
-          <FormCreditNotesByInvoices
-            creditNotes={creditNotes}
-            onSubmitHandler={onSubmitNotesHandler}
-            removeCreditNoteHandler={onSubmitRemoveNotesHandler}
-            typeInvoice={0}
-            lastMonthRecords={lastMonthRecords}
-            isPurchase
-          />
-        </Tab>
-      </CustomTabs>
-      <Row className="mt-4">
-        <Col>
-          <Form.Check // prettier-ignore
-            type={'checkbox'}
-            id={`check-closeDrawer`}
-            label={`Mantener el formulario abierto`}
-            checked={keepOpenForm === 1}
-            onChange={keepOpenFormHandler}
-          />
-        </Col>
-      </Row>
-      <Row className="justify-content-center mt-4">
-        <Col xs={10} lg={6}>
-          <CustomButton
-            color="main"
-            text="Guardar Notas"
-            type="button"
-            block
-            isDisabled={isLoading}
-            isLoading={isLoading}
-            onClick={onSubmitHandler}
-          />
-        </Col>
-        <Col xs={10} lg={6} className="mt-2 mt-lg-0">
-          <CustomButton
-            color="secondary"
-            text="Cancelar"
-            type="button"
-            block
-            onClick={toggleDrawer}
-          />
-        </Col>
-      </Row>
+      {isOpenDrawer && (
+        <>
+          <CustomTabs
+            activeKey={tabs}
+            defaultActiveKey="nota_debito"
+            onSelect={(k) => setTabsHandler(k)}
+            fill
+            className="mb-3"
+            id="fill-tab-buySellBookPurchaseForm"
+          >
+            <Tab eventKey={'nota_debito'} title="Nota Debito">
+              <FormCreditNotesByInvoices
+                creditNotes={debitNotes}
+                onSubmitHandler={onSubmitNotesHandler}
+                removeCreditNoteHandler={onSubmitRemoveNotesHandler}
+                typeInvoice={1}
+                lastMonthRecords={lastMonthRecords}
+                isPurchase
+              />
+            </Tab>
+            <Tab eventKey={'nota_credito'} title="Nota Credito">
+              <FormCreditNotesByInvoices
+                creditNotes={creditNotes}
+                onSubmitHandler={onSubmitNotesHandler}
+                removeCreditNoteHandler={onSubmitRemoveNotesHandler}
+                typeInvoice={0}
+                lastMonthRecords={lastMonthRecords}
+                isPurchase
+              />
+            </Tab>
+          </CustomTabs>
+          <Row className="mt-4">
+            <Col>
+              <Form.Check // prettier-ignore
+                type={'checkbox'}
+                id={`check-closeDrawer`}
+                label={`Mantener el formulario abierto`}
+                checked={keepOpenForm === 1}
+                onChange={keepOpenFormHandler}
+              />
+            </Col>
+          </Row>
+          <Row className="justify-content-center mt-4">
+            <Col xs={10} lg={6}>
+              <CustomButton
+                color="main"
+                text="Guardar Notas"
+                type="button"
+                block
+                isDisabled={isLoading}
+                isLoading={isLoading}
+                onClick={onSubmitHandler}
+              />
+            </Col>
+            <Col xs={10} lg={6} className="mt-2 mt-lg-0">
+              <CustomButton
+                color="secondary"
+                text="Cancelar"
+                type="button"
+                block
+                onClick={toggleDrawer}
+              />
+            </Col>
+          </Row>
+        </>
+      )}
     </CustomDrawer>
   )
 }

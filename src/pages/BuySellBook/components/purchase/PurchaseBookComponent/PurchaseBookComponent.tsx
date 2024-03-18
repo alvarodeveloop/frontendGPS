@@ -16,7 +16,6 @@ import { Col, Dropdown, DropdownButton, Row } from 'react-bootstrap'
 import CustomButton from '@main/components/Buttons/Button'
 import './css/PurchaseBookDesktopComponents.scss'
 import { IPurchaseBookDesktopComponent } from './types/PurchaseBookComponent.dto'
-import CustomPagination from '@main/components/Pagination/CustomPagination'
 import { Doughnut } from 'react-chartjs-2'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'
 import TablePurchasesBookComponent from '../TablePurchasesBookComponent/TablePurchasesBookComponent'
@@ -36,6 +35,8 @@ import DrawerPurchaseBook from '../DrawerPurchasesBook/DrawerPurchaseBook'
 import DrawerPurchaseFilterBook from '../DrawerPurchaseFilterBook/DrawerPurchaseFilterBook'
 import ModalDelete from '@main/components/ModalDelete/ModalDelete'
 import DrawerPurchaseNoteBook from '../DrawerPurchaseNoteBook/DrawerPurchaseNoteBook'
+import TableNotesPurchaseBook from '../TableNotesPurchaseBook/TableNotesPurchaseBook'
+import { EyeFill } from 'react-bootstrap-icons'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -43,6 +44,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
   idPeriod,
 }) => {
   const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
+  const [displayNotes, setDisplayNotes] = useState<boolean>(false)
   const [state, dispatch] = useReducer(
     BookPurchaseReducer,
     BookPurchaseReducerInitialState
@@ -163,7 +165,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
             base: purchaseEdit.base,
             invoice_date: purchaseEdit.invoice_date,
             nro_control: purchaseEdit.nro_control,
-            nro_invoice_purchase: purchaseEdit.nro_invoice_purchase,
+            nro_invoice: purchaseEdit.nro_invoice,
             nro_rif: purchaseEdit.rif_provider,
             excempt_amount: purchaseEdit.excempt_amount,
             razon_social: purchaseEdit.razon_social,
@@ -187,6 +189,10 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     dispatch({
       type: BUY_BOOK_ACTIONS.OPEN_DRAWER_NOTES_PURCHASE,
     })
+  }
+
+  const toggleTableHandler = () => {
+    setDisplayNotes(!displayNotes)
   }
 
   return (
@@ -243,35 +249,38 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         </Col>
       </Row>
       <br />
-      <TablePurchasesBookComponent
-        editPurchase={editPurchase}
-        state={state}
-        deletePurchaseHandler={deletePurchaseHandler}
-        changeByPagination={changeByPagination}
-      />
+      <Row>
+        <Col lg={3} md={4}>
+          <CustomButton
+            type="button"
+            color="secondary"
+            text={
+              <span className="seeNotesButtonText">
+                {!displayNotes ? 'Ver Notas' : 'Ver Facturas'}
+                <EyeFill id="eyeIcon" />
+              </span>
+            }
+            block
+            onClick={toggleTableHandler}
+          />
+        </Col>
+      </Row>
+      {!displayNotes ? (
+        <TablePurchasesBookComponent
+          editPurchase={editPurchase}
+          state={state}
+          deletePurchaseHandler={deletePurchaseHandler}
+          changeByPagination={changeByPagination}
+          handleChangePagination={handleChangePagination}
+        />
+      ) : (
+        <TableNotesPurchaseBook />
+      )}
       <PurchaseAccordionMobileBookComponent
         editPurchase={editPurchase}
         state={state}
         deletePurchaseHandler={deletePurchaseHandler}
       />
-      <Row className="justify-content-center justify-content-md-between p-4 pd-lg-0">
-        <Col xs={12} lg={2} md={3} className="text-center mt-2 mt-md-4 mt-lg-0">
-          Total de registros: <b>{state.totalPurchases}</b>
-        </Col>
-        <Col
-          xs={8}
-          md={2}
-          lg={2}
-          className="mt-4 mt-lg-0 d-flex justify-content-center"
-        >
-          <CustomPagination
-            limit={state.customFilters.limit}
-            onPageChange={handleChangePagination}
-            totalRecords={state.totalPurchases}
-            currentPage={state.customFilters.offset}
-          />
-        </Col>
-      </Row>
       <ModalDelete
         onCloseModal={displayModalDeleteHandler}
         idDelete={state.deleteRecord.id}
@@ -290,6 +299,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         toggleDrawer={toggleDrawerNotes}
         isOpenDrawer={state.isOpenDrawerNotesPurchase}
         lastMonthRecords={state.lastMonthRecords}
+        dispatchPurchase={dispatch}
       />
       <DrawerPurchaseFilterBook
         toggleDrawer={toggleDrawerFilter}

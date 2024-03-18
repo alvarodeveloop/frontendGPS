@@ -174,7 +174,7 @@ const PurchaseBookMainFormComponent: React.FC<
               <Input
                 errors={errors}
                 label="Nro Factura"
-                name="nro_invoice_purchase"
+                name="nro_invoice"
                 maxLength={20}
                 required
                 register={register}

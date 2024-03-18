@@ -9,6 +9,7 @@ export interface ITablePurchaseBookComponent {
   editPurchase: (param: IPurchaseOperationsResult) => void
   deletePurchaseHandler: (record: IDeleteRecordPurchaseBook) => void
   changeByPagination: boolean
+  handleChangePagination: (offset: number) => void
 }
 
 export interface ITablePurchaseBookRowComponent {

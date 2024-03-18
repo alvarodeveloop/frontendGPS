@@ -1,0 +1,105 @@
+import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
+import { IErrorAxios } from '@main/common/errorAxios.dto'
+import { ICreditNotesDisplay } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
+import CustomTable from '@main/components/Table/Table'
+import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
+import { AxiosError } from 'axios'
+import React, { useEffect, useState } from 'react'
+import { Col, Row } from 'react-bootstrap'
+import RenderExpansibleBottonPurchaseBook from '../PurchaseBookComponent/component/RenderExpansibleBottonTable'
+import { RowExpansiblePurchaseBookComponent } from '../PurchaseBookComponent/component/RowExpansiblePurchaseBookComponent'
+
+const theadTable = [
+  '#',
+  'Nota',
+  'Base',
+  'Base Exen',
+  'Iva',
+  'Total',
+  'Factura',
+  'Tipo',
+]
+
+const TableNotesPurchaseBook = () => {
+  const [notes, setNotes] = useState<ICreditNotesDisplay[]>([])
+  const [expandedRows, setExpandedRows] = useState<number[]>([])
+
+  const fetchNotes = async () => {
+    try {
+      const result = await buySellBookRoutes.fetchAllNotes(0)
+      setNotes(result.data)
+    } catch (error) {
+      displayToastErrorMessages(error as AxiosError<IErrorAxios>)
+    }
+  }
+
+  useEffect(() => {
+    fetchNotes()
+  }, [])
+
+  const toggleRow = async (index: number) => {
+    const isRowExpanded = expandedRows.includes(index)
+    const newExpandedRows = isRowExpanded
+      ? expandedRows.filter((rowIndex) => rowIndex !== index)
+      : [...expandedRows, index]
+    setExpandedRows(newExpandedRows)
+  }
+  return (
+    <Row className="g-0 d-none d-lg-flex">
+      <Col>
+        <CustomTable theads={theadTable}>
+          {notes.map((note, index: number) => (
+            <React.Fragment
+              key={`${note.credit_note}-${note.id_invoice_affected}`}
+            >
+              <tr>
+                <td className="tdFlex">
+                  <RenderExpansibleBottonPurchaseBook
+                    index={index}
+                    isOpen={expandedRows.includes(index)}
+                    toggleRow={() => toggleRow(index)}
+                  />
+                  <b>{index + 1}</b>
+                </td>
+                <td>{note.credit_note}</td>
+                <td>{note.base}</td>
+                <td>{note.base_excenta}</td>
+                <td>
+                  {note.tax_iva} - {note.alicuota}%
+                </td>
+                <td>{note.total}</td>
+                <td>{note.nro_invoice}</td>
+                <td>
+                  <span>{note.typeInvoice === 0 ? 'Credito' : 'Debito'}</span>
+                </td>
+              </tr>
+              <RowExpansiblePurchaseBookComponent
+                expanded={expandedRows.includes(index)}
+              >
+                <td className="trExpansibleStyle"></td>
+                <td className="trExpansibleStyle">
+                  Iva Retenido :{' '}
+                  <b>
+                    {note.retained_iva} - {note.percentage_retained_iva}
+                  </b>
+                </td>
+                <td className="trExpansibleStyle">
+                  Voucher: <b>{note.voucher}</b>
+                </td>
+                <td className="trExpansibleStyle">
+                  IGTF Base: <b>{note.igtf_base}</b>
+                </td>
+                <td className="trExpansibleStyle">
+                  IGTF Total: <b>{note.igtf_total}</b>
+                </td>
+                <td colSpan={3} className="trExpansibleStyle"></td>
+              </RowExpansiblePurchaseBookComponent>
+            </React.Fragment>
+          ))}
+        </CustomTable>
+      </Col>
+    </Row>
+  )
+}
+
+export default TableNotesPurchaseBook
