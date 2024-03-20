@@ -44,7 +44,7 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
           </CustomTable>
         </Col>
       </Row>
-      <Row className="justify-content-center justify-content-md-between p-4 pd-lg-0">
+      <Row className="justify-content-center justify-content-md-between p-4 pd-lg-0 g-0 d-none d-lg-flex">
         <Col xs={12} lg={2} md={3} className="text-center mt-2 mt-md-4 mt-lg-0">
           Total de registros: <b>{state.totalPurchases}</b>
         </Col>

@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import RenderExpansibleBottonPurchaseBook from '../PurchaseBookComponent/component/RenderExpansibleBottonTable'
 import { RowExpansiblePurchaseBookComponent } from '../PurchaseBookComponent/component/RowExpansiblePurchaseBookComponent'
+import { CommonTypeTransactionsEnum } from '@main/utils/commonTypeTransactionsContaduria'
 
 const theadTable = [
   '#',
@@ -44,6 +45,14 @@ const TableNotesPurchaseBook = () => {
       : [...expandedRows, index]
     setExpandedRows(newExpandedRows)
   }
+
+  const renderNoteFields = (field: string | number) => {
+    return (
+      <div>
+        <b>{field}</b>
+      </div>
+    )
+  }
   return (
     <Row className="g-0 d-none d-lg-flex">
       <Col>
@@ -52,7 +61,13 @@ const TableNotesPurchaseBook = () => {
             <React.Fragment
               key={`${note.credit_note}-${note.id_invoice_affected}`}
             >
-              <tr>
+              <tr
+                className={
+                  note.type_transaction === CommonTypeTransactionsEnum.anulada
+                    ? 'anulatePurchase'
+                    : ''
+                }
+              >
                 <td className="tdFlex">
                   <RenderExpansibleBottonPurchaseBook
                     index={index}
@@ -79,20 +94,25 @@ const TableNotesPurchaseBook = () => {
                 <td className="trExpansibleStyle"></td>
                 <td className="trExpansibleStyle">
                   Iva Retenido :{' '}
-                  <b>
-                    {note.retained_iva} - {note.percentage_retained_iva}
-                  </b>
+                  {renderNoteFields(
+                    `${note.retained_iva ?? 0} - ${
+                      note.percentage_retained_iva ?? 0
+                    }%`
+                  )}
                 </td>
                 <td className="trExpansibleStyle">
-                  Voucher: <b>{note.voucher}</b>
+                  Voucher: {renderNoteFields(note.voucher)}
                 </td>
                 <td className="trExpansibleStyle">
-                  IGTF Base: <b>{note.igtf_base}</b>
+                  IGTF Base: {renderNoteFields(note.igtf_base)}
                 </td>
                 <td className="trExpansibleStyle">
-                  IGTF Total: <b>{note.igtf_total}</b>
+                  IGTF Total: {renderNoteFields(note.igtf_total)}
                 </td>
-                <td colSpan={3} className="trExpansibleStyle"></td>
+                <td className="trExpansibleStyle">
+                  <b>{note.type_transaction}</b>
+                </td>
+                <td colSpan={2} className="trExpansibleStyle"></td>
               </RowExpansiblePurchaseBookComponent>
             </React.Fragment>
           ))}

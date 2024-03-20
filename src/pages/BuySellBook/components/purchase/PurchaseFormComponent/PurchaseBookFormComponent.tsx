@@ -6,7 +6,10 @@ import {
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { Col, Form, Row, Tab } from 'react-bootstrap'
 import { getCurrentDate, getValueDateToForms } from '@main/utils/time'
-import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
+import {
+  CommonTypeTransactionsEnum,
+  commonTypeTransactions,
+} from '@main/utils/commonTypeTransactionsContaduria'
 import CustomButton from '@main/components/Buttons/Button'
 import {
   calculateTotalInvoices,
@@ -34,6 +37,7 @@ import {
   checkIfThereIsNoteToUpdate,
   getTypeUpdateCreditNote,
   handleAmountsByBaseChanges,
+  handleAmountsByTypeTransactionChange,
   removeAmountToInvoiceByOutcomingNote,
 } from '@main/components/FormCreditNotes/utils/FormCreditNotes'
 
@@ -176,11 +180,21 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       if (incomeChange.length > 0) {
         const currentNote = currentRefNotes.current[indexSelected]
         const typeChange = getTypeUpdateCreditNote(incomeChange[0], currentNote)
-        if (currentNote && typeChange > 0) {
+        if (typeChange === 1) {
           const exceptAmount = +getValues('excempt_amount')
           const currentChanges = handleAmountsByBaseChanges(
             incomeChange[0],
             currentNote,
+            isCredit,
+            exceptAmount,
+            currentBase
+          )
+          outputResult.currentBase = currentChanges.currentBase
+          outputResult.exceptAmount = currentChanges.exceptAmount
+        } else if (typeChange === 2) {
+          const exceptAmount = +getValues('excempt_amount')
+          const currentChanges = handleAmountsByTypeTransactionChange(
+            incomeChange[0],
             isCredit,
             exceptAmount,
             currentBase
@@ -230,7 +244,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
    * @param { ICreditNotesData[] } currentNotes Variable que contiene las notas de credito | debito que ya sufrieron los cambios
    * @param { React.MutableRefObject<ICreditNotesData[]> } currentRefNotes Variable que contiene las notas de credito | debito que aun no se han mutado
    * @param { boolean } isCredit Variable para saber si las operacion matematicas son del tipo de credito o debito
-   * @param { number } currentBase Valor de la base actualmente
+   * @param { number } currentBase Valor de la base de la factura actualmente
+   * * @param { number } currentBase Valor de la base excenta de la factura actualmente
    * @memberof setCurrentBaseByNotes
    */
 
@@ -254,6 +269,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           false
         )
 
+        if (
+          incomeChange[0].type_transaction ===
+          CommonTypeTransactionsEnum.anulada
+        ) {
+          return outputResult
+        }
+
         const exceptAmount = +getValues('excempt_amount')
         const result = addAmountToInvoiceByIncomeNote(
           incomeChange[0],
@@ -270,6 +292,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           currentRefNotes,
           true
         )
+
+        if (
+          incomeChange[0].type_transaction ===
+          CommonTypeTransactionsEnum.anulada
+        ) {
+          return outputResult
+        }
 
         const exceptAmount = +getValues('excempt_amount')
 
@@ -770,6 +799,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             igtf_total: creditNote.igtf_total,
             igtf_base: creditNote.igtf_base,
             igtf_percentage: 3,
+            type_transaction: creditNote.type_transaction,
           },
         ])
       } else {

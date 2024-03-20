@@ -41,7 +41,7 @@ const CustomDrawer: React.FC<IDrawerCompanies> = ({
       lockBackgroundScroll={customDrawerProperties.lockScroll}
     >
       <Row className="headerDrawer align-items-center g-0">
-        <Col xs={3} sm={2} className="text-center">
+        <Col sm={1} className="text-center d-none d-sm-block">
           <CustomButton
             type="button"
             color="transparent"
@@ -49,7 +49,7 @@ const CustomDrawer: React.FC<IDrawerCompanies> = ({
             onClick={toggleDrawer}
           />
         </Col>
-        <Col xs={9} sm={10} className="">
+        <Col xs={12} sm={8} md={5} className="text-center">
           <h3>{title}</h3>
         </Col>
       </Row>

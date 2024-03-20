@@ -249,7 +249,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         </Col>
       </Row>
       <br />
-      <Row>
+      <Row className="d-none d-lg-flex">
         <Col lg={3} md={4}>
           <CustomButton
             type="button"
@@ -280,6 +280,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         editPurchase={editPurchase}
         state={state}
         deletePurchaseHandler={deletePurchaseHandler}
+        handleChangePagination={handleChangePagination}
       />
       <ModalDelete
         onCloseModal={displayModalDeleteHandler}

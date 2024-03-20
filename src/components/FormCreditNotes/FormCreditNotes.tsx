@@ -7,7 +7,6 @@ import {
 import { Col, Row } from 'react-bootstrap'
 import Input from '../Input/Input'
 import CustomButton from '../Buttons/Button'
-import CustomTable from '../Table/Table'
 import React, {
   ChangeEvent,
   useCallback,
@@ -15,16 +14,15 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { PencilFill, Trash } from 'react-bootstrap-icons'
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import {
   calculateTotalInvoices,
   formatNumbersWithDecimas,
 } from '@main/utils/numbers'
 import SelectInput from '../SelectInput/SelectInput'
-import RenderExpansibleBottonPurchaseBook from '@main/pages/BuySellBook/components/purchase/PurchaseBookComponent/component/RenderExpansibleBottonTable'
-import { RowExpansiblePurchaseBookComponent } from '@main/pages/BuySellBook/components/purchase/PurchaseBookComponent/component/RowExpansiblePurchaseBookComponent'
 import IgtfFieldsCreditNotes from './components/IgtfFieldsCreditNotes'
+import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
+import TableCreditNotes from './components/TableCreditNotes'
 
 const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   creditNotes,
@@ -57,6 +55,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     setValue,
     reset,
     watch,
+    setFocus,
   } = useForm<ICreditNotesForm>({
     mode: 'onBlur',
     defaultValues: {
@@ -241,6 +240,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     const igtf_base = Number(getValues('igtf_base'))
     const percentage_retained_iva = Number(getValues('percentage_retained_iva'))
     const total = Number(getValues('total'))
+    const type_transaction = getValues('type_transaction')
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     setIndexCreditNote(undefined)
 
@@ -264,6 +264,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         voucher,
         percentage_retained_iva,
         total,
+        type_transaction,
       },
       isEdit,
       indexCreditNote
@@ -277,29 +278,28 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
    * @param { ICreditNotesForm } data
    * @param { number } index
    */
-  const editCreditNote = (data: ICreditNotesForm, index: number) => {
-    disableCalculateTotales()
+  const editCreditNote = useCallback(
+    (data: ICreditNotesForm, index: number) => {
+      disableCalculateTotales()
 
-    setValue('credit_note', data.credit_note)
-    setValue('id_invoice_affected', data.id_invoice_affected)
-    setValue('base', data.base)
-    setValue('base_excenta', data.base_excenta)
-    setValue('tax_iva', data.tax_iva)
-    setValue('percentage_retained_iva', data.percentage_retained_iva)
-    setValue('retained_iva', data.retained_iva)
-    setValue('total', data.total)
-    setValue('voucher', data.voucher)
-    setValue('igtf_base', data.igtf_base)
-    setValue('igtf_total', data.igtf_total)
-    setValue('igtf_percentage', data.igtf_percentage)
-    setIndexCreditNote(index)
-
-    if (!itsJustCurrently) {
-      const searchParam =
-        data.id_invoice_affected === '0' ? 'Actual' : data.id_invoice_affected
-      setDefaultSearchParam(searchParam)
-    }
-  }
+      setValue('credit_note', data.credit_note)
+      setValue('id_invoice_affected', data.id_invoice_affected)
+      setValue('base', data.base)
+      setValue('base_excenta', data.base_excenta)
+      setValue('tax_iva', data.tax_iva)
+      setValue('percentage_retained_iva', data.percentage_retained_iva)
+      setValue('retained_iva', data.retained_iva)
+      setValue('total', data.total)
+      setValue('voucher', data.voucher)
+      setValue('igtf_base', data.igtf_base)
+      setValue('igtf_total', data.igtf_total)
+      setValue('igtf_percentage', data.igtf_percentage)
+      setValue('type_transaction', data.type_transaction)
+      setIndexCreditNote(index)
+      setFocus('credit_note')
+    },
+    [setValue, setFocus]
+  )
 
   /**
    * Funcion para cancelar la edicion de una nota
@@ -358,7 +358,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   return (
     <>
       <Row className="justify-content-center">
-        <Col xs={10} sm={6}>
+        <Col xs={12} sm={6}>
           <Input
             errors={errors}
             label={typeInvoice === 1 ? 'Nota de debito' : 'Nota de Credito'}
@@ -368,7 +368,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             type="text"
           />
         </Col>
-        <Col xs={10} sm={6}>
+        <Col xs={12} sm={6}>
           <Input
             type="text"
             readonly
@@ -380,7 +380,22 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         </Col>
       </Row>
       <Row>
-        <Col xs={10} sm={6}>
+        <Col xs={12} md={6} lg={6}>
+          <SelectInput
+            errors={errors}
+            register={register}
+            label="Tipo Transacción"
+            name="type_transaction"
+            required
+            options={commonTypeTransactions.map((type) => ({
+              title: type,
+              value: type,
+            }))}
+          />
+        </Col>
+      </Row>
+      <Row>
+        <Col xs={12} sm={6}>
           <Input
             errors={errors}
             label="Base"
@@ -390,7 +405,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             step="0.01"
           />
         </Col>
-        <Col xs={10} sm={6}>
+        <Col xs={12} sm={6}>
           <Input
             errors={errors}
             label="Base Excenta"
@@ -402,7 +417,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         </Col>
       </Row>
       <Row>
-        <Col xs={10} sm={6}>
+        <Col xs={12} sm={6}>
           <Input
             errors={errors}
             label="Alicuota"
@@ -412,7 +427,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             readonly
           />
         </Col>
-        <Col xs={10} sm={6}>
+        <Col xs={12} sm={6}>
           <Input
             errors={errors}
             label="Impuesto Iva"
@@ -426,7 +441,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         </Col>
       </Row>
       <Row>
-        <Col xs={10} sm={6}>
+        <Col xs={12} sm={6}>
           <Input
             errors={errors}
             label="Total"
@@ -442,7 +457,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       {+isSpecial === 1 && (
         <>
           <Row>
-            <Col xs={10} sm={6}>
+            <Col xs={12} sm={6}>
               <SelectInput
                 errors={errors}
                 label="Porcentaje Retencion"
@@ -462,7 +477,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                 required
               />
             </Col>
-            <Col xs={10} sm={6}>
+            <Col xs={12} sm={6}>
               <Input
                 errors={errors}
                 label="Iva Retenido"
@@ -476,7 +491,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             </Col>
           </Row>
           <Row>
-            <Col xs={10} sm={6}>
+            <Col xs={12} sm={6}>
               <Input
                 errors={errors}
                 label="Comprobante de retención"
@@ -520,68 +535,15 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
           </Col>
         )}
       </Row>
-      <CustomTable
-        theads={['Nota Credito', 'Nro Factura Afectada', 'Base', 'Total', '']}
-      >
-        {creditNotes.map((creditNote, index: number) => (
-          <React.Fragment key={`${creditNote.credit_note}-${typeInvoice}`}>
-            <tr>
-              <td className="tdFlex">
-                <RenderExpansibleBottonPurchaseBook
-                  index={index}
-                  isOpen={expandedRows.includes(index)}
-                  toggleRow={toggleRow}
-                />
-                <b>{creditNote.credit_note}</b>
-              </td>
-              <td>{creditNote.id_invoice_affected}</td>
-              <td>{creditNote.base}</td>
-              <td>{creditNote.total}</td>
-              <td>
-                <CustomButton
-                  type="button"
-                  color="secondary"
-                  className=""
-                  text={<PencilFill />}
-                  onClick={() => editCreditNote(creditNote, index)}
-                  size="sm"
-                />
-                <CustomButton
-                  type="button"
-                  color="red"
-                  className="actionButtonsTable"
-                  text={<Trash />}
-                  onClick={() => customRemoveCreditNote(index)}
-                  size="sm"
-                />
-              </td>
-            </tr>
-            <RowExpansiblePurchaseBookComponent
-              expanded={expandedRows.includes(index)}
-            >
-              <td className="trExpansibleStyle" colSpan={2}>
-                <b>Iva:</b> {creditNote.alicuota}% - {creditNote.tax_iva}
-              </td>
-              <td className="trExpansibleStyle" colSpan={2}>
-                <b>Base Excenta:</b> {creditNote.base_excenta}
-              </td>
-              <td className="trExpansibleStyle" colSpan={1}></td>
-            </RowExpansiblePurchaseBookComponent>
-            {!!isSpecial && (
-              <RowExpansiblePurchaseBookComponent
-                expanded={expandedRows.includes(index)}
-              >
-                <td className="trExpansibleStyle" colSpan={2}>
-                  <b>Iva Retenido: </b>
-                  {creditNote.percentage_retained_iva}% -{' '}
-                  {creditNote.retained_iva}
-                </td>
-                <td className="trExpansibleStyle" colSpan={3}></td>
-              </RowExpansiblePurchaseBookComponent>
-            )}
-          </React.Fragment>
-        ))}
-      </CustomTable>
+      <TableCreditNotes
+        creditNotes={creditNotes}
+        customRemoveCreditNote={customRemoveCreditNote}
+        editCreditNote={editCreditNote}
+        expandedRows={expandedRows}
+        isSpecial={isSpecial}
+        toggleRow={toggleRow}
+        typeInvoice={typeInvoice}
+      />
     </>
   )
 }

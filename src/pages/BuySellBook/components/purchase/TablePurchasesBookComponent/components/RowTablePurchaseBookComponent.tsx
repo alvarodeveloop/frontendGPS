@@ -9,6 +9,7 @@ import { RowExpansiblePurchaseBookComponent } from '../../PurchaseBookComponent/
 import { ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
+import { CommonTypeTransactionsEnum } from '@main/utils/commonTypeTransactionsContaduria'
 
 const RowTablePurchaseBookComponent: React.FC<
   ITablePurchaseBookRowComponent
@@ -48,11 +49,22 @@ const RowTablePurchaseBookComponent: React.FC<
       setExpandedRows(newExpandedRows)
     }
   }
+
+  const renderNoteFields = (field: string | number) => {
+    return (
+      <div>
+        <b>{field}</b>
+      </div>
+    )
+  }
+
   return (
     <React.Fragment>
       <tr
         className={
-          purchase.type_transaction === '03-Reg' ? 'anulatePurchase' : ''
+          purchase.type_transaction === CommonTypeTransactionsEnum.anulada
+            ? 'anulatePurchase'
+            : ''
         }
         key={`${purchase.nro_invoice}-purchase-${index}`}
       >
@@ -117,22 +129,22 @@ const RowTablePurchaseBookComponent: React.FC<
       >
         <td className="trExpansibleStyle"></td>
         <td className="trExpansibleStyle">
-          Compras Excentas de Iva: <b>{purchase.excempt_amount}</b>
+          Compras Excentas de Iva: {renderNoteFields(purchase.excempt_amount)}
         </td>
         <td className="trExpansibleStyle">
           Retencion Iva:{' '}
-          <b>
-            {purchase.iva_retained_amount} - {purchase.iva_retained_percentage}%
-          </b>
+          {renderNoteFields(
+            `${purchase.iva_retained_amount} - ${purchase.iva_retained_percentage}%`
+          )}
         </td>
         <td className="trExpansibleStyle">
-          Voucher: <b>{purchase.voucher}</b>
+          Voucher: {renderNoteFields(purchase.voucher)}
         </td>
         <td className="trExpansibleStyle">
-          IGTF Base: <b>{purchase.igtf_base}</b>
+          IGTF Base: {renderNoteFields(purchase.igtf_base)}
         </td>
         <td className="trExpansibleStyle">
-          IGTF Total: <b>{purchase.igtf_total}</b>
+          IGTF Total: {renderNoteFields(purchase.igtf_total)}
         </td>
         <td className="trExpansibleStyle" colSpan={4}></td>
       </RowExpansiblePurchaseBookComponent>
@@ -141,47 +153,47 @@ const RowTablePurchaseBookComponent: React.FC<
           expanded={expandedRows.includes(index)}
           key={`${note.credit_note}-${indexNote}-purchase`}
         >
-          <td className="trExpansibleNotesStyle">
-            <b>Nota:</b>
+          <td className="trExpansibleStyle">
+            <b>{note.typeInvoice === 0 ? 'Credito' : 'Debito'}</b>
           </td>
-          <td className="trExpansibleNotesStyle">
-            Base: <b>{note.base}</b>
+          <td className="trExpansibleStyle">
+            Base: {renderNoteFields(note.base)}
           </td>
-          <td className="trExpansibleNotesStyle">
-            Base Exen: <b>{note.base_excenta}</b>
+          <td className="trExpansibleStyle">
+            Base Exen:
+            {renderNoteFields(note.base_excenta)}
           </td>
-          <td className="trExpansibleNotesStyle">
-            Iva:{' '}
-            <b>
-              {note.tax_iva} - {note.alicuota}%
-            </b>
+          <td className="trExpansibleStyle">
+            Iva: {renderNoteFields(`${note.tax_iva} - ${note.alicuota}%`)}
           </td>
-          <td className="trExpansibleNotesStyle">
-            Total: <b>{note.total}</b>
+          <td className="trExpansibleStyle">
+            Total:
+            {renderNoteFields(note.total)}
           </td>
           {note.retained_iva > 0 ? (
-            <td className="trExpansibleNotesStyle">
+            <td className="trExpansibleStyle">
               Iva Retenido:{' '}
-              <b>
-                {note.retained_iva} - {note.percentage_retained_iva}
-              </b>
+              {renderNoteFields(
+                `${note.retained_iva} - ${note.percentage_retained_iva}%`
+              )}
             </td>
           ) : (
-            <td className="trExpansibleNotesStyle">
-              Iva Retenido: <b>0</b>
+            <td className="trExpansibleStyle">
+              Iva Retenido:
+              {renderNoteFields(0)}
             </td>
           )}
-          <td className="trExpansibleNotesStyle">
-            Voucher: <b>{note.voucher}</b>
+          <td className="trExpansibleStyle">
+            Voucher: {renderNoteFields(note.voucher)}
           </td>
-          <td className="trExpansibleNotesStyle">
-            IGTF Base: <b>{note.igtf_base}</b>
+          <td className="trExpansibleStyle">
+            IGTF Base: {renderNoteFields(note.igtf_base)}
           </td>
-          <td className="trExpansibleNotesStyle">
-            IGTF Total: <b>{note.igtf_total}</b>
+          <td className="trExpansibleStyle">
+            IGTF Total: {renderNoteFields(note.igtf_total)}
           </td>
-          <td className="trExpansibleNotesStyle">
-            <b>{note.typeInvoice === 0 ? 'Credito' : 'Debito'}</b>
+          <td className="trExpansibleStyle">
+            <b>{note.type_transaction}</b>
           </td>
         </RowExpansiblePurchaseBookComponent>
       ))}

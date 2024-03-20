@@ -5,25 +5,30 @@ import {
   IExistNoteToUpdate,
   IcalculateDiffAmountNoteResult,
 } from '../types/FormCreditNotes.dto'
+import { CommonTypeTransactionsEnum } from '@main/utils/commonTypeTransactionsContaduria'
 const actualIdInvoice = 'Actual'
 
 /**
  * Funcion para saber cual es la diff de la nota de credito o debito
  * con respecto al cambio que sufrio
  *
- * @param { ICreditNotesData } incomeNote
- * @param { ICreditNotesData } currentNote
+ * @param { ICreditNotesForm } incomeNote
+ * @param { ICreditNotesForm } currentNote
  * @returns { number } 0 no sufrio cambios | 1 por cambios de la base
  */
 export const getTypeUpdateCreditNote = (
-  incomeNote: ICreditNotesData,
-  currentNote: ICreditNotesData
+  incomeNote: ICreditNotesForm,
+  currentNote: ICreditNotesForm
 ) => {
+  if (incomeNote.type_transaction !== currentNote.type_transaction) {
+    return 2
+  }
+
   if (
     Number(incomeNote.base) !== Number(currentNote.base) ||
     Number(incomeNote.base_excenta) !== Number(currentNote.base_excenta)
   )
-    return 2
+    return 1
 
   return 0
 }
@@ -161,6 +166,50 @@ export const handleAmountsByBaseChanges = (
 }
 
 /**
+ * Funcion que calcula el ajuste del monto de la factura en base al cambio en el tipo de transaction
+ * de la nota que sufrio en el proceso de modificacion
+ *
+ * @param { ICreditNotesData } incomeNote
+ * @param { ICreditNotesData } currentNote
+ * @param { boolean } isCredit
+ * @param { number } exceptAmount
+ * @param { number } currentBase
+ * @returns { IcalculateDiffAmountNoteResult }
+ */
+export const handleAmountsByTypeTransactionChange = (
+  incomeNote: ICreditNotesForm,
+  isCredit: boolean,
+  exceptAmount: number,
+  currentBase: number
+): IcalculateDiffAmountNoteResult => {
+  const parseBase = Number(incomeNote.base)
+  const parseBaseExcempt = Number(incomeNote.base_excenta)
+
+  if (incomeNote.type_transaction === CommonTypeTransactionsEnum.habilitada) {
+    if (isCredit) {
+      currentBase -= parseBase
+      exceptAmount -= parseBaseExcempt
+    } else {
+      currentBase += parseBase
+      exceptAmount += parseBaseExcempt
+    }
+  } else {
+    if (isCredit) {
+      currentBase += parseBase
+      exceptAmount += parseBaseExcempt
+    } else {
+      currentBase -= parseBase
+      exceptAmount -= parseBaseExcempt
+    }
+  }
+
+  return {
+    currentBase,
+    exceptAmount,
+  }
+}
+
+/**
  * Funcion para saber si la nota que se esta agregando | eliminado | modificando
  * es de la factura actual o no
  * @param { ICreditNotesData[] } incomeChange
@@ -184,17 +233,19 @@ export const checkIsNotCurrentInvoiceOfIncomeChange = (
  * @returns
  */
 export const checkIfThereIsNoteToUpdate = (
-  currentNotes: ICreditNotesData[],
-  currentRefNotes: React.MutableRefObject<ICreditNotesData[]>
+  currentNotes: ICreditNotesForm[],
+  currentRefNotes: React.MutableRefObject<ICreditNotesForm[]>
 ): IExistNoteToUpdate => {
-  let incomeChange: ICreditNotesData[] = []
+  let incomeChange: ICreditNotesForm[] = []
   let indexSelected: number = 0
   currentNotes.forEach((currentNote, index) => {
     if (
       Number(currentRefNotes.current[index].base) !==
         Number(currentNote.base) ||
       Number(currentRefNotes.current[index].base_excenta) !==
-        Number(currentNote.base_excenta)
+        Number(currentNote.base_excenta) ||
+      currentRefNotes.current[index].type_transaction !==
+        currentNote.type_transaction
     ) {
       incomeChange = [currentNote]
       indexSelected = index

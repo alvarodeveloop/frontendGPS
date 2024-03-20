@@ -72,6 +72,7 @@ const DrawerPurchaseNoteBook: React.FC<
             igtf_total: creditNote.igtf_total,
             igtf_base: creditNote.igtf_base,
             igtf_percentage: 3,
+            type_transaction: creditNote.type_transaction,
           },
         ])
       } else {
@@ -120,7 +121,6 @@ const DrawerPurchaseNoteBook: React.FC<
         return
       }
       const notes = creditNotes.concat(debitNotes)
-      debugger
       await buySellBookRoutes.storeNotes(notes, true)
       clearForm()
       dispatchPurchase({

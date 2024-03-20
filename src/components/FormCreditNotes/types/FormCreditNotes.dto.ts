@@ -24,6 +24,7 @@ export interface ICreditNotesForm {
   igtf_total: number
   igtf_percentage?: number
   total: number
+  type_transaction: string
 }
 
 export interface ICreditNotesDisplay extends ICreditNotesForm {
@@ -51,7 +52,7 @@ export interface IcalculateDiffAmountNoteResult {
 }
 
 export interface IExistNoteToUpdate {
-  incomeChange: ICreditNotesData[]
+  incomeChange: ICreditNotesForm[]
   indexSelected: number
 }
 
@@ -62,4 +63,14 @@ export interface IIgtfFieldsCreditNotes<T extends ICreditNotesForm> {
   igtfAmountHandler: (value: number) => void
   isSpecial: number
   watchBaseIgtf: number
+}
+
+export interface ITableCreditNotes {
+  creditNotes: ICreditNotesForm[]
+  typeInvoice: number
+  toggleRow: (row: number) => void
+  isSpecial: number
+  editCreditNote: (note: ICreditNotesForm, index: number) => void
+  customRemoveCreditNote: (index: number) => void
+  expandedRows: number[]
 }
