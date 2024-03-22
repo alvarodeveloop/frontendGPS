@@ -12,6 +12,7 @@ export const PurchaseAccordionMobileBookComponent: React.FC<
   state,
   deletePurchaseHandler,
   handleChangePagination,
+  openModalNotesHandler,
 }) => {
   const getAccordionClass = (typeTransaction: string) => {
     if (typeTransaction === '01-Reg') return 'accordionCompany'
@@ -114,7 +115,9 @@ export const PurchaseAccordionMobileBookComponent: React.FC<
                         >
                           Eliminar
                         </Dropdown.Item>
-                        <Dropdown.Item onClick={() => editPurchase(purchase)}>
+                        <Dropdown.Item
+                          onClick={() => openModalNotesHandler(purchase.id)}
+                        >
                           Ver notas
                         </Dropdown.Item>
                       </DropdownButton>

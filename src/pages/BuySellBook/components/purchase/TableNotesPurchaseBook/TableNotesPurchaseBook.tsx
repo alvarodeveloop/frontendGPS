@@ -4,11 +4,13 @@ import { ICreditNotesDisplay } from '@main/components/FormCreditNotes/types/Form
 import CustomTable from '@main/components/Table/Table'
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import { AxiosError } from 'axios'
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import RenderExpansibleBottonPurchaseBook from '../PurchaseBookComponent/component/RenderExpansibleBottonTable'
 import { RowExpansiblePurchaseBookComponent } from '../PurchaseBookComponent/component/RowExpansiblePurchaseBookComponent'
 import { CommonTypeTransactionsEnum } from '@main/utils/commonTypeTransactionsContaduria'
+import { ITableNotesPurchaseBook } from './types/TableNotesPurchaseBook.dto'
+import { ICustomFiltersPurchaseBook } from '@main/pages/BuySellBook/types/BuySellBook.dto'
 
 const theadTable = [
   '#',
@@ -21,22 +23,27 @@ const theadTable = [
   'Tipo',
 ]
 
-const TableNotesPurchaseBook = () => {
+const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
+  customFilters,
+}) => {
   const [notes, setNotes] = useState<ICreditNotesDisplay[]>([])
   const [expandedRows, setExpandedRows] = useState<number[]>([])
 
-  const fetchNotes = async () => {
-    try {
-      const result = await buySellBookRoutes.fetchAllNotes(0)
-      setNotes(result.data)
-    } catch (error) {
-      displayToastErrorMessages(error as AxiosError<IErrorAxios>)
-    }
-  }
+  const fetchNotes = useCallback(
+    async (customFilters: ICustomFiltersPurchaseBook) => {
+      try {
+        const result = await buySellBookRoutes.fetchAllNotes(0, customFilters)
+        setNotes(result.data)
+      } catch (error) {
+        displayToastErrorMessages(error as AxiosError<IErrorAxios>)
+      }
+    },
+    []
+  )
 
   useEffect(() => {
-    fetchNotes()
-  }, [])
+    fetchNotes(customFilters)
+  }, [fetchNotes, customFilters])
 
   const toggleRow = async (index: number) => {
     const isRowExpanded = expandedRows.includes(index)

@@ -77,6 +77,11 @@ export interface IDeleteRecordPurchaseBook {
   nroInvoice: string
 }
 
+export interface IModalNotes {
+  isOpen: boolean
+  idInvoice: number
+}
+
 export interface IInitalReducerPurchaseBook {
   purchases: IPurchaseOperationsResult[]
   isLoading: boolean
@@ -90,6 +95,7 @@ export interface IInitalReducerPurchaseBook {
   isOpenDrawerFilterPurchase: boolean
   deleteRecord: IDeleteRecordPurchaseBook
   lastMonthRecords: ILastMonthRecords[]
+  modalNotes: IModalNotes
 }
 
 export interface IInitalReducerSaleBook {

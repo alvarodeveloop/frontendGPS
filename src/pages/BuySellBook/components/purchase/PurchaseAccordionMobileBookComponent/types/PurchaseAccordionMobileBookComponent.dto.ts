@@ -9,4 +9,5 @@ export interface IPurchaseAccordionMobileBookComponent {
   editPurchase: (param: IPurchaseOperationsResult) => void
   deletePurchaseHandler: (record: IDeleteRecordPurchaseBook) => void
   handleChangePagination: (offset: number) => void
+  openModalNotesHandler: (idInvoice: number) => void
 }

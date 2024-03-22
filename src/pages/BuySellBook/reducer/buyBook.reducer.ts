@@ -64,6 +64,10 @@ export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
     total_without_iva: undefined,
   },
   deleteRecord: InitialDeleteRecord,
+  modalNotes: {
+    isOpen: false,
+    idInvoice: 0,
+  },
 }
 
 export const BookPurchaseReducer = (
@@ -169,6 +173,15 @@ export const BookPurchaseReducer = (
       return {
         ...state,
         isOpenDrawerNotesPurchase: !state.isOpenDrawerNotesPurchase,
+      }
+    case BUY_BOOK_ACTIONS.IS_OPEN_MODAL_NOTES:
+      return {
+        ...state,
+        modalNotes: {
+          ...state.modalNotes,
+          isOpen: !state.modalNotes.isOpen,
+          idInvoice: parsePayload.modalNotes.idInvoice,
+        },
       }
     default:
       return state

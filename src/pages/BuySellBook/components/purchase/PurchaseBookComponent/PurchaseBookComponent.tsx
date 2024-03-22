@@ -37,6 +37,7 @@ import ModalDelete from '@main/components/ModalDelete/ModalDelete'
 import DrawerPurchaseNoteBook from '../DrawerPurchaseNoteBook/DrawerPurchaseNoteBook'
 import TableNotesPurchaseBook from '../TableNotesPurchaseBook/TableNotesPurchaseBook'
 import { EyeFill } from 'react-bootstrap-icons'
+import ModalNotesMobile from '../ModalNotesMobile/ModalNotesMobile'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -195,6 +196,18 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     setDisplayNotes(!displayNotes)
   }
 
+  const displayModallNotesHandler = (idInvoice: number) => {
+    dispatch({
+      type: BUY_BOOK_ACTIONS.IS_OPEN_MODAL_NOTES,
+      payload: {
+        modalNotes: {
+          idInvoice,
+          isOpen: false,
+        },
+      },
+    })
+  }
+
   return (
     <>
       {state.isLoading && <LoadingComponent />}
@@ -274,14 +287,20 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
           handleChangePagination={handleChangePagination}
         />
       ) : (
-        <TableNotesPurchaseBook />
+        <TableNotesPurchaseBook customFilters={state.customFilters} />
       )}
       <PurchaseAccordionMobileBookComponent
         editPurchase={editPurchase}
         state={state}
         deletePurchaseHandler={deletePurchaseHandler}
         handleChangePagination={handleChangePagination}
+        openModalNotesHandler={displayModallNotesHandler}
       />
+      <ModalNotesMobile
+        modalNotes={state.modalNotes}
+        onCloseModal={displayModallNotesHandler}
+      />
+
       <ModalDelete
         onCloseModal={displayModalDeleteHandler}
         idDelete={state.deleteRecord.id}

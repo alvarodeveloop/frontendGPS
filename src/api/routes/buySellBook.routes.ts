@@ -77,9 +77,16 @@ export default {
     )
   },
 
-  fetchAllNotes: (isPurchase: number) => {
+  fetchAllNotes: (
+    isPurchase: number,
+    customFilters: ICustomFiltersPurchaseBook
+  ) => {
+    const copyFilters: ICustomFiltersPurchaseBook = JSON.parse(
+      JSON.stringify(customFilters)
+    )
+    const buildParams = buildQueryParams(copyFilters)
     return AxiosInstance.get<ICreditNotesDisplay[]>(
-      `buySellBook/getAllNotes?isPurchase=${isPurchase}`
+      `buySellBook/getAllNotes?isPurchase=${isPurchase}&${buildParams}`
     )
   },
 

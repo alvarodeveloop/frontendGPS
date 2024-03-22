@@ -8,6 +8,7 @@ const ModalDelete: React.FC<IModalDelete> = ({
   deleteFunction,
   isOpenModal,
   onCloseModal,
+  text,
 }) => {
   return (
     <Modal show={isOpenModal} onHide={onCloseModal} centered>
@@ -18,7 +19,7 @@ const ModalDelete: React.FC<IModalDelete> = ({
       </Modal.Header>
       <Modal.Body>
         <p className="bodyModalDeleteCompany text-center">
-          Desea realmente anular esta factura?
+          {text ?? 'Desea anular este registro?'}
         </p>
       </Modal.Body>
       <Modal.Footer>
