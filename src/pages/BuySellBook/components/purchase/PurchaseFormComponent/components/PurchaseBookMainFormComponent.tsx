@@ -1,12 +1,21 @@
 import Input from '@main/components/Input/Input'
 import { getValueDateToForms } from '@main/utils/time'
-import React, { ChangeEvent, useEffect } from 'react'
+import React, { ChangeEvent, useCallback, useEffect, useState } from 'react'
 import { Accordion, Col, Form, Row } from 'react-bootstrap'
 import { PurchaseBookMainFormComponent } from './types/PurchaseBookMainFormComponent.dto'
 import { IFormPurchaseBook } from '../types/PurchaseBookFormComponent.dto'
 import SelectInput from '@main/components/SelectInput/SelectInput'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
 import styles from '../css/PurchaseBookFormComponent.module.scss'
+import {
+  ISLR_TYPES,
+  IValuesISLR,
+  VALUES_ISLR_JURIDICAS_DOMICILIADAS,
+  VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS,
+  VALUES_ISLR_NATURALES_NO_RESIDENTES,
+  VALUES_ISLR_NATURALES_RESIDENTES,
+} from '@main/utils/islrTable'
+import CustomSelectPicker from '@main/components/CustomSelectPicker/CustomSelectPicker'
 
 const PurchaseBookMainFormComponent: React.FC<
   PurchaseBookMainFormComponent<IFormPurchaseBook>
@@ -21,7 +30,11 @@ const PurchaseBookMainFormComponent: React.FC<
   ivaRetainedHandler,
   watchBaseIgtf,
   igtfAmountHandler,
+  changeConceptPaymentIslrHandler,
+  changeTypePaymentIslrHandler,
 }) => {
+  const [islrConcepts, setIslrConcepts] = useState<IValuesISLR[]>([])
+
   const ivaRetainedSelectHandler = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value
     const parseValue: number = value ? +value : 0
@@ -36,6 +49,42 @@ const PurchaseBookMainFormComponent: React.FC<
 
     return () => clearTimeout(delayDebounceFn)
   }, [watchBaseIgtf, igtfAmountHandler])
+
+  const islrConceptSelectHandler = useCallback(
+    (_field: string, value: string | number) => {
+      if (value.toString() === '0' || value.toString() === '') {
+        changeConceptPaymentIslrHandler(undefined)
+      } else {
+        const invoiceRecord = islrConcepts.find(
+          (islrConcept) => islrConcept.title === value
+        )
+        changeConceptPaymentIslrHandler(invoiceRecord)
+      }
+    },
+    [changeConceptPaymentIslrHandler, islrConcepts]
+  )
+
+  const typePaymentIsrlHandler = (event: ChangeEvent<HTMLSelectElement>) => {
+    const value = event.target.value
+    switch (value) {
+      case ISLR_TYPES.NATURALES_RESIDENTES:
+        setIslrConcepts(VALUES_ISLR_NATURALES_RESIDENTES)
+        break
+      case ISLR_TYPES.NATURALES_NO_RESIDENTES:
+        setIslrConcepts(VALUES_ISLR_NATURALES_NO_RESIDENTES)
+        break
+      case ISLR_TYPES.JURIDICAS_DOMICILIADAS:
+        setIslrConcepts(VALUES_ISLR_JURIDICAS_DOMICILIADAS)
+        break
+      case ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS:
+        setIslrConcepts(VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS)
+        break
+      default:
+        setIslrConcepts([])
+    }
+
+    changeTypePaymentIslrHandler()
+  }
 
   const renderIsSpecialInput = () => {
     if (!readonlyProviderFields) {
@@ -297,61 +346,131 @@ const PurchaseBookMainFormComponent: React.FC<
           </Row>
         </Accordion.Body>
       </Accordion.Item>
-      {+watchIsSpecial === 1 && (
-        <Accordion.Item className="accordionCompany" eventKey="2">
-          <Accordion.Header className="headerCompanyAccordion">
-            Retenciones
-          </Accordion.Header>
-          <Accordion.Body className="accordionCompanyBody">
-            <Row>
-              <Col xs={10} sm={6}>
-                <SelectInput
-                  errors={errors}
-                  label="Porcentaje Retencion"
-                  name="iva_retained_percentage"
-                  onChange={ivaRetainedSelectHandler}
-                  options={[
-                    {
-                      title: '75%',
-                      value: 75,
-                    },
-                    {
-                      title: '100%',
-                      value: 100,
-                    },
-                  ]}
-                  register={register}
-                  required
-                />
-              </Col>
-              <Col xs={10} sm={6}>
-                <Input
-                  errors={errors}
-                  label="Iva Retenido"
-                  name="iva_retained_amount"
-                  register={register}
-                  type="number"
-                  readonly
-                  step="0.01"
-                  required
-                />
-              </Col>
-            </Row>
-            <Row>
-              <Col xs={10} sm={6}>
-                <Input
-                  errors={errors}
-                  label="Comprobante de retención"
-                  name="voucher"
-                  register={register}
-                  type="text"
-                  required
-                />
-              </Col>
-            </Row>
-          </Accordion.Body>
-        </Accordion.Item>
-      )}
+      <Accordion.Item className="accordionCompany" eventKey="2">
+        <Accordion.Header className="headerCompanyAccordion">
+          Retenciones
+        </Accordion.Header>
+        <Accordion.Body className="accordionCompanyBody">
+          <Row>
+            <Col xs={10} sm={6}>
+              <SelectInput
+                errors={errors}
+                label="Porcentaje Retencion Iva"
+                name="iva_retained_percentage"
+                onChange={ivaRetainedSelectHandler}
+                options={[
+                  {
+                    title: '75%',
+                    value: 75,
+                  },
+                  {
+                    title: '100%',
+                    value: 100,
+                  },
+                ]}
+                register={register}
+                required
+              />
+            </Col>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Iva Retenido"
+                name="iva_retained_amount"
+                register={register}
+                type="number"
+                readonly
+                step="0.01"
+                required
+              />
+            </Col>
+          </Row>
+          <Row>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Comprobante de retención Iva"
+                name="voucher"
+                register={register}
+                type="text"
+                required
+              />
+            </Col>
+          </Row>
+          <Row>
+            <Col xs={10} sm={6}>
+              <SelectInput
+                errors={errors}
+                label="Tipo de Pago ISLR"
+                name="islr_type_payment"
+                onChange={typePaymentIsrlHandler}
+                options={Object.keys(ISLR_TYPES).map((key) => ({
+                  title: key,
+                  value: key,
+                }))}
+                register={register}
+                required
+              />
+            </Col>
+            <Col xs={10} sm={6}>
+              <CustomSelectPicker
+                label="Concepto de pagos (islr)"
+                name="iva_retained_amount"
+                defaultSearchParam={''}
+                options={islrConcepts.map((concept) => ({
+                  title: concept.title,
+                  value: concept.title,
+                }))}
+                setValuesSelectPickerHandler={islrConceptSelectHandler}
+              />
+            </Col>
+          </Row>
+          <Row>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Porcentaje de la base imponible"
+                name="islr_base_percentage"
+                register={register}
+                type="text"
+                readonly
+              />
+            </Col>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Tarifa Isrl"
+                name="islr_tax_percentage"
+                register={register}
+                type="text"
+                readonly
+              />
+            </Col>
+          </Row>
+          <Row>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Sustraendo Islr"
+                name="islr_sustrahend_amount"
+                register={register}
+                type="text"
+                required
+              />
+            </Col>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Total Isrl"
+                name="islr_total"
+                register={register}
+                type="text"
+                readonly
+              />
+            </Col>
+          </Row>
+        </Accordion.Body>
+      </Accordion.Item>
     </Accordion>
   )
 }

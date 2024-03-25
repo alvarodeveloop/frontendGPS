@@ -36,6 +36,13 @@ export interface IPurchaseOperationsResult {
   phone: string
   address: string
   is_special: boolean
+  islr_base_percentage: number
+  islr_is_accumulated: number
+  islr_payment_concept: string
+  islr_sustrahend_amount: number
+  islr_tax_percentage: number
+  islr_total: number
+  islr_type_payment: string
 }
 
 export interface ISaleOperationsResult {

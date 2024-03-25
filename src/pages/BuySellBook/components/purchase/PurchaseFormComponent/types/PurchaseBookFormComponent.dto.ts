@@ -25,6 +25,13 @@ export interface IFormPurchaseBook {
   isRegisteredProvider?: boolean
   igtf_base: number
   igtf_total: number
+  islr_type_payment: string
+  islr_payment_concept: string
+  islr_base_percentage: number
+  islr_tax_percentage: number
+  islr_sustrahend_amount: number
+  islr_is_accumulated: number
+  islr_total: number
 }
 
 export interface IPurchaseBookFormComponet {

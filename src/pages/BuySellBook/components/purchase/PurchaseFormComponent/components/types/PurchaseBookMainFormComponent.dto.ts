@@ -1,5 +1,6 @@
 import { AccordionEventKey } from 'react-bootstrap/esm/AccordionContext'
 import { FieldErrors, FieldValues, UseFormRegister } from 'react-hook-form'
+import { IValuesISLR } from '@main/utils/islrTable'
 
 export interface PurchaseBookMainFormComponent<T extends FieldValues> {
   currentDate: Date
@@ -12,4 +13,6 @@ export interface PurchaseBookMainFormComponent<T extends FieldValues> {
   ivaRetainedHandler: (percetage: number) => void
   watchBaseIgtf: number
   igtfAmountHandler: (amount: number) => void
+  changeTypePaymentIslrHandler: () => void
+  changeConceptPaymentIslrHandler: (value: IValuesISLR | undefined) => void
 }

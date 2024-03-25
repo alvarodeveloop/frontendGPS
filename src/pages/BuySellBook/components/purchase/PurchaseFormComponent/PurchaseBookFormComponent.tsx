@@ -40,6 +40,7 @@ import {
   handleAmountsByTypeTransactionChange,
   removeAmountToInvoiceByOutcomingNote,
 } from '@main/components/FormCreditNotes/utils/FormCreditNotes'
+import { IValuesISLR } from '@main/utils/islrTable'
 
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   toggleDrawer,
@@ -61,7 +62,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   const shouldExecuteUseEffectIGTF = useRef<boolean>(false)
 
   //Variables para prevenir el calculo de las bases con las notas cuando se carga el formulario
-  //para editar y la busqueda del proveedor cuando el rif cambie
+  //para los casos de  editar y la busqueda del proveedor cuando el rif cambie
   const shouldExecuteEffectsByEdit = useRef<boolean>(true)
 
   // Variables que tiene el estado viejo de las bases y se comparan con los cambios nuevos que lleguen
@@ -881,6 +882,29 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     const value = keepOpenForm === 1 ? 0 : 1
     setKeepFormOpen(value)
   }
+
+  /**
+   * Funcion para manejar cuando cambie el concepto de pago del islr
+   */
+  const changeConceptPaymentIslrHandler = useCallback(
+    (value: IValuesISLR | undefined) => {
+      if (value) console.log(value)
+    },
+    []
+  )
+
+  /**
+   * Funcion para manejar cuando cambie el tipo de pago del islr
+   */
+  const changeTypePaymentIslrHandler = () => {
+    setValue('islr_base_percentage', 0)
+    setValue('islr_is_accumulated', 0)
+    setValue('islr_sustrahend_amount', 0)
+    setValue('islr_tax_percentage', 0)
+    setValue('islr_total', 0)
+    setValue('islr_payment_concept', '')
+  }
+
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <CustomTabs
@@ -903,6 +927,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             ivaRetainedHandler={ivaRetainedHandler}
             igtfAmountHandler={igtfAmountHandler}
             watchBaseIgtf={watchBaseIgtf}
+            changeConceptPaymentIslrHandler={changeConceptPaymentIslrHandler}
+            changeTypePaymentIslrHandler={changeTypePaymentIslrHandler}
           />
         </Tab>
         <Tab eventKey={'nota_debito'} title="Nota Debito">

@@ -28,6 +28,13 @@ const initialEditPurchaseRecord: IFormPurchaseBook = {
   phone_provider: '',
   address_provider: '',
   is_special_provider: 0,
+  islr_base_percentage: 0,
+  islr_is_accumulated: 0,
+  islr_payment_concept: '',
+  islr_sustrahend_amount: 0,
+  islr_tax_percentage: 0,
+  islr_total: 0,
+  islr_type_payment: '',
   voucher: '',
 }
 
