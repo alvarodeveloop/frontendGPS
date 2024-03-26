@@ -467,7 +467,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           amountWithNotesCalculated.currentBase,
           amountCalculates.total
         )
-        debugger
         setValue('islr_base_percentage', result.islrBase)
         setValue('islr_sustrahend_amount', result.islrSustrahend)
         setValue('islr_tax_percentage', result.islrPercentage)
