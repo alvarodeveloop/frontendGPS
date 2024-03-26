@@ -1,3 +1,5 @@
+import { IIslrAmountCalculate, IValuesISLR } from './islrTable'
+
 export interface ICalculateTotalInvoices {
   base: number
   excempt_base: number
@@ -49,5 +51,41 @@ export const calculateTotalInvoices = (
     igtfTotal: igtfAmount,
     total: totalWithIva,
     totalIva,
+  }
+}
+
+export const parseNumber = (number: string | number | undefined | null) => {
+  if (!number) return 0
+  return Number(number)
+}
+
+/**
+ * Funcion para calcular el monto del islr
+ * @param { IValuesISLR } value
+ * @param { number }base
+ * @param { number }totalInvoice
+ * @returns { IIslrAmountCalculate }
+ */
+export const calculateIslrAmount = (
+  value: IValuesISLR,
+  base: number,
+  totalInvoice: number
+): IIslrAmountCalculate => {
+  const islrBase = formatNumbersWithDecimas((base * value.base) / 100)
+  let islrValue = formatNumbersWithDecimas((islrBase * value.percentage) / 100)
+  let islrSustrahend = 0
+  if (
+    value.paymentGreaterThan &&
+    totalInvoice >= parseNumber(value.paymentGreaterThan)
+  ) {
+    islrValue = formatNumbersWithDecimas(islrValue - value.value_extra)
+    islrSustrahend = value.value_extra
+  }
+
+  return {
+    islrTotal: islrValue,
+    islrSustrahend,
+    islrPercentage: value.percentage,
+    islrBase: value.base,
   }
 }

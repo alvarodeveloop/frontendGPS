@@ -12,8 +12,10 @@ import {
 } from '@main/utils/commonTypeTransactionsContaduria'
 import CustomButton from '@main/components/Buttons/Button'
 import {
+  calculateIslrAmount,
   calculateTotalInvoices,
   formatNumbersWithDecimas,
+  parseNumber,
 } from '@main/utils/numbers'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
 import {
@@ -141,6 +143,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     setTimeout(() => {
       setFocus('nro_rif')
     }, 200)
+    localStorage.removeItem(import.meta.env.VITE_ISLR_LOCALSTORAGE)
   }
 
   /**
@@ -182,7 +185,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         const currentNote = currentRefNotes.current[indexSelected]
         const typeChange = getTypeUpdateCreditNote(incomeChange[0], currentNote)
         if (typeChange === 1) {
-          const exceptAmount = +getValues('excempt_amount')
+          const exceptAmount = parseNumber(getValues('excempt_amount'))
           const currentChanges = handleAmountsByBaseChanges(
             incomeChange[0],
             currentNote,
@@ -193,7 +196,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           outputResult.currentBase = currentChanges.currentBase
           outputResult.exceptAmount = currentChanges.exceptAmount
         } else if (typeChange === 2) {
-          const exceptAmount = +getValues('excempt_amount')
+          const exceptAmount = parseNumber(getValues('excempt_amount'))
           const currentChanges = handleAmountsByTypeTransactionChange(
             incomeChange[0],
             isCredit,
@@ -277,7 +280,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           return outputResult
         }
 
-        const exceptAmount = +getValues('excempt_amount')
+        const exceptAmount = parseNumber(getValues('excempt_amount'))
         const result = addAmountToInvoiceByIncomeNote(
           incomeChange[0],
           isCredit,
@@ -301,7 +304,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           return outputResult
         }
 
-        const exceptAmount = +getValues('excempt_amount')
+        const exceptAmount = parseNumber(getValues('excempt_amount'))
 
         const outComeResult = removeAmountToInvoiceByOutcomingNote(
           incomeChange[0],
@@ -420,7 +423,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       creditNotes: ICreditNotesForm[],
       debitNotes: ICreditNotesForm[]
     ) => {
-      const baseIgtf = +getValues('igtf_base')
+      const baseIgtf = parseNumber(getValues('igtf_base'))
 
       const amountWithNotesCalculated = setCurrentBaseByNotes(
         base,
@@ -440,10 +443,12 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       setValue('total', amountCalculates.total)
       setValue('igtf_total', amountCalculates.igtfTotal)
 
-      const isSpecialContributor = +getValues('is_special_provider')
+      const isSpecialContributor = parseNumber(getValues('is_special_provider'))
 
       if (isSpecialContributor === 1) {
-        const percentage_retained = +getValues('iva_retained_percentage')
+        const percentage_retained = parseNumber(
+          getValues('iva_retained_percentage')
+        )
         if (percentage_retained > 0) {
           const totalIvaRetained = formatNumbersWithDecimas(
             (amountCalculates.totalIva * percentage_retained) / 100
@@ -451,6 +456,24 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           setValue('iva_retained_amount', totalIvaRetained)
         }
       }
+
+      const isExistIslrTax = localStorage.getItem(
+        import.meta.env.VITE_ISLR_LOCALSTORAGE
+      )
+      if (isExistIslrTax) {
+        const islrTaxParsed: IValuesISLR = JSON.parse(isExistIslrTax)
+        const result = calculateIslrAmount(
+          islrTaxParsed,
+          amountWithNotesCalculated.currentBase,
+          amountCalculates.total
+        )
+        debugger
+        setValue('islr_base_percentage', result.islrBase)
+        setValue('islr_sustrahend_amount', result.islrSustrahend)
+        setValue('islr_tax_percentage', result.islrPercentage)
+        setValue('islr_total', result.islrTotal)
+      }
+
       if (base !== amountWithNotesCalculated.currentBase) {
         setValue('base', amountWithNotesCalculated.currentBase)
         shouldExecuteUseEffectBase.current = false
@@ -655,6 +678,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
    */
   useEffect(() => {
     if (isOpenDrawer) {
+      localStorage.removeItem(import.meta.env.VITE_ISLR_LOCALSTORAGE)
       fetchNotesToEdit(editPurchase)
       setTimeout(() => {
         setFocus('nro_rif')
@@ -842,7 +866,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   const ivaRetainedHandler = (percentage: number) => {
     if (percentage > 0) {
       const percentageRetained = Number(percentage)
-      const currentIva = getValues('tax_iva')
+      const currentIva = parseNumber(getValues('tax_iva'))
       const totalRetained = (Number(currentIva) * percentageRetained) / 100
       setValue('iva_retained_amount', formatNumbersWithDecimas(totalRetained))
     } else {
@@ -862,8 +886,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         shouldExecuteUseEffectIGTF.current = true
         return
       }
-      const excempt_base = getValues('excempt_amount')
-      const base = getValues('base')
+      const excempt_base = parseNumber(getValues('excempt_amount'))
+      const base = parseNumber(getValues('base'))
 
       const amountCalculates = calculateTotalInvoices({
         alicuouta: 16,
@@ -884,26 +908,44 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   }
 
   /**
-   * Funcion para manejar cuando cambie el concepto de pago del islr
-   */
-  const changeConceptPaymentIslrHandler = useCallback(
-    (value: IValuesISLR | undefined) => {
-      if (value) console.log(value)
-    },
-    []
-  )
-
-  /**
    * Funcion para manejar cuando cambie el tipo de pago del islr
    */
-  const changeTypePaymentIslrHandler = () => {
+  const changeTypePaymentIslrHandler = useCallback(() => {
     setValue('islr_base_percentage', 0)
     setValue('islr_is_accumulated', 0)
     setValue('islr_sustrahend_amount', 0)
     setValue('islr_tax_percentage', 0)
     setValue('islr_total', 0)
     setValue('islr_payment_concept', '')
-  }
+    localStorage.removeItem(import.meta.env.VITE_ISLR_LOCALSTORAGE)
+  }, [setValue])
+
+  /**
+   * Funcion para manejar cuando cambie el concepto de pago del islr
+   */
+  const changeConceptPaymentIslrHandler = useCallback(
+    (value: IValuesISLR | undefined) => {
+      if (!value) {
+        changeTypePaymentIslrHandler()
+      } else {
+        const result = calculateIslrAmount(
+          value,
+          parseNumber(getValues('base')),
+          parseNumber(getValues('total'))
+        )
+
+        setValue('islr_base_percentage', result.islrBase)
+        setValue('islr_sustrahend_amount', result.islrSustrahend)
+        setValue('islr_tax_percentage', result.islrPercentage)
+        setValue('islr_total', result.islrTotal)
+        localStorage.setItem(
+          import.meta.env.VITE_ISLR_LOCALSTORAGE,
+          JSON.stringify(value)
+        )
+      }
+    },
+    [setValue, getValues, changeTypePaymentIslrHandler]
+  )
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>

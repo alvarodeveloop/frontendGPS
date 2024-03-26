@@ -455,7 +455,7 @@ const PurchaseBookMainFormComponent: React.FC<
                 name="islr_sustrahend_amount"
                 register={register}
                 type="text"
-                required
+                readonly
               />
             </Col>
             <Col xs={10} sm={6}>

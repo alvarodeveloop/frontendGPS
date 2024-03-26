@@ -5,6 +5,13 @@ export enum ISLR_TYPES {
   JURIDICAS_NO_DOMICILIADAS = 'JURÍDICAS_NO_DOMICILIADAS',
 }
 
+export interface IIslrAmountCalculate {
+  islrTotal: number
+  islrSustrahend: number
+  islrPercentage: number
+  islrBase: number
+}
+
 export interface IValuesISLR {
   type: ISLR_TYPES
   title: string
@@ -12,6 +19,7 @@ export interface IValuesISLR {
   value_extra: number
   base: number
   is_cumulative: boolean
+  paymentGreaterThan?: number
 }
 
 export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
@@ -22,6 +30,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     value_extra: 22.5,
     base: 100,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -30,6 +39,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     value_extra: 22.5,
     base: 100,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -39,6 +49,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     value_extra: 22.5,
     base: 100,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -48,6 +59,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     value_extra: 22.5,
     base: 100,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -73,6 +85,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     value_extra: 22.5,
     base: 100,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -82,6 +95,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     value_extra: 7.5,
     base: 100,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -90,6 +104,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     value_extra: 22.5,
     base: 100,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -98,6 +113,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     value_extra: 22.5,
     base: 100,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -117,12 +133,22 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
+    title: 'Gastos de Transporte conformados por Fletes',
+    percentage: 1,
+    value_extra: 7.5,
+    base: 100,
+    is_cumulative: false,
+    paymentGreaterThan: 750,
+  },
+  {
+    type: ISLR_TYPES.NATURALES_RESIDENTES,
     title:
       'Pagos hechos por Empresas de Seguro, Sociedades de Corretaje de Seguros y Reaseguros a corredores y agentes de seguro',
     percentage: 1,
     base: 100,
     value_extra: 7.5,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -132,6 +158,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     base: 100,
     value_extra: 22.5,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -140,6 +167,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     base: 100,
     value_extra: 22.5,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -149,6 +177,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     base: 100,
     value_extra: 22.5,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -167,6 +196,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     base: 100,
     value_extra: 22.5,
     is_cumulative: false,
+    paymentGreaterThan: 750,
   },
 ]
 
