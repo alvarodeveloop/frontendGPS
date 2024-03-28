@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   readonly VITE_DIFF_TIME_VNZLA: number
   readonly VITE_ID_PERIOD_COMPANY_KEY: string
   readonly VITE_ISLR_LOCALSTORAGE: string
+  readonly VITE_UNIDAD_TRIBUTARIA: number
   // more env variables...
 }
 

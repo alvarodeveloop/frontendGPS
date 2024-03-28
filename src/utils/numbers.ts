@@ -1,4 +1,8 @@
-import { IIslrAmountCalculate, IValuesISLR } from './islrTable'
+import {
+  IIslrAmountCalculate,
+  ISLR_TARIFAS_NO_ACUMULATIVAS,
+  IValuesISLR,
+} from './islrTable'
 
 export interface ICalculateTotalInvoices {
   base: number
@@ -62,17 +66,32 @@ export const parseNumber = (number: string | number | undefined | null) => {
 /**
  * Funcion para calcular el monto del islr
  * @param { IValuesISLR } value
- * @param { number }base
+ * @param { number }alicuota
  * @param { number }totalInvoice
  * @returns { IIslrAmountCalculate }
  */
 export const calculateIslrAmount = (
   value: IValuesISLR,
-  base: number,
+  alicuota: number,
   totalInvoice: number
 ): IIslrAmountCalculate => {
-  const islrBase = formatNumbersWithDecimas((base * value.base) / 100)
-  let islrValue = formatNumbersWithDecimas((islrBase * value.percentage) / 100)
+  if (value.is_accumulated) {
+    return calculateIslrAccumulated(value, alicuota, totalInvoice)
+  } else {
+    return calculateIslrNoAccumulated(value, alicuota, totalInvoice)
+  }
+}
+
+const calculateIslrNoAccumulated = (
+  value: IValuesISLR,
+  alicuota: number,
+  totalInvoice: number
+) => {
+  const islrBase = formatNumbersWithDecimas(totalInvoice / (alicuota / 100 + 1))
+  const islrBaseFinal = formatNumbersWithDecimas((islrBase * value.base) / 100)
+  let islrValue = formatNumbersWithDecimas(
+    (islrBaseFinal * value.percentage) / 100
+  )
   let islrSustrahend = 0
   if (
     value.paymentGreaterThan &&
@@ -86,6 +105,41 @@ export const calculateIslrAmount = (
     islrTotal: islrValue,
     islrSustrahend,
     islrPercentage: value.percentage,
+    islrBase: value.base,
+  }
+}
+
+const calculateIslrAccumulated = (
+  value: IValuesISLR,
+  alicuota: number,
+  totalInvoice: number
+) => {
+  let islrPercentage = 0
+  let islrSustrahend = 0
+  if (totalInvoice <= ISLR_TARIFAS_NO_ACUMULATIVAS.lower.amount_payment) {
+    islrPercentage = ISLR_TARIFAS_NO_ACUMULATIVAS.lower.tax_percentage
+    islrSustrahend = ISLR_TARIFAS_NO_ACUMULATIVAS.lower.sustrahend
+  } else if (
+    totalInvoice > ISLR_TARIFAS_NO_ACUMULATIVAS.lower.amount_payment &&
+    totalInvoice <= ISLR_TARIFAS_NO_ACUMULATIVAS.medium.amount_payment
+  ) {
+    islrPercentage = ISLR_TARIFAS_NO_ACUMULATIVAS.medium.tax_percentage
+    islrSustrahend = ISLR_TARIFAS_NO_ACUMULATIVAS.medium.sustrahend
+  } else {
+    islrPercentage = ISLR_TARIFAS_NO_ACUMULATIVAS.high.tax_percentage
+    islrSustrahend = ISLR_TARIFAS_NO_ACUMULATIVAS.high.sustrahend
+  }
+  const islrBase = formatNumbersWithDecimas(totalInvoice / (alicuota / 100 + 1))
+  const islrBaseFinal = formatNumbersWithDecimas((islrBase * value.base) / 100)
+  let islrValue = formatNumbersWithDecimas(
+    (islrBaseFinal * islrPercentage) / 100
+  )
+  islrValue = formatNumbersWithDecimas(islrValue - islrSustrahend)
+
+  return {
+    islrTotal: islrValue,
+    islrSustrahend,
+    islrPercentage: islrPercentage,
     islrBase: value.base,
   }
 }

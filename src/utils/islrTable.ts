@@ -2,7 +2,7 @@ export enum ISLR_TYPES {
   NATURALES_RESIDENTES = 'NATURALES_RESIDENTES',
   NATURALES_NO_RESIDENTES = 'NATURALES_NO_RESIDENTES',
   JURIDICAS_DOMICILIADAS = 'JURIDICAS_DOMICILIADAS',
-  JURIDICAS_NO_DOMICILIADAS = 'JURÍDICAS_NO_DOMICILIADAS',
+  JURIDICAS_NO_DOMICILIADAS = 'JURIDICAS_NO_DOMICILIADAS',
 }
 
 export interface IIslrAmountCalculate {
@@ -18,8 +18,38 @@ export interface IValuesISLR {
   percentage: number
   value_extra: number
   base: number
-  is_cumulative: boolean
+  is_accumulated: boolean
   paymentGreaterThan?: number
+}
+
+export interface IIslrTarifasNoAcumulativas {
+  lower: IIslrTarifasNoAcumulativasDetails
+  medium: IIslrTarifasNoAcumulativasDetails
+  high: IIslrTarifasNoAcumulativasDetails
+}
+
+export interface IIslrTarifasNoAcumulativasDetails {
+  amount_payment: number
+  tax_percentage: number
+  sustrahend: number
+}
+
+export const ISLR_TARIFAS_NO_ACUMULATIVAS: IIslrTarifasNoAcumulativas = {
+  high: {
+    amount_payment: Number(import.meta.env.VITE_UNIDAD_TRIBUTARIA) * 3001,
+    sustrahend: 500 * Number(import.meta.env.VITE_UNIDAD_TRIBUTARIA),
+    tax_percentage: 34,
+  },
+  medium: {
+    amount_payment: Number(import.meta.env.VITE_UNIDAD_TRIBUTARIA) * 3000,
+    sustrahend: 140 * Number(import.meta.env.VITE_UNIDAD_TRIBUTARIA),
+    tax_percentage: 22,
+  },
+  lower: {
+    amount_payment: Number(import.meta.env.VITE_UNIDAD_TRIBUTARIA) * 2000,
+    sustrahend: 0,
+    tax_percentage: 15,
+  },
 }
 
 export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
@@ -29,7 +59,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     value_extra: 22.5,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -38,7 +68,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     value_extra: 22.5,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -48,7 +78,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     value_extra: 22.5,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -58,7 +88,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     value_extra: 22.5,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -67,7 +97,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     value_extra: 0,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -75,7 +105,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 16,
     value_extra: 0,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -84,7 +114,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     value_extra: 22.5,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -94,7 +124,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 1,
     value_extra: 7.5,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -103,7 +133,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     value_extra: 22.5,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -112,7 +142,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     value_extra: 22.5,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -121,7 +151,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     value_extra: 0,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -129,7 +159,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 1,
     value_extra: 0,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -137,7 +167,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 1,
     value_extra: 7.5,
     base: 100,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -147,7 +177,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 1,
     base: 100,
     value_extra: 7.5,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -157,7 +187,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     base: 100,
     value_extra: 22.5,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -166,7 +196,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     base: 100,
     value_extra: 22.5,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -176,7 +206,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     base: 100,
     value_extra: 22.5,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
   {
@@ -186,7 +216,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 1,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_RESIDENTES,
@@ -195,7 +225,7 @@ export const VALUES_ISLR_NATURALES_RESIDENTES: IValuesISLR[] = [
     percentage: 3,
     base: 100,
     value_extra: 22.5,
-    is_cumulative: false,
+    is_accumulated: false,
     paymentGreaterThan: 750,
   },
 ]
@@ -207,7 +237,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 90,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -216,7 +246,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -225,7 +255,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -233,7 +263,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -242,7 +272,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -251,7 +281,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 95,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -260,7 +290,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -269,7 +299,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 25,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -277,7 +307,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 90,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -285,7 +315,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 30,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -293,7 +323,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 50,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -301,7 +331,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -309,7 +339,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 16,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -318,7 +348,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -327,7 +357,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -335,7 +365,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -343,7 +373,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -351,7 +381,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -360,7 +390,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -369,7 +399,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 1,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.NATURALES_NO_RESIDENTES,
@@ -378,7 +408,7 @@ export const VALUES_ISLR_NATURALES_NO_RESIDENTES: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
 ]
 
@@ -389,7 +419,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -397,7 +427,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -406,7 +436,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -415,7 +445,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -423,7 +453,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -431,7 +461,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 16,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -440,7 +470,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -449,7 +479,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 2,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -457,7 +487,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -465,7 +495,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -473,7 +503,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -482,7 +512,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 1,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -490,7 +520,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 3,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -499,7 +529,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -508,7 +538,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -517,7 +547,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -526,7 +556,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -535,7 +565,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -544,7 +574,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -553,7 +583,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 1,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_DOMICILIADAS,
@@ -562,7 +592,7 @@ export const VALUES_ISLR_JURIDICAS_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
 ]
 
@@ -573,7 +603,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 90,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -581,7 +611,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -590,7 +620,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -599,7 +629,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 95,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -608,7 +638,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 100,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -617,7 +647,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -625,7 +655,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 15,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -634,7 +664,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 5,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -643,7 +673,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 10,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -652,7 +682,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 25,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -660,7 +690,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 90,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -668,7 +698,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 30,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -677,7 +707,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 50,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -686,7 +716,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 10,
     base: 30,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -694,7 +724,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 34,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -702,7 +732,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 16,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -711,7 +741,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -720,7 +750,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 100,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -728,7 +758,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 0,
     base: 100,
     value_extra: 0,
-    is_cumulative: true,
+    is_accumulated: true,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -736,7 +766,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -744,7 +774,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -753,7 +783,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -762,7 +792,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -771,7 +801,7 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 1,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
   {
     type: ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS,
@@ -780,6 +810,6 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     percentage: 5,
     base: 100,
     value_extra: 0,
-    is_cumulative: false,
+    is_accumulated: false,
   },
 ]

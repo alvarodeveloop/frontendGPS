@@ -464,7 +464,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         const islrTaxParsed: IValuesISLR = JSON.parse(isExistIslrTax)
         const result = calculateIslrAmount(
           islrTaxParsed,
-          amountWithNotesCalculated.currentBase,
+          16,
           amountCalculates.total
         )
         setValue('islr_base_percentage', result.islrBase)
@@ -931,7 +931,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       } else {
         const result = calculateIslrAmount(
           value,
-          parseNumber(getValues('base')),
+          parseNumber(getValues('alicuota')),
           parseNumber(getValues('total'))
         )
 
