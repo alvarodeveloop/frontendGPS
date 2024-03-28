@@ -921,6 +921,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
 
   /**
    * Funcion para manejar cuando cambie el concepto de pago del islr
+   * @param { IValuesISLR | undefined } value
+   * @returns { void }
    */
   const changeConceptPaymentIslrHandler = useCallback(
     (value: IValuesISLR | undefined) => {
