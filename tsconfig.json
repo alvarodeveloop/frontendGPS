@@ -3,7 +3,7 @@
     "baseUrl": "src",
     "outDir": "dist",
     "paths": {
-        "@main/*": ["./*"]
+      "@main/*": ["./*"]
     },
     "target": "ES2020",
     "useDefineForClassFields": true,
@@ -18,6 +18,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
+    "allowSyntheticDefaultImports": true,
 
     /* Linting */
     "strict": true,

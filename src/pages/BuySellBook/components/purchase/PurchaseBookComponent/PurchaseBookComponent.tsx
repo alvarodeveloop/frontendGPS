@@ -38,6 +38,8 @@ import DrawerPurchaseNoteBook from '../DrawerPurchaseNoteBook/DrawerPurchaseNote
 import TableNotesPurchaseBook from '../TableNotesPurchaseBook/TableNotesPurchaseBook'
 import { EyeFill } from 'react-bootstrap-icons'
 import ModalNotesMobile from '../ModalNotesMobile/ModalNotesMobile'
+import { ValidationConfig } from '@main/utils/validateConfigurationsSettled'
+import { useNavigate } from 'react-router-dom'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -51,6 +53,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     BookPurchaseReducerInitialState
   )
   const [changeByPagination, setChangeByPagination] = useState<boolean>(false)
+  const navigate = useNavigate()
   const idPeriodRef = useRef(idPeriod)
 
   const fetchData = useCallback(async () => {
@@ -86,10 +89,16 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
   }, [dispatch, state.customFilters])
 
   useEffect(() => {
-    if (state.shouldFetchPurchases) {
+    const isConfigValidated = ValidationConfig()
+    if (state.shouldFetchPurchases && isConfigValidated) {
       fetchData()
+    } else if (!isConfigValidated) {
+      displayToastErrorMessages(
+        'Debe completar el registro de empresas o cargar las alicuotas'
+      )
+      navigate('/internal')
     }
-  }, [state.shouldFetchPurchases, fetchData])
+  }, [state.shouldFetchPurchases, fetchData, navigate])
 
   useEffect(() => {
     if (idPeriod !== idPeriodRef.current) {

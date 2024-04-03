@@ -11,6 +11,7 @@ import React, {
   ChangeEvent,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react'
@@ -18,11 +19,13 @@ import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import {
   calculateTotalInvoices,
   formatNumbersWithDecimas,
+  parseNumber,
 } from '@main/utils/numbers'
 import SelectInput from '../SelectInput/SelectInput'
 import IgtfFieldsCreditNotes from './components/IgtfFieldsCreditNotes'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
 import TableCreditNotes from './components/TableCreditNotes'
+import { ISelectOptions } from '../SelectInput/css/types/SelectInput.dto'
 
 const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   creditNotes,
@@ -32,6 +35,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   isSpecial,
   isPurchase,
   itsJustCurrently,
+  alicuotas,
 }) => {
   /**
    * Variables para controlar la ejecucion de los useEffect de calculo de totales
@@ -61,7 +65,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     defaultValues: {
       base: 0,
       base_excenta: 0,
-      alicuota: 16,
+      alicuota: alicuotas[0].alicuota,
     },
   })
 
@@ -79,16 +83,17 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
    */
   useEffect(() => {
     setTimeout(() => {
-      setValue('alicuota', 16)
+      setValue('alicuota', alicuotas[0].alicuota)
       if (itsJustCurrently) {
         setValue('id_invoice_affected', 'Actual')
       }
     }, 500)
-  }, [setValue, itsJustCurrently])
+  }, [setValue, itsJustCurrently, alicuotas])
 
   const watchBase = watch('base')
   const watchBaseExcenta = watch('base_excenta')
   const watchBaseIgtf = watch('igtf_base')
+  const watchAlicuota = watch('alicuota')
 
   /**
    * Funcion para resetear el formulario de guardar o cancelar una edicion
@@ -109,7 +114,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       tax_iva: 0,
       total: 0,
       voucher: '',
-      alicuota: 16,
+      alicuota: alicuotas[0].alicuota,
     })
   }
 
@@ -133,17 +138,15 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
    * @memberof useEffect
    */
   const calculateTotalWithIva = useCallback(
-    (value: number) => {
-      const excempt_base = getValues('base_excenta')
+    (base: number, excempt_base: number, alicuota: number) => {
       const igtf_base = getValues('igtf_base')
-      const formatExcemptBase = excempt_base ?? 0
 
       const amountCalculates = calculateTotalInvoices({
-        alicuouta: 16,
-        base: value,
-        excempt_base: formatExcemptBase,
+        alicuouta: alicuota,
+        base,
+        excempt_base: excempt_base,
         igtf_base,
-        igtf_percentage: 3,
+        igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
       })
 
       if (isSpecial) {
@@ -163,32 +166,6 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   )
 
   /**
-   * Funcion para calcular el total de la nota
-   * tomando en cuenta el iva
-   * @param { number } value
-   * @memberof useEffect
-   */
-  const calculateTotalExcemptIva = useCallback(
-    (value: number | undefined) => {
-      const base = getValues('base')
-      const igtf_base = getValues('igtf_base')
-
-      const excemptFormat = value ?? 0
-
-      const amountCalculates = calculateTotalInvoices({
-        alicuouta: 16,
-        base,
-        excempt_base: excemptFormat,
-        igtf_base,
-        igtf_percentage: 3,
-      })
-
-      setValue('total', amountCalculates.total)
-    },
-    [setValue, getValues]
-  )
-
-  /**
    * useEffect para calcular el total en base al cambio de la base de la nota
    */
   useEffect(() => {
@@ -197,26 +174,14 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       return
     }
     const delayDebounceFn = setTimeout(() => {
-      calculateTotalWithIva(watchBase)
+      const parseBase = Number(watchBase)
+      const parseExcemptBase = watchBaseExcenta ? Number(watchBaseExcenta) : 0
+      const parseAlicuota = watchAlicuota ? Number(watchAlicuota) : 0
+      calculateTotalWithIva(parseBase, parseExcemptBase, parseAlicuota)
     }, 500)
 
     return () => clearTimeout(delayDebounceFn)
-  }, [watchBase, calculateTotalWithIva])
-
-  /**
-   * Use effect para calcular el total de luego de cambiar la base excenta
-   */
-  useEffect(() => {
-    if (!shouldCalculateExcemptBase.current) {
-      shouldCalculateExcemptBase.current = true
-      return
-    }
-    const delayDebounceFn = setTimeout(() => {
-      calculateTotalExcemptIva(watchBaseExcenta)
-    }, 500)
-
-    return () => clearTimeout(delayDebounceFn)
-  }, [watchBaseExcenta, calculateTotalExcemptIva])
+  }, [watchBase, watchBaseExcenta, watchAlicuota, calculateTotalWithIva])
 
   /**
    * Funcion que maneja el evento submit del formulario de notas
@@ -339,21 +304,29 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         shouldCalculateIgtfTotal.current = true
         return
       }
-      const excempt_base = getValues('base_excenta')
-      const base = getValues('base')
+      const excempt_base = parseNumber(getValues('base_excenta'))
+      const base = parseNumber(getValues('base'))
+      const alicuota = parseNumber(getValues('alicuota'))
 
       const amountCalculates = calculateTotalInvoices({
-        alicuouta: 16,
+        alicuouta: alicuota,
         base,
-        excempt_base: excempt_base ?? 0,
+        excempt_base,
         igtf_base: value,
-        igtf_percentage: 3,
+        igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
       })
       setValue('igtf_total', amountCalculates.igtfTotal)
       setValue('total', amountCalculates.total)
     },
     [setValue, getValues]
   )
+
+  const selectAlicuotas: ISelectOptions[] = useMemo(() => {
+    return alicuotas.map((alicuota) => ({
+      value: alicuota.alicuota,
+      title: `${alicuota.alicuota}%`,
+    }))
+  }, [alicuotas])
 
   return (
     <>
@@ -418,13 +391,12 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       </Row>
       <Row>
         <Col xs={12} sm={6}>
-          <Input
+          <SelectInput
             errors={errors}
             label="Alicuota"
             name="alicuota"
             register={register}
-            type="number"
-            readonly
+            options={selectAlicuotas}
           />
         </Col>
         <Col xs={12} sm={6}>

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import 'react-modern-drawer/dist/index.css'
 import CustomDrawer from '@main/components/Drawer/CustomDrawer'
 import { Col, Form, Row, Tab } from 'react-bootstrap'
@@ -12,6 +12,7 @@ import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
 import { BUY_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/buyBook.actions'
+import { IAlicuotas } from '@main/pages/Alicuota/models/Alicuota.dto'
 
 const DrawerPurchaseNoteBook: React.FC<
   Omit<IPurchaseBookFormComponet, 'editPurchase'>
@@ -21,6 +22,17 @@ const DrawerPurchaseNoteBook: React.FC<
   const [debitNotes, setDebitNotes] = useState<ICreditNotesForm[]>([])
   const [creditNotes, setCreditNotes] = useState<ICreditNotesForm[]>([])
   const [isLoading, setIsLoading] = useState<boolean>(false)
+
+  const currentAlicuotas: IAlicuotas[] = useMemo(() => {
+    const alicuotas = localStorage.getItem(
+      import.meta.env.VITE_ALICUOTA_LOCALSTORAGE
+    )
+    if (alicuotas) {
+      return JSON.parse(alicuotas)
+    }
+
+    return []
+  }, [])
 
   const clearForm = () => {
     setDebitNotes([])
@@ -160,6 +172,7 @@ const DrawerPurchaseNoteBook: React.FC<
                 typeInvoice={1}
                 lastMonthRecords={lastMonthRecords}
                 isPurchase
+                alicuotas={currentAlicuotas}
               />
             </Tab>
             <Tab eventKey={'nota_credito'} title="Nota Credito">
@@ -170,6 +183,7 @@ const DrawerPurchaseNoteBook: React.FC<
                 typeInvoice={0}
                 lastMonthRecords={lastMonthRecords}
                 isPurchase
+                alicuotas={currentAlicuotas}
               />
             </Tab>
           </CustomTabs>

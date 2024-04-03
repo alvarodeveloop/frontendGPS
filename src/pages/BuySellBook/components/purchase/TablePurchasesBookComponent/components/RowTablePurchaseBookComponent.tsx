@@ -132,6 +132,15 @@ const RowTablePurchaseBookComponent: React.FC<
           Compras Excentas de Iva: {renderNoteFields(purchase.excempt_amount)}
         </td>
         <td className="trExpansibleStyle">
+          IGTF Base: {renderNoteFields(purchase.igtf_base)}
+        </td>
+        <td className="trExpansibleStyle">
+          IGTF Total: {renderNoteFields(purchase.igtf_total)}
+        </td>
+        <td className="trExpansibleStyle">
+          IGTF Total: {renderNoteFields(purchase.igtf_total)}
+        </td>
+        <td className="trExpansibleStyle">
           Retencion Iva:{' '}
           {renderNoteFields(
             `${purchase.iva_retained_amount} - ${purchase.iva_retained_percentage}%`
@@ -141,12 +150,9 @@ const RowTablePurchaseBookComponent: React.FC<
           Voucher: {renderNoteFields(purchase.voucher)}
         </td>
         <td className="trExpansibleStyle">
-          IGTF Base: {renderNoteFields(purchase.igtf_base)}
+          ISLR Retenido: {renderNoteFields(purchase.islr_total)}
         </td>
-        <td className="trExpansibleStyle">
-          IGTF Total: {renderNoteFields(purchase.igtf_total)}
-        </td>
-        <td className="trExpansibleStyle" colSpan={4}></td>
+        <td className="trExpansibleStyle" colSpan={3}></td>
       </RowExpansiblePurchaseBookComponent>
       {notes.map((note, indexNote) => (
         <RowExpansiblePurchaseBookComponent
@@ -154,7 +160,8 @@ const RowTablePurchaseBookComponent: React.FC<
           key={`${note.credit_note}-${indexNote}-purchase`}
         >
           <td className="trExpansibleStyle">
-            <b>{note.typeInvoice === 0 ? 'Credito' : 'Debito'}</b>
+            Nota:{' '}
+            {renderNoteFields(note.typeInvoice === 0 ? 'Credito' : 'Debito')}
           </td>
           <td className="trExpansibleStyle">
             Base: {renderNoteFields(note.base)}
@@ -193,7 +200,7 @@ const RowTablePurchaseBookComponent: React.FC<
             IGTF Total: {renderNoteFields(note.igtf_total)}
           </td>
           <td className="trExpansibleStyle">
-            <b>{note.type_transaction}</b>
+            Transaccion: {renderNoteFields(note.type_transaction)}
           </td>
         </RowExpansiblePurchaseBookComponent>
       ))}

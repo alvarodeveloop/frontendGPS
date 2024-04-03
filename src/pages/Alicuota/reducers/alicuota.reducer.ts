@@ -39,6 +39,7 @@ export const AlicuotaReducer = (
         isLoading: true,
         isOpenDrawerAlicuota: false,
         shouldFetchAlicuotas: true,
+        deleteRecord: InitialDeleteRecord,
       }
     case IALICUOTA_ACTIONS.FETCHED_ALICUOTA:
       return {
@@ -76,6 +77,12 @@ export const AlicuotaReducer = (
       return {
         ...state,
         editRecord: initialEditAlicuota,
+      }
+
+    case IALICUOTA_ACTIONS.CANCEL_DELETE_RECORD:
+      return {
+        ...state,
+        deleteRecord: InitialDeleteRecord,
       }
     default:
       return state

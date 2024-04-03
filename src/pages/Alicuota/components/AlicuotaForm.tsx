@@ -58,11 +58,13 @@ const AlicuotaForm: React.FC<IAlicuotaFormComponent> = ({
       } else {
         await alicuotaRoutes.storeAlicuotas(data)
       }
-
+      localStorage.removeItem(import.meta.env.VITE_ALICUOTA_LOCALSTORAGE)
       displayToastSuccessMessages(`Alicuota ${word} con éxito`)
-      dispatch({
-        type: IALICUOTA_ACTIONS.FETCH_ALICUOTA,
-      })
+      setTimeout(() => {
+        dispatch({
+          type: IALICUOTA_ACTIONS.FETCH_ALICUOTA,
+        })
+      }, 250)
       clearForm()
     } catch (error) {
       displayToastErrorMessages(error as AxiosError<IErrorAxios>)

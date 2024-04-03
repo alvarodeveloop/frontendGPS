@@ -70,8 +70,8 @@ const CustomSelectPicker: React.FC<ICustomSelectPicker> = ({
           {filteredOptions.map((option, index) => (
             <ListGroup.Item
               key={`${option.title}-${index}`}
-              action
               onClick={() => handleSelectOption(option)}
+              className={styles.customPointerListItem}
             >
               {option.title}
             </ListGroup.Item>

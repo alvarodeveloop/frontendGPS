@@ -5,9 +5,10 @@ import {
 } from '@main/pages/Alicuota/models/Alicuota.dto'
 
 export default {
-  getAlicuotas: (fetchAll = 0) => {
+  getAlicuotas: (fetchAll?: number | undefined) => {
+    const param = fetchAll ?? 0
     return AxiosInstance.get<IAlicuotas[]>(
-      `configuration/alicuota?fetchAll=${fetchAll}`
+      `configuration/alicuota?fetchAll=${param}`
     )
   },
   storeAlicuotas: (data: IAlicuotaForm) => {
@@ -15,5 +16,8 @@ export default {
   },
   updateAlicuotas: (data: IAlicuotaForm, id: number) => {
     return AxiosInstance.patch(`configuration/alicuota/${id}`, data)
+  },
+  deleteAlicuotas: (id: number) => {
+    return AxiosInstance.delete(`configuration/alicuota/${id}`)
   },
 }

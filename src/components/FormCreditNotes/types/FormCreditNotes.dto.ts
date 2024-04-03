@@ -1,3 +1,4 @@
+import { IAlicuotas } from '@main/pages/Alicuota/models/Alicuota.dto'
 import { ILastMonthRecords } from '@main/pages/BuySellBook/types/BuySellBook.dto'
 import { FieldErrors, UseFormRegister } from 'react-hook-form'
 
@@ -44,6 +45,7 @@ export interface IFormCreditNotesComponent {
   lastMonthRecords: ILastMonthRecords[]
   isPurchase?: boolean
   itsJustCurrently?: boolean
+  alicuotas: IAlicuotas[]
 }
 
 export interface IcalculateDiffAmountNoteResult {

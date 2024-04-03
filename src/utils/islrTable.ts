@@ -813,3 +813,18 @@ export const VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS: IValuesISLR[] = [
     is_accumulated: false,
   },
 ]
+
+export const getTypeIslrConcept = (type_payment: string) => {
+  switch (type_payment) {
+    case ISLR_TYPES.NATURALES_RESIDENTES:
+      return VALUES_ISLR_NATURALES_RESIDENTES
+    case ISLR_TYPES.NATURALES_NO_RESIDENTES:
+      return VALUES_ISLR_NATURALES_NO_RESIDENTES
+    case ISLR_TYPES.JURIDICAS_DOMICILIADAS:
+      return VALUES_ISLR_JURIDICAS_DOMICILIADAS
+    case ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS:
+      return VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS
+    default:
+      return []
+  }
+}

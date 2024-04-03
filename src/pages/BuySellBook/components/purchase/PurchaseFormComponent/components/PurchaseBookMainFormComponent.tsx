@@ -1,8 +1,8 @@
 import Input from '@main/components/Input/Input'
 import { getValueDateToForms } from '@main/utils/time'
-import React, { ChangeEvent, useCallback, useEffect, useState } from 'react'
+import React, { ChangeEvent, useEffect, useMemo, useState } from 'react'
 import { Accordion, Col, Form, Row } from 'react-bootstrap'
-import { PurchaseBookMainFormComponent } from './types/PurchaseBookMainFormComponent.dto'
+import { PurchaseBookMainFormComponentDto } from './types/PurchaseBookMainFormComponent.dto'
 import { IFormPurchaseBook } from '../types/PurchaseBookFormComponent.dto'
 import SelectInput from '@main/components/SelectInput/SelectInput'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
@@ -10,15 +10,13 @@ import styles from '../css/PurchaseBookFormComponent.module.scss'
 import {
   ISLR_TYPES,
   IValuesISLR,
-  VALUES_ISLR_JURIDICAS_DOMICILIADAS,
-  VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS,
-  VALUES_ISLR_NATURALES_NO_RESIDENTES,
-  VALUES_ISLR_NATURALES_RESIDENTES,
+  getTypeIslrConcept,
 } from '@main/utils/islrTable'
 import CustomSelectPicker from '@main/components/CustomSelectPicker/CustomSelectPicker'
+import { ISelectOptions } from '@main/components/SelectInput/css/types/SelectInput.dto'
 
 const PurchaseBookMainFormComponent: React.FC<
-  PurchaseBookMainFormComponent<IFormPurchaseBook>
+  PurchaseBookMainFormComponentDto<IFormPurchaseBook>
 > = ({
   currentDate,
   errors,
@@ -32,8 +30,19 @@ const PurchaseBookMainFormComponent: React.FC<
   igtfAmountHandler,
   changeConceptPaymentIslrHandler,
   changeTypePaymentIslrHandler,
+  alicuotas,
+  editISlR,
 }) => {
   const [islrConcepts, setIslrConcepts] = useState<IValuesISLR[]>([])
+  const [defaultSearch, setDefaultSearch] = useState<string>('')
+
+  useEffect(() => {
+    if (editISlR.idEdit && editISlR.idEdit > 0) {
+      const concepts = getTypeIslrConcept(editISlR.islr_type_payment)
+      setIslrConcepts(concepts)
+      setDefaultSearch(editISlR.islr_concept)
+    }
+  }, [editISlR])
 
   const ivaRetainedSelectHandler = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value
@@ -50,39 +59,29 @@ const PurchaseBookMainFormComponent: React.FC<
     return () => clearTimeout(delayDebounceFn)
   }, [watchBaseIgtf, igtfAmountHandler])
 
-  const islrConceptSelectHandler = useCallback(
-    (_field: string, value: string | number) => {
-      if (value.toString() === '0' || value.toString() === '') {
-        changeConceptPaymentIslrHandler(undefined)
-      } else {
-        const invoiceRecord = islrConcepts.find(
-          (islrConcept) => islrConcept.title === value
-        )
-        changeConceptPaymentIslrHandler(invoiceRecord)
-      }
-    },
-    [changeConceptPaymentIslrHandler, islrConcepts]
-  )
+  const islrConceptSelectHandler = (_field: string, value: string | number) => {
+    if (value.toString() === '0' || value.toString() === '') {
+      changeConceptPaymentIslrHandler(undefined)
+    } else {
+      const invoiceRecord = islrConcepts.find(
+        (islrConcept) => islrConcept.title === value
+      )
+      changeConceptPaymentIslrHandler(invoiceRecord)
+    }
+  }
+
+  const selectAlicuotas: ISelectOptions[] = useMemo(() => {
+    return alicuotas.map((alicuota) => ({
+      value: alicuota.alicuota,
+      title: `${alicuota.alicuota}%`,
+    }))
+  }, [alicuotas])
 
   const typePaymentIsrlHandler = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value
-    switch (value) {
-      case ISLR_TYPES.NATURALES_RESIDENTES:
-        setIslrConcepts(VALUES_ISLR_NATURALES_RESIDENTES)
-        break
-      case ISLR_TYPES.NATURALES_NO_RESIDENTES:
-        setIslrConcepts(VALUES_ISLR_NATURALES_NO_RESIDENTES)
-        break
-      case ISLR_TYPES.JURIDICAS_DOMICILIADAS:
-        setIslrConcepts(VALUES_ISLR_JURIDICAS_DOMICILIADAS)
-        break
-      case ISLR_TYPES.JURIDICAS_NO_DOMICILIADAS:
-        setIslrConcepts(VALUES_ISLR_JURIDICAS_NO_DOMICILIADAS)
-        break
-      default:
-        setIslrConcepts([])
-    }
-
+    const concepts = getTypeIslrConcept(value)
+    setIslrConcepts(concepts)
+    setDefaultSearch('')
     changeTypePaymentIslrHandler()
   }
 
@@ -285,14 +284,13 @@ const PurchaseBookMainFormComponent: React.FC<
           </Row>
           <Row className="">
             <Col xs={12} md={6} lg={6}>
-              <Input
+              <SelectInput
                 errors={errors}
                 label="Alicuota"
                 name="alicuota"
                 required
                 register={register}
-                type="number"
-                readonly
+                options={selectAlicuotas}
               />
             </Col>
             <Col xs={12} md={6} lg={6}>
@@ -351,52 +349,56 @@ const PurchaseBookMainFormComponent: React.FC<
           Retenciones
         </Accordion.Header>
         <Accordion.Body className="accordionCompanyBody">
-          <Row>
-            <Col xs={10} sm={6}>
-              <SelectInput
-                errors={errors}
-                label="Porcentaje Retencion Iva"
-                name="iva_retained_percentage"
-                onChange={ivaRetainedSelectHandler}
-                options={[
-                  {
-                    title: '75%',
-                    value: 75,
-                  },
-                  {
-                    title: '100%',
-                    value: 100,
-                  },
-                ]}
-                register={register}
-                required
-              />
-            </Col>
-            <Col xs={10} sm={6}>
-              <Input
-                errors={errors}
-                label="Iva Retenido"
-                name="iva_retained_amount"
-                register={register}
-                type="number"
-                readonly
-                step="0.01"
-                required
-              />
-            </Col>
-          </Row>
-          <Row>
-            <Col xs={10} sm={6}>
-              <Input
-                errors={errors}
-                label="Comprobante de retención Iva"
-                name="voucher"
-                register={register}
-                type="text"
-                required
-              />
-            </Col>
-          </Row>
+          {+watchIsSpecial === 1 && (
+            <>
+              <Row>
+                <Col xs={10} sm={6}>
+                  <SelectInput
+                    errors={errors}
+                    label="Porcentaje Retencion Iva"
+                    name="iva_retained_percentage"
+                    onChange={ivaRetainedSelectHandler}
+                    options={[
+                      {
+                        title: '75%',
+                        value: 75,
+                      },
+                      {
+                        title: '100%',
+                        value: 100,
+                      },
+                    ]}
+                    register={register}
+                    required
+                  />
+                </Col>
+                <Col xs={10} sm={6}>
+                  <Input
+                    errors={errors}
+                    label="Iva Retenido"
+                    name="iva_retained_amount"
+                    register={register}
+                    type="number"
+                    readonly
+                    step="0.01"
+                    required
+                  />
+                </Col>
+              </Row>
+              <Row>
+                <Col xs={10} sm={6}>
+                  <Input
+                    errors={errors}
+                    label="Comprobante de retención Iva"
+                    name="voucher"
+                    register={register}
+                    type="text"
+                    required
+                  />
+                </Col>
+              </Row>
+            </>
+          )}
           <Row>
             <Col xs={10} sm={6}>
               <SelectInput
@@ -409,14 +411,13 @@ const PurchaseBookMainFormComponent: React.FC<
                   value: key,
                 }))}
                 register={register}
-                required
               />
             </Col>
             <Col xs={10} sm={6}>
               <CustomSelectPicker
                 label="Concepto de pagos (islr)"
                 name="iva_retained_amount"
-                defaultSearchParam={''}
+                defaultSearchParam={defaultSearch}
                 options={islrConcepts.map((concept) => ({
                   title: concept.title,
                   value: concept.title,

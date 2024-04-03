@@ -42,7 +42,8 @@ import {
   handleAmountsByTypeTransactionChange,
   removeAmountToInvoiceByOutcomingNote,
 } from '@main/components/FormCreditNotes/utils/FormCreditNotes'
-import { IValuesISLR } from '@main/utils/islrTable'
+import { IValuesISLR, getTypeIslrConcept } from '@main/utils/islrTable'
+import { IAlicuotas } from '@main/pages/Alicuota/models/Alicuota.dto'
 
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   toggleDrawer,
@@ -83,6 +84,17 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     return getCurrentDate()
   }, [])
 
+  const currentAlicuotas: IAlicuotas[] = useMemo(() => {
+    const alicuotas = localStorage.getItem(
+      import.meta.env.VITE_ALICUOTA_LOCALSTORAGE
+    )
+    if (alicuotas) {
+      return JSON.parse(alicuotas)
+    }
+
+    return []
+  }, [])
+
   const {
     register,
     handleSubmit,
@@ -97,21 +109,24 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     defaultValues: {
       invoice_date: getValueDateToForms(currentDate),
       type_transaction: commonTypeTransactions[0],
-      alicuota: 16,
+      alicuota: currentAlicuotas[0].alicuota,
       excempt_amount: 0,
+      islr_payment_concept: '',
+      islr_is_accumulated: 0,
     },
   })
 
   const watchRif = watch('nro_rif')
   const watchIsSpecial = watch('is_special_provider')
   const watchBase = watch('base')
+  const watchAlicuota = watch('alicuota')
   const watchBaseExcempt = watch('excempt_amount')
   const watchBaseIgtf = watch('igtf_base')
 
   const cleanForm = () => {
     reset({
       address_provider: '',
-      alicuota: 16,
+      alicuota: currentAlicuotas[0].alicuota,
       base: 0,
       excempt_amount: 0,
       igtf_base: 0,
@@ -130,6 +145,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       total: 0,
       type_transaction: '',
       voucher: '',
+      islr_base_percentage: 0,
+      islr_is_accumulated: 0,
+      islr_payment_concept: '',
+      islr_sustrahend_amount: 0,
+      islr_tax_percentage: 0,
+      islr_total: 0,
+      islr_type_payment: '',
       id: 0,
     })
     unableTriggerEffects()
@@ -140,10 +162,12 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     setReadonlyProviderFields(false)
     currentCreditNotes.current = []
     currentDebitNotes.current = []
-    setTimeout(() => {
-      setFocus('nro_rif')
-    }, 200)
     localStorage.removeItem(import.meta.env.VITE_ISLR_LOCALSTORAGE)
+    if (keepOpenForm) {
+      setTimeout(() => {
+        setFocus('nro_rif')
+      }, 200)
+    }
   }
 
   /**
@@ -249,7 +273,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
    * @param { React.MutableRefObject<ICreditNotesData[]> } currentRefNotes Variable que contiene las notas de credito | debito que aun no se han mutado
    * @param { boolean } isCredit Variable para saber si las operacion matematicas son del tipo de credito o debito
    * @param { number } currentBase Valor de la base de la factura actualmente
-   * * @param { number } currentBase Valor de la base excenta de la factura actualmente
+   * @param { number } currentBase Valor de la base excenta de la factura actualmente
    * @memberof setCurrentBaseByNotes
    */
 
@@ -421,7 +445,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       base: number,
       excemptBase: number,
       creditNotes: ICreditNotesForm[],
-      debitNotes: ICreditNotesForm[]
+      debitNotes: ICreditNotesForm[],
+      alicuota: number
     ) => {
       const baseIgtf = parseNumber(getValues('igtf_base'))
 
@@ -433,11 +458,11 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       )
 
       const amountCalculates = calculateTotalInvoices({
-        alicuouta: 16,
+        alicuouta: alicuota,
         base: amountWithNotesCalculated.currentBase,
         excempt_base: amountWithNotesCalculated.excemptAmount,
         igtf_base: baseIgtf,
-        igtf_percentage: 3,
+        igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
       })
       setValue('tax_iva', amountCalculates.totalIva)
       setValue('total', amountCalculates.total)
@@ -464,7 +489,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         const islrTaxParsed: IValuesISLR = JSON.parse(isExistIslrTax)
         const result = calculateIslrAmount(
           islrTaxParsed,
-          16,
+          alicuota,
           amountCalculates.total
         )
         setValue('islr_base_percentage', result.islrBase)
@@ -530,6 +555,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           setValue('address_provider', dataToEdit.address_provider)
           setValue('phone_provider', dataToEdit.phone_provider)
           setValue('is_special_provider', dataToEdit.is_special_provider)
+          setValue('islr_base_percentage', dataToEdit.islr_base_percentage)
+          setValue('islr_is_accumulated', dataToEdit.islr_is_accumulated)
+          setValue('islr_payment_concept', dataToEdit.islr_payment_concept)
+          setValue('islr_sustrahend_amount', dataToEdit.islr_sustrahend_amount)
+          setValue('islr_tax_percentage', dataToEdit.islr_tax_percentage)
+          setValue('islr_total', dataToEdit.islr_total)
+          setValue('islr_type_payment', dataToEdit.islr_type_payment)
 
           if (Number(dataToEdit.is_special_provider) === 1) {
             setTimeout(() => {
@@ -552,6 +584,18 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           setCreditNotes(creditNotes)
           setDebitNotes(debitNotes)
           setReadonlyProviderFields(true)
+
+          if (dataToEdit.islr_payment_concept) {
+            const concepts = getTypeIslrConcept(dataToEdit.islr_type_payment)
+            const concept = concepts.find(
+              (concept1) => concept1.title === dataToEdit.islr_payment_concept
+            )
+            if (concept)
+              localStorage.setItem(
+                import.meta.env.VITE_ISLR_LOCALSTORAGE,
+                JSON.stringify(concept)
+              )
+          }
 
           currentCreditNotes.current = creditNotes
           currentDebitNotes.current = debitNotes
@@ -697,11 +741,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     const delayDebounceFn = setTimeout(() => {
       const formatBase = watchBase ? Number(watchBase) : 0
       const formatExcemptBase = watchBaseExcempt ? Number(watchBaseExcempt) : 0
+      const formatAlicuota = watchAlicuota ? Number(watchAlicuota) : 0
       calculateTotalWithIva(
         formatBase,
         Number(formatExcemptBase),
         creditNotes,
-        debitNotes
+        debitNotes,
+        formatAlicuota
       )
     }, 500)
 
@@ -712,6 +758,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     calculateTotalWithIva,
     debitNotes,
     creditNotes,
+    watchAlicuota,
   ])
 
   /**
@@ -720,10 +767,16 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
    * @returns { IFormPurchaseBook }
    * @memberof onSubmit
    */
-  const parseOnSubmitData = (data: IFormPurchaseBook) => {
+  const parseOnSubmitData = (
+    data: IFormPurchaseBook
+  ): IFormPurchaseBook & {
+    igtf_percentage: number
+    creditNote: ICreditNotesForm[]
+    debitNote: ICreditNotesForm[]
+  } => {
     return {
       ...data,
-      alicuota: data.alicuota ? Number(data.alicuota) : 16,
+      alicuota: Number(data.alicuota),
       base: Number(data.base),
       excempt_amount: Number(data.excempt_amount ?? 0),
       tax_iva: Number(data.tax_iva),
@@ -734,17 +787,40 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       iva_retained_percentage: Number(data.iva_retained_percentage),
       isRegisteredProvider: readonlyProviderFields,
       is_special_provider: Number(data.is_special_provider),
-      igtf_percentage: 3,
+      islr_base_percentage: Number(data.islr_base_percentage),
+      islr_sustrahend_amount: Number(data.islr_sustrahend_amount),
+      islr_tax_percentage: Number(data.islr_tax_percentage),
+      islr_total: Number(data.islr_total),
+      islr_is_accumulated: Number(data.islr_is_accumulated),
+      igtf_percentage: Number(import.meta.env.VITE_IGTF_PERCENTAGE),
       creditNote: creditNotes,
       debitNote: debitNotes,
     }
   }
+
+  /**
+   * Funcion para validar que todos los campos del islr esten completados
+   */
+  const validateIslrFieldsSubmit = (data: IFormPurchaseBook) => {
+    let validate = true
+    if (data.islr_type_payment && !data.islr_payment_concept) {
+      validate = false
+    }
+
+    return validate
+  }
+
   /**
    * Funcion que maneja el evento submit del formulario de compras
    * @param { IFormPurchaseBook } data
    */
   const onSubmit: SubmitHandler<IFormPurchaseBook> = async (data) => {
     try {
+      if (!validateIslrFieldsSubmit(data)) {
+        displayToastErrorMessages('Debe completar el concepto de pago del islr')
+        return
+      }
+
       data = parseOnSubmitData(data)
       const isUpdate = !!(editPurchase.id && editPurchase.id > 0)
       let word = 'guardada'
@@ -753,6 +829,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         word = 'modificada'
         await buySellBookRoutes.updatePurchase(Number(editPurchase.id), data)
       } else {
+        console.log('aqui')
         await buySellBookRoutes.storePurchase(data)
       }
 
@@ -788,7 +865,11 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
    */
   const setActiveControlHandler = (value: AccordionEventKey) => {
     if (!value) return
-    shouldExecuteUseEffectBase.current = false
+    if (value !== '1') {
+      shouldExecuteUseEffectBase.current = false
+    } else {
+      shouldExecuteUseEffectBase.current = true
+    }
     setActiveKey(value.toString())
   }
 
@@ -822,7 +903,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             voucher: creditNote.voucher,
             igtf_total: creditNote.igtf_total,
             igtf_base: creditNote.igtf_base,
-            igtf_percentage: 3,
+            igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
             type_transaction: creditNote.type_transaction,
           },
         ])
@@ -886,14 +967,15 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         return
       }
       const excempt_base = parseNumber(getValues('excempt_amount'))
+      const alicuota = parseNumber(getValues('alicuota'))
       const base = parseNumber(getValues('base'))
 
       const amountCalculates = calculateTotalInvoices({
-        alicuouta: 16,
+        alicuouta: alicuota,
         base,
         excempt_base: excempt_base ?? 0,
         igtf_base: value,
-        igtf_percentage: 3,
+        igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
       })
       setValue('igtf_total', amountCalculates.igtfTotal)
       setValue('total', amountCalculates.total)
@@ -934,11 +1016,11 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           parseNumber(getValues('alicuota')),
           parseNumber(getValues('total'))
         )
-
         setValue('islr_base_percentage', result.islrBase)
         setValue('islr_sustrahend_amount', result.islrSustrahend)
         setValue('islr_tax_percentage', result.islrPercentage)
         setValue('islr_total', result.islrTotal)
+        setValue('islr_payment_concept', value.title)
         localStorage.setItem(
           import.meta.env.VITE_ISLR_LOCALSTORAGE,
           JSON.stringify(value)
@@ -972,6 +1054,12 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             watchBaseIgtf={watchBaseIgtf}
             changeConceptPaymentIslrHandler={changeConceptPaymentIslrHandler}
             changeTypePaymentIslrHandler={changeTypePaymentIslrHandler}
+            alicuotas={currentAlicuotas}
+            editISlR={{
+              idEdit: editPurchase.id,
+              islr_type_payment: editPurchase.islr_type_payment,
+              islr_concept: editPurchase.islr_payment_concept,
+            }}
           />
         </Tab>
         <Tab eventKey={'nota_debito'} title="Nota Debito">
@@ -984,6 +1072,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             lastMonthRecords={lastMonthRecords}
             isPurchase
             itsJustCurrently
+            alicuotas={currentAlicuotas}
           />
         </Tab>
         <Tab eventKey={'nota_credito'} title="Nota Credito">
@@ -996,6 +1085,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             lastMonthRecords={lastMonthRecords}
             isPurchase
             itsJustCurrently
+            alicuotas={currentAlicuotas}
           />
         </Tab>
       </CustomTabs>
