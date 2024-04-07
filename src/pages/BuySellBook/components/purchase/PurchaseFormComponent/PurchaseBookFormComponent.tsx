@@ -122,6 +122,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   const watchAlicuota = watch('alicuota')
   const watchBaseExcempt = watch('excempt_amount')
   const watchBaseIgtf = watch('igtf_base')
+  const watchTypePaymentIslr = watch('islr_type_payment')
 
   const cleanForm = () => {
     reset({
@@ -152,6 +153,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       islr_tax_percentage: 0,
       islr_total: 0,
       islr_type_payment: '',
+      islr_voucher: '',
       id: 0,
     })
     unableTriggerEffects()
@@ -803,7 +805,10 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
    */
   const validateIslrFieldsSubmit = (data: IFormPurchaseBook) => {
     let validate = true
-    if (data.islr_type_payment && !data.islr_payment_concept) {
+    if (
+      data.islr_type_payment &&
+      (!data.islr_payment_concept || !data.islr_voucher)
+    ) {
       validate = false
     }
 
@@ -905,6 +910,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             igtf_base: creditNote.igtf_base,
             igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
             type_transaction: creditNote.type_transaction,
+            invoice_date: creditNote.invoice_date,
           },
         ])
       } else {
@@ -1060,6 +1066,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
               islr_type_payment: editPurchase.islr_type_payment,
               islr_concept: editPurchase.islr_payment_concept,
             }}
+            watchTypePaymentIslr={watchTypePaymentIslr}
           />
         </Tab>
         <Tab eventKey={'nota_debito'} title="Nota Debito">

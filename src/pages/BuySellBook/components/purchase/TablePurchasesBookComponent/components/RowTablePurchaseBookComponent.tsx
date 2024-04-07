@@ -2,14 +2,12 @@ import React, { useEffect, useState } from 'react'
 import RenderExpansibleBottonPurchaseBook from '../../PurchaseBookComponent/component/RenderExpansibleBottonTable'
 import { ITablePurchaseBookRowComponent } from '../types/TablePurchaseBookComponent.dto'
 import { getValueDateToDisplay } from '@main/utils/time'
-import { RenderTooltip } from '@main/utils/tooltip'
-import CustomButton from '@main/components/Buttons/Button'
-import { PencilFill, XCircle } from 'react-bootstrap-icons'
 import { RowExpansiblePurchaseBookComponent } from '../../PurchaseBookComponent/component/RowExpansiblePurchaseBookComponent'
 import { ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import { CommonTypeTransactionsEnum } from '@main/utils/commonTypeTransactionsContaduria'
+import { Dropdown, DropdownButton } from 'react-bootstrap'
 
 const RowTablePurchaseBookComponent: React.FC<
   ITablePurchaseBookRowComponent
@@ -19,14 +17,24 @@ const RowTablePurchaseBookComponent: React.FC<
   purchase,
   index,
   changeByPagination,
+  downloadVoucherRetainedPdf,
 }) => {
   const [notes, setNotes] = useState<ICreditNotesForm[]>([])
   const [expandedRows, setExpandedRows] = useState<number[]>([])
 
+  /**
+   * useEffect para cerrar las celdas expandidas cuando la paginacion cambie
+   */
   useEffect(() => {
     setExpandedRows([])
   }, [changeByPagination])
 
+  /**
+   * funcion para expandir u ocultar las celdas de la tabla
+   * @param { number } index
+   * @param { number } idInvoice
+   * @returns { Promise<void> }
+   */
   const toggleRow = async (index: number, idInvoice: number) => {
     const isRowExpanded = expandedRows.includes(index)
     const newExpandedRows = isRowExpanded
@@ -50,6 +58,11 @@ const RowTablePurchaseBookComponent: React.FC<
     }
   }
 
+  /**
+   * Funcion para dar formato al renderizado de datos en las celdas de las notas en la tabla
+   * @param { string | number } field
+   * @returns { JSX.Element }
+   */
   const renderNoteFields = (field: string | number) => {
     return (
       <div>
@@ -92,36 +105,52 @@ const RowTablePurchaseBookComponent: React.FC<
         </td>
         <td>{purchase.total}</td>
         <td className="">
-          <RenderTooltip
-            position="top"
-            message="Editar"
-            trigger={['hover', 'focus']}
+          <DropdownButton
+            id="dropdown-basic-button"
+            className="dropdownActionButton"
+            title="Acciones"
           >
-            <CustomButton
-              type="button"
-              color="secondary"
-              text={<PencilFill />}
-              onClick={() => editPurchase(purchase)}
-            />
-          </RenderTooltip>
-          <RenderTooltip
-            position="top"
-            message="Eliminar"
-            trigger={['hover', 'focus']}
-          >
-            <CustomButton
-              type="button"
-              color="red"
-              className="actionButtonsTable"
-              text={<XCircle />}
+            <Dropdown.Item onClick={() => editPurchase(purchase)}>
+              Editar
+            </Dropdown.Item>
+            <Dropdown.Item
               onClick={() =>
                 deletePurchaseHandler({
                   id: purchase.id,
                   nroInvoice: purchase.nro_invoice,
                 })
               }
-            />
-          </RenderTooltip>
+            >
+              Eliminar
+            </Dropdown.Item>
+            {purchase.voucher && (
+              <Dropdown.Item
+                onClick={() =>
+                  downloadVoucherRetainedPdf(
+                    purchase.id,
+                    purchase.nro_invoice,
+                    true
+                  )
+                }
+              >
+                Retencion de IVA
+              </Dropdown.Item>
+            )}
+
+            {purchase.islr_voucher && (
+              <Dropdown.Item
+                onClick={() =>
+                  downloadVoucherRetainedPdf(
+                    purchase.id,
+                    purchase.nro_invoice,
+                    false
+                  )
+                }
+              >
+                Retencion de ISLR
+              </Dropdown.Item>
+            )}
+          </DropdownButton>
         </td>
       </tr>
       <RowExpansiblePurchaseBookComponent

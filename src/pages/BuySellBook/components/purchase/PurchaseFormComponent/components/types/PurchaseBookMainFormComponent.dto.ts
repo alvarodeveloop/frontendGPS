@@ -22,4 +22,5 @@ export interface PurchaseBookMainFormComponentDto<T extends FieldValues> {
     islr_type_payment: string
     islr_concept: string
   }
+  watchTypePaymentIslr: string
 }

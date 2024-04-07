@@ -36,6 +36,7 @@ const initialEditPurchaseRecord: IFormPurchaseBook = {
   islr_total: 0,
   islr_type_payment: '',
   voucher: '',
+  islr_voucher: '',
 }
 
 const initialCustomFiltersPurchaseBook: ICustomFiltersPurchaseBook = {

@@ -32,6 +32,7 @@ const PurchaseBookMainFormComponent: React.FC<
   changeTypePaymentIslrHandler,
   alicuotas,
   editISlR,
+  watchTypePaymentIslr,
 }) => {
   const [islrConcepts, setIslrConcepts] = useState<IValuesISLR[]>([])
   const [defaultSearch, setDefaultSearch] = useState<string>('')
@@ -423,6 +424,18 @@ const PurchaseBookMainFormComponent: React.FC<
                   value: concept.title,
                 }))}
                 setValuesSelectPickerHandler={islrConceptSelectHandler}
+              />
+            </Col>
+          </Row>
+          <Row>
+            <Col xs={10} sm={6}>
+              <Input
+                label="Nro Comprobante ISLR"
+                name="islr_voucher"
+                type="text"
+                errors={errors}
+                register={register}
+                required={watchTypePaymentIslr === '' ? false : true}
               />
             </Col>
           </Row>

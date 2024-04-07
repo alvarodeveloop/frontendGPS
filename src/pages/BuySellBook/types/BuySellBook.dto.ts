@@ -43,6 +43,7 @@ export interface IPurchaseOperationsResult {
   islr_tax_percentage: number
   islr_total: number
   islr_type_payment: string
+  islr_voucher: string
 }
 
 export interface ISaleOperationsResult {

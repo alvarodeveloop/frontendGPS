@@ -102,4 +102,16 @@ export default {
       isPurchase,
     })
   },
+
+  downloadRetainedIvaPdf: (idInvoice: number) => {
+    return AxiosInstance.get<Buffer>(
+      `buySellBook/getIvaRetainedPDF/${idInvoice}`
+    )
+  },
+
+  downloadRetainedIslrPdf: (idInvoice: number) => {
+    return AxiosInstance.get<Buffer>(
+      `buySellBook/getIslrRetainedPDF/${idInvoice}`
+    )
+  },
 }

@@ -40,6 +40,8 @@ import { EyeFill } from 'react-bootstrap-icons'
 import ModalNotesMobile from '../ModalNotesMobile/ModalNotesMobile'
 import { ValidationConfig } from '@main/utils/validateConfigurationsSettled'
 import { useNavigate } from 'react-router-dom'
+import { AxiosError } from 'axios'
+import { IErrorAxios } from '@main/common/errorAxios.dto'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -195,6 +197,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
             islr_total: purchaseEdit.islr_total,
             islr_type_payment: purchaseEdit.islr_type_payment,
             id: purchaseEdit.id,
+            islr_voucher: purchaseEdit.islr_voucher,
           },
         },
       })
@@ -222,6 +225,40 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         },
       },
     })
+  }
+
+  /**
+   * Funcion para descargar los comprobantes de rentencion de iva o islr
+   * @param { number } id
+   * @param { string } nroInvoice
+   * @param { boolean } isIva
+   * @returns { Promise<void> }
+   */
+  const downloadVoucherRetainedPdf = async (
+    id: number,
+    nroInvoice: string,
+    isIva: boolean
+  ) => {
+    try {
+      const getFunction = isIva
+        ? buySellBookRoutes.downloadRetainedIvaPdf
+        : buySellBookRoutes.downloadRetainedIslrPdf
+      const pdfBuffer = await getFunction(id)
+
+      const namePdf = isIva
+        ? 'iva_retencion_factura_'
+        : 'islr_retencion_factura_'
+
+      const linkSource = `data:application/pdf;base64,${pdfBuffer.data}`
+      const downloadLink = document.createElement('a')
+      const fileName = `${namePdf}${nroInvoice}.pdf`
+      downloadLink.href = linkSource
+      downloadLink.download = fileName
+      downloadLink.click()
+      downloadLink.remove()
+    } catch (error) {
+      displayToastErrorMessages(error as AxiosError<IErrorAxios>)
+    }
   }
 
   return (
@@ -301,6 +338,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
           deletePurchaseHandler={deletePurchaseHandler}
           changeByPagination={changeByPagination}
           handleChangePagination={handleChangePagination}
+          downloadVoucherRetainedPdf={downloadVoucherRetainedPdf}
         />
       ) : (
         <TableNotesPurchaseBook customFilters={state.customFilters} />

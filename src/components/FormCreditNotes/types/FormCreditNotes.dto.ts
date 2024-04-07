@@ -11,6 +11,7 @@ export interface ICreditNotesData {
 }
 
 export interface ICreditNotesForm {
+  invoice_date: string
   credit_note: string
   id_invoice_affected: string
   typeInvoice: number

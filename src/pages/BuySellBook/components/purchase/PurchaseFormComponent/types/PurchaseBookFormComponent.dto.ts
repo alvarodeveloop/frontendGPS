@@ -32,6 +32,7 @@ export interface IFormPurchaseBook {
   islr_sustrahend_amount: number
   islr_is_accumulated: number
   islr_total: number
+  islr_voucher: string
 }
 
 export interface IPurchaseBookFormComponet {

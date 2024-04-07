@@ -26,6 +26,7 @@ import IgtfFieldsCreditNotes from './components/IgtfFieldsCreditNotes'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
 import TableCreditNotes from './components/TableCreditNotes'
 import { ISelectOptions } from '../SelectInput/css/types/SelectInput.dto'
+import { getCurrentDate, getValueDateToForms } from '@main/utils/time'
 
 const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   creditNotes,
@@ -51,6 +52,10 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     null
   )
   const [expandedRows, setExpandedRows] = useState<number[]>([])
+
+  const currentDate = useMemo(() => {
+    return getCurrentDate()
+  }, [])
 
   const {
     register,
@@ -115,6 +120,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       total: 0,
       voucher: '',
       alicuota: alicuotas[0].alicuota,
+      invoice_date: '',
     })
   }
 
@@ -206,6 +212,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     const percentage_retained_iva = Number(getValues('percentage_retained_iva'))
     const total = Number(getValues('total'))
     const type_transaction = getValues('type_transaction')
+    const invoice_date = getValues('invoice_date')
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     setIndexCreditNote(undefined)
 
@@ -230,6 +237,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         percentage_retained_iva,
         total,
         type_transaction,
+        invoice_date,
       },
       isEdit,
       indexCreditNote
@@ -260,6 +268,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       setValue('igtf_total', data.igtf_total)
       setValue('igtf_percentage', data.igtf_percentage)
       setValue('type_transaction', data.type_transaction)
+      setValue('invoice_date', data.invoice_date)
       setIndexCreditNote(index)
       setFocus('credit_note')
     },
@@ -330,6 +339,19 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
 
   return (
     <>
+      <Row className="justify-content-center">
+        <Col xs={12} md={6} lg={6}>
+          <Input
+            errors={errors}
+            label="Fecha Factura"
+            name="invoice_date"
+            required
+            register={register}
+            type="date"
+            max={getValueDateToForms(currentDate)}
+          />
+        </Col>
+      </Row>
       <Row className="justify-content-center">
         <Col xs={12} sm={6}>
           <Input
