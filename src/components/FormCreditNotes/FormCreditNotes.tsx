@@ -121,6 +121,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       voucher: '',
       alicuota: alicuotas[0].alicuota,
       invoice_date: '',
+      nro_control: '',
     })
   }
 
@@ -213,6 +214,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     const total = Number(getValues('total'))
     const type_transaction = getValues('type_transaction')
     const invoice_date = getValues('invoice_date')
+    const nro_control = getValues('nro_control')
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     setIndexCreditNote(undefined)
 
@@ -238,6 +240,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         total,
         type_transaction,
         invoice_date,
+        nro_control,
       },
       isEdit,
       indexCreditNote
@@ -269,6 +272,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       setValue('igtf_percentage', data.igtf_percentage)
       setValue('type_transaction', data.type_transaction)
       setValue('invoice_date', data.invoice_date)
+      setValue('nro_control', data.nro_control)
       setIndexCreditNote(index)
       setFocus('credit_note')
     },
@@ -351,13 +355,23 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
             max={getValueDateToForms(currentDate)}
           />
         </Col>
-      </Row>
-      <Row className="justify-content-center">
         <Col xs={12} sm={6}>
           <Input
             errors={errors}
             label={typeInvoice === 1 ? 'Nota de debito' : 'Nota de Credito'}
             name="credit_note"
+            required
+            register={register}
+            type="text"
+          />
+        </Col>
+      </Row>
+      <Row className="justify-content-center">
+        <Col xs={12} sm={6}>
+          <Input
+            errors={errors}
+            label="Nro Control"
+            name="nro_control"
             required
             register={register}
             type="text"

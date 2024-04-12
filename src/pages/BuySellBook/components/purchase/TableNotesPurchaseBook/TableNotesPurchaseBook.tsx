@@ -11,6 +11,9 @@ import { RowExpansiblePurchaseBookComponent } from '../PurchaseBookComponent/com
 import { CommonTypeTransactionsEnum } from '@main/utils/commonTypeTransactionsContaduria'
 import { ITableNotesPurchaseBook } from './types/TableNotesPurchaseBook.dto'
 import { ICustomFiltersPurchaseBook } from '@main/pages/BuySellBook/types/BuySellBook.dto'
+import { RenderTooltip } from '@main/utils/tooltip'
+import CustomButton from '@main/components/Buttons/Button'
+import { CloudDownloadFill } from 'react-bootstrap-icons'
 
 const theadTable = [
   '#',
@@ -21,10 +24,12 @@ const theadTable = [
   'Total',
   'Factura',
   'Tipo',
+  '',
 ]
 
 const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
   customFilters,
+  downloadVoucherRetainedPdfByNote,
 }) => {
   const [notes, setNotes] = useState<ICreditNotesDisplay[]>([])
   const [expandedRows, setExpandedRows] = useState<number[]>([])
@@ -94,6 +99,27 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
                 <td>
                   <span>{note.typeInvoice === 0 ? 'Credito' : 'Debito'}</span>
                 </td>
+                <td>
+                  {note.retained_iva && note.retained_iva > 0 && (
+                    <RenderTooltip
+                      position="top"
+                      message="Descargar Retencion Iva"
+                      trigger={['hover', 'focus']}
+                    >
+                      <CustomButton
+                        type="button"
+                        color="red"
+                        text={<CloudDownloadFill />}
+                        onClick={() =>
+                          downloadVoucherRetainedPdfByNote(
+                            note.id,
+                            note.credit_note
+                          )
+                        }
+                      />
+                    </RenderTooltip>
+                  )}
+                </td>
               </tr>
               <RowExpansiblePurchaseBookComponent
                 expanded={expandedRows.includes(index)}
@@ -119,7 +145,7 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
                 <td className="trExpansibleStyle">
                   <b>{note.type_transaction}</b>
                 </td>
-                <td colSpan={2} className="trExpansibleStyle"></td>
+                <td colSpan={3} className="trExpansibleStyle"></td>
               </RowExpansiblePurchaseBookComponent>
             </React.Fragment>
           ))}

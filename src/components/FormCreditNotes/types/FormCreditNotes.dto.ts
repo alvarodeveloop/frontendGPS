@@ -13,6 +13,7 @@ export interface ICreditNotesData {
 export interface ICreditNotesForm {
   invoice_date: string
   credit_note: string
+  nro_control: string
   id_invoice_affected: string
   typeInvoice: number
   base: number
@@ -31,6 +32,7 @@ export interface ICreditNotesForm {
 
 export interface ICreditNotesDisplay extends ICreditNotesForm {
   nro_invoice: string
+  id: number
 }
 
 export interface IFormCreditNotesComponent {

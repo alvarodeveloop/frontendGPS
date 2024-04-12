@@ -73,10 +73,11 @@ export const parseNumber = (number: string | number | undefined | null) => {
 export const calculateIslrAmount = (
   value: IValuesISLR,
   alicuota: number,
-  totalInvoice: number
+  totalInvoice: number,
+  base: number
 ): IIslrAmountCalculate => {
   if (value.is_accumulated) {
-    return calculateIslrAccumulated(value, alicuota, totalInvoice)
+    return calculateIslrAccumulated(value, base, totalInvoice)
   } else {
     return calculateIslrNoAccumulated(value, alicuota, totalInvoice)
   }
@@ -84,14 +85,11 @@ export const calculateIslrAmount = (
 
 const calculateIslrNoAccumulated = (
   value: IValuesISLR,
-  alicuota: number,
+  base: number,
   totalInvoice: number
 ) => {
-  const islrBase = formatNumbersWithDecimas(totalInvoice / (alicuota / 100 + 1))
-  const islrBaseFinal = formatNumbersWithDecimas((islrBase * value.base) / 100)
-  let islrValue = formatNumbersWithDecimas(
-    (islrBaseFinal * value.percentage) / 100
-  )
+  const islrBase = formatNumbersWithDecimas((base * value.base) / 100)
+  let islrValue = formatNumbersWithDecimas((islrBase * value.percentage) / 100)
   let islrSustrahend = 0
   if (
     value.paymentGreaterThan &&

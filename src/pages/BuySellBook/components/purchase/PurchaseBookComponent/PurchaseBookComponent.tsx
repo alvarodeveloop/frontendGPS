@@ -261,6 +261,33 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     }
   }
 
+  /**
+   * Funcion para descargar el comprobante de rentencion de iva de una nota
+   *  @param { number } id
+   * @param { string } creditNote
+   * @returns { Promise<void> }
+   */
+  const downloadVoucherRetainedPdfByNote = async (
+    id: number,
+    creditNote: string
+  ) => {
+    try {
+      const pdfBuffer = await buySellBookRoutes.downloadRetainedIvaPdfByNote(id)
+
+      const namePdf = 'iva_retencion_nota_'
+
+      const linkSource = `data:application/pdf;base64,${pdfBuffer.data}`
+      const downloadLink = document.createElement('a')
+      const fileName = `${namePdf}${creditNote}.pdf`
+      downloadLink.href = linkSource
+      downloadLink.download = fileName
+      downloadLink.click()
+      downloadLink.remove()
+    } catch (error) {
+      displayToastErrorMessages(error as AxiosError<IErrorAxios>)
+    }
+  }
+
   return (
     <>
       {state.isLoading && <LoadingComponent />}
@@ -341,7 +368,10 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
           downloadVoucherRetainedPdf={downloadVoucherRetainedPdf}
         />
       ) : (
-        <TableNotesPurchaseBook customFilters={state.customFilters} />
+        <TableNotesPurchaseBook
+          customFilters={state.customFilters}
+          downloadVoucherRetainedPdfByNote={downloadVoucherRetainedPdfByNote}
+        />
       )}
       <PurchaseAccordionMobileBookComponent
         editPurchase={editPurchase}

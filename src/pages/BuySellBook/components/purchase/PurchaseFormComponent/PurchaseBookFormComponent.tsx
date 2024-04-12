@@ -492,7 +492,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         const result = calculateIslrAmount(
           islrTaxParsed,
           alicuota,
-          amountCalculates.total
+          amountCalculates.total,
+          amountWithNotesCalculated.currentBase
         )
         setValue('islr_base_percentage', result.islrBase)
         setValue('islr_sustrahend_amount', result.islrSustrahend)
@@ -911,6 +912,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
             type_transaction: creditNote.type_transaction,
             invoice_date: creditNote.invoice_date,
+            nro_control: creditNote.nro_control,
           },
         ])
       } else {
@@ -1020,7 +1022,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         const result = calculateIslrAmount(
           value,
           parseNumber(getValues('alicuota')),
-          parseNumber(getValues('total'))
+          parseNumber(getValues('total')),
+          parseNumber(getValues('base'))
         )
         setValue('islr_base_percentage', result.islrBase)
         setValue('islr_sustrahend_amount', result.islrSustrahend)

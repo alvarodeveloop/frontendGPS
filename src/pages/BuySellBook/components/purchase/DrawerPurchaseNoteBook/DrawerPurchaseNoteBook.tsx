@@ -86,6 +86,7 @@ const DrawerPurchaseNoteBook: React.FC<
             igtf_percentage: 3,
             type_transaction: creditNote.type_transaction,
             invoice_date: creditNote.invoice_date,
+            nro_control: creditNote.nro_control,
           },
         ])
       } else {
