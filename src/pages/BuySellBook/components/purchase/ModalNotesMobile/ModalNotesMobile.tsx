@@ -98,7 +98,7 @@ const ModalNotesMobile: React.FC<IModalNotesMobile> = ({
                         {note.igtf_total}
                       </Col>
                     </Row>
-                    {note.retained_iva && note.retained_iva > 0 && (
+                    {note.retained_iva > 0 && (
                       <RenderTooltip
                         position="top"
                         message="Descargar Retencion Iva"
