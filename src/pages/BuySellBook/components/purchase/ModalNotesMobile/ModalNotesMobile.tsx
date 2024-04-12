@@ -2,17 +2,20 @@ import CustomButton from '@main/components/Buttons/Button'
 import React, { useCallback, useEffect, useState } from 'react'
 import { Accordion, Col, Modal, Row } from 'react-bootstrap'
 import { IModalNotesMobile } from './types/ModalNotes.dto'
-import { ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
+import { ICreditNotesDisplay } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
+import { RenderTooltip } from '@main/utils/tooltip'
+import { CloudDownloadFill } from 'react-bootstrap-icons'
 
 const ModalNotesMobile: React.FC<IModalNotesMobile> = ({
   modalNotes,
   onCloseModal,
+  downloadVoucherRetainedPdfByNote,
 }) => {
-  const [notas, setNotas] = useState<ICreditNotesForm[]>([])
+  const [notas, setNotas] = useState<ICreditNotesDisplay[]>([])
 
   const fetchNotas = useCallback(async (idInvoice: number) => {
     try {
@@ -95,6 +98,25 @@ const ModalNotesMobile: React.FC<IModalNotesMobile> = ({
                         {note.igtf_total}
                       </Col>
                     </Row>
+                    {note.retained_iva && note.retained_iva > 0 && (
+                      <RenderTooltip
+                        position="top"
+                        message="Descargar Retencion Iva"
+                        trigger={['hover', 'focus']}
+                      >
+                        <CustomButton
+                          type="button"
+                          color="red"
+                          text={<CloudDownloadFill />}
+                          onClick={() =>
+                            downloadVoucherRetainedPdfByNote(
+                              note.id,
+                              note.credit_note
+                            )
+                          }
+                        />
+                      </RenderTooltip>
+                    )}
                   </Accordion.Body>
                 </Accordion.Item>
               ))}

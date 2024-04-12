@@ -91,7 +91,7 @@ export default {
   },
 
   fetchNotesByInvoice: (idInvoice: number) => {
-    return AxiosInstance.get<ICreditNotesForm[]>(
+    return AxiosInstance.get<ICreditNotesDisplay[]>(
       `buySellBook/getNotesByInvoice/${idInvoice}`
     )
   },

@@ -383,6 +383,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
       <ModalNotesMobile
         modalNotes={state.modalNotes}
         onCloseModal={displayModallNotesHandler}
+        downloadVoucherRetainedPdfByNote={downloadVoucherRetainedPdfByNote}
       />
 
       <ModalDelete
