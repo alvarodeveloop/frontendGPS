@@ -33,10 +33,15 @@ const PurchaseBookMainFormComponent: React.FC<
   alicuotas,
   editISlR,
   watchTypePaymentIslr,
+  isPurchase,
+  watchPercentageRetainedIva,
 }) => {
   const [islrConcepts, setIslrConcepts] = useState<IValuesISLR[]>([])
   const [defaultSearch, setDefaultSearch] = useState<string>('')
 
+  /**
+   * useEffect para cargar los datos del islr cuando se esta editando una factura
+   */
   useEffect(() => {
     if (editISlR.idEdit && editISlR.idEdit > 0) {
       const concepts = getTypeIslrConcept(editISlR.islr_type_payment)
@@ -45,12 +50,19 @@ const PurchaseBookMainFormComponent: React.FC<
     }
   }, [editISlR])
 
+  /**
+   * Funcion para calcular el iva retenido luego de haber seleccionado la alicuota de retencion
+   * @returns { void }
+   */
   const ivaRetainedSelectHandler = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value
     const parseValue: number = value ? +value : 0
     ivaRetainedHandler(parseValue)
   }
 
+  /**
+   * Use effect para disparar el calculo de los montos luego de haber cambiado el valor del igtf
+   */
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
       const amount = watchBaseIgtf ?? 0
@@ -60,6 +72,12 @@ const PurchaseBookMainFormComponent: React.FC<
     return () => clearTimeout(delayDebounceFn)
   }, [watchBaseIgtf, igtfAmountHandler])
 
+  /**
+   * Funcion para calcular el islr luego de haber seleccionado el tipo de concepto con el que se trabajara
+   * @param { string } _field
+   * @param { string | number } value
+   * @returns { void }
+   */
   const islrConceptSelectHandler = (_field: string, value: string | number) => {
     if (value.toString() === '0' || value.toString() === '') {
       changeConceptPaymentIslrHandler(undefined)
@@ -71,6 +89,10 @@ const PurchaseBookMainFormComponent: React.FC<
     }
   }
 
+  /**
+   * Funcion para crear el arreglo de alicuotas de la retencion de iva
+   * @returns { ISelectOptions[] }
+   */
   const selectAlicuotas: ISelectOptions[] = useMemo(() => {
     return alicuotas.map((alicuota) => ({
       value: alicuota.alicuota,
@@ -78,6 +100,10 @@ const PurchaseBookMainFormComponent: React.FC<
     }))
   }, [alicuotas])
 
+  /**
+   * Funcion para escoger los conceptos del islr cuando el tipo de pago del islr cambie
+   * @param { ChangeEvent<HTMLSelectElement> } event
+   */
   const typePaymentIsrlHandler = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value
     const concepts = getTypeIslrConcept(value)
@@ -86,6 +112,10 @@ const PurchaseBookMainFormComponent: React.FC<
     changeTypePaymentIslrHandler()
   }
 
+  /**
+   * Funcion para renderizar el campo que indica si el proveedor de la factura es ordinario o especial
+   * @returns { JSX.Element }
+   */
   const renderIsSpecialInput = () => {
     if (!readonlyProviderFields) {
       return (
@@ -129,6 +159,67 @@ const PurchaseBookMainFormComponent: React.FC<
         </Col>
       </Row>
     )
+  }
+
+  /**
+   * Funcion para renderizar los campos de retencion de iva
+   * @returns { JSX.Element }
+   */
+  const renderIvaRetainedFields = () => {
+    if ((isPurchase && +watchIsSpecial === 1) || !isPurchase) {
+      return (
+        <>
+          <Row>
+            <Col xs={10} sm={6}>
+              <SelectInput
+                errors={errors}
+                label="Porcentaje Retencion Iva"
+                name="iva_retained_percentage"
+                onChange={ivaRetainedSelectHandler}
+                options={[
+                  {
+                    title: '75%',
+                    value: 75,
+                  },
+                  {
+                    title: '100%',
+                    value: 100,
+                  },
+                ]}
+                register={register}
+              />
+            </Col>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Iva Retenido"
+                name="iva_retained_amount"
+                register={register}
+                type="number"
+                readonly
+                step="0.01"
+              />
+            </Col>
+          </Row>
+          {watchPercentageRetainedIva > 0 && (
+            <Row>
+              <Col xs={10} sm={6}>
+                <Input
+                  errors={errors}
+                  label="Comprobante de retención Iva"
+                  name="voucher"
+                  register={register}
+                  type="text"
+                  required
+                />
+              </Col>
+            </Row>
+          )}
+        </>
+      )
+    }
+
+    return <></>
   }
 
   return (
@@ -350,56 +441,7 @@ const PurchaseBookMainFormComponent: React.FC<
           Retenciones
         </Accordion.Header>
         <Accordion.Body className="accordionCompanyBody">
-          {+watchIsSpecial === 1 && (
-            <>
-              <Row>
-                <Col xs={10} sm={6}>
-                  <SelectInput
-                    errors={errors}
-                    label="Porcentaje Retencion Iva"
-                    name="iva_retained_percentage"
-                    onChange={ivaRetainedSelectHandler}
-                    options={[
-                      {
-                        title: '75%',
-                        value: 75,
-                      },
-                      {
-                        title: '100%',
-                        value: 100,
-                      },
-                    ]}
-                    register={register}
-                    required
-                  />
-                </Col>
-                <Col xs={10} sm={6}>
-                  <Input
-                    errors={errors}
-                    label="Iva Retenido"
-                    name="iva_retained_amount"
-                    register={register}
-                    type="number"
-                    readonly
-                    step="0.01"
-                    required
-                  />
-                </Col>
-              </Row>
-              <Row>
-                <Col xs={10} sm={6}>
-                  <Input
-                    errors={errors}
-                    label="Comprobante de retención Iva"
-                    name="voucher"
-                    register={register}
-                    type="text"
-                    required
-                  />
-                </Col>
-              </Row>
-            </>
-          )}
+          {renderIvaRetainedFields()}
           <Row>
             <Col xs={10} sm={6}>
               <SelectInput

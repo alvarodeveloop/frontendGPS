@@ -77,9 +77,9 @@ export const calculateIslrAmount = (
   base: number
 ): IIslrAmountCalculate => {
   if (value.is_accumulated) {
-    return calculateIslrAccumulated(value, base, totalInvoice)
+    return calculateIslrAccumulated(value, alicuota, totalInvoice)
   } else {
-    return calculateIslrNoAccumulated(value, alicuota, totalInvoice)
+    return calculateIslrNoAccumulated(value, base, totalInvoice)
   }
 }
 
@@ -98,7 +98,6 @@ const calculateIslrNoAccumulated = (
     islrValue = formatNumbersWithDecimas(islrValue - value.value_extra)
     islrSustrahend = value.value_extra
   }
-
   return {
     islrTotal: islrValue,
     islrSustrahend,

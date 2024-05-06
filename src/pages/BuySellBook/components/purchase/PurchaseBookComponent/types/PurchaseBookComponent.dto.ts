@@ -1,9 +1,11 @@
-import { IInitalReducerPurchaseBook } from "@main/pages/BuySellBook/types/BuySellBook.dto";
+import { IInitalReducerPurchaseBook } from '@main/pages/BuySellBook/types/BuySellBook.dto'
 
-export interface IPurchaseBookDesktopComponent{
-    idPeriod: number;
+export interface IPurchaseBookDesktopComponent {
+  idPeriod: number
+  isPurchase: boolean
 }
 
-export interface ITablePurchaseBookTotalComponent{
-    state: IInitalReducerPurchaseBook;
+export interface ITablePurchaseBookTotalComponent {
+  state: IInitalReducerPurchaseBook
+  isPurchase: boolean
 }

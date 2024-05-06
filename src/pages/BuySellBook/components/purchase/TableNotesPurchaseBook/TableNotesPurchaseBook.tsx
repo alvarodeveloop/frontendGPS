@@ -30,6 +30,7 @@ const theadTable = [
 const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
   customFilters,
   downloadVoucherRetainedPdfByNote,
+  isPurchase,
 }) => {
   const [notes, setNotes] = useState<ICreditNotesDisplay[]>([])
   const [expandedRows, setExpandedRows] = useState<number[]>([])
@@ -37,7 +38,11 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
   const fetchNotes = useCallback(
     async (customFilters: ICustomFiltersPurchaseBook) => {
       try {
-        const result = await buySellBookRoutes.fetchAllNotes(0, customFilters)
+        const typeNotes = isPurchase ? 0 : 1
+        const result = await buySellBookRoutes.fetchAllNotes(
+          typeNotes,
+          customFilters
+        )
         setNotes(result.data)
       } catch (error) {
         displayToastErrorMessages(error as AxiosError<IErrorAxios>)
@@ -69,6 +74,13 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
     <Row className="g-0 d-none d-lg-flex">
       <Col>
         <CustomTable theads={theadTable}>
+          {notes.length === 0 && (
+            <tr>
+              <td colSpan={theadTable.length} className="text-center">
+                Sin datos
+              </td>
+            </tr>
+          )}
           {notes.map((note, index: number) => (
             <React.Fragment
               key={`${note.credit_note}-${note.id_invoice_affected}`}
@@ -100,7 +112,7 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
                   <span>{note.typeInvoice === 0 ? 'Credito' : 'Debito'}</span>
                 </td>
                 <td>
-                  {note.retained_iva && note.retained_iva > 0 && (
+                  {!!note.retained_iva && note.retained_iva > 0 && (
                     <RenderTooltip
                       position="top"
                       message="Descargar Retencion Iva"

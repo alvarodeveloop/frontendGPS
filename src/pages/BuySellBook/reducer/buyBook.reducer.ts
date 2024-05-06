@@ -91,9 +91,9 @@ export const BookPurchaseReducer = (
       return {
         ...state,
         isLoading: true,
-        isOpenDrawePurchase: parsePayload.isOpenDrawePurchase ?? false,
+        isOpenDrawePurchase: parsePayload?.isOpenDrawePurchase ?? false,
         isOpenDrawerNotesPurchase:
-          parsePayload.isOpenDrawerNotesPurchase ?? false,
+          parsePayload?.isOpenDrawerNotesPurchase ?? false,
         shouldFetchPurchases: true,
         customFilters: {
           ...state.customFilters,

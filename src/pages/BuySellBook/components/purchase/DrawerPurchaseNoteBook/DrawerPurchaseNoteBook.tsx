@@ -16,7 +16,13 @@ import { IAlicuotas } from '@main/pages/Alicuota/models/Alicuota.dto'
 
 const DrawerPurchaseNoteBook: React.FC<
   Omit<IPurchaseBookFormComponet, 'editPurchase'>
-> = ({ toggleDrawer, isOpenDrawer, lastMonthRecords, dispatchPurchase }) => {
+> = ({
+  toggleDrawer,
+  isOpenDrawer,
+  lastMonthRecords,
+  dispatchPurchase,
+  isPurchase,
+}) => {
   const [tabs, setTabs] = useState<string>('nota_debito')
   const [keepOpenForm, setKeepFormOpen] = useState<number>(0)
   const [debitNotes, setDebitNotes] = useState<ICreditNotesForm[]>([])
@@ -135,7 +141,7 @@ const DrawerPurchaseNoteBook: React.FC<
         return
       }
       const notes = creditNotes.concat(debitNotes)
-      await buySellBookRoutes.storeNotes(notes, true)
+      await buySellBookRoutes.storeNotes(notes, isPurchase)
       clearForm()
       dispatchPurchase({
         type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,

@@ -100,6 +100,7 @@ const FormCreditNotesByInvoices: React.FC<
   const watchBaseExcenta = watch('base_excenta')
   const watchBaseIgtf = watch('igtf_base')
   const watchAlicuota = watch('alicuota')
+  const watchPercentageRetainedIva = watch('percentage_retained_iva')
 
   /**
    * Funcion para resetear el formulario de guardar o cancelar una edicion
@@ -384,6 +385,65 @@ const FormCreditNotesByInvoices: React.FC<
     }))
   }, [alicuotas])
 
+  const displayRetainedPercentageFields = () => {
+    if ((+isSpecial === 1 && isPurchase) || !isPurchase) {
+      return (
+        <>
+          <Row>
+            <Col xs={12} sm={6}>
+              <SelectInput
+                errors={errors}
+                label="Porcentaje Retencion"
+                name="percentage_retained_iva"
+                onChange={ivaRetainedHandler}
+                options={[
+                  {
+                    title: '75%',
+                    value: 75,
+                  },
+                  {
+                    title: '100%',
+                    value: 100,
+                  },
+                ]}
+                register={register}
+                required
+              />
+            </Col>
+            <Col xs={12} sm={6}>
+              <Input
+                errors={errors}
+                label="Iva Retenido"
+                name="retained_iva"
+                register={register}
+                type="number"
+                readonly
+                step="0.01"
+                required
+              />
+            </Col>
+          </Row>
+          {watchPercentageRetainedIva > 0 && (
+            <Row>
+              <Col xs={12} sm={6}>
+                <Input
+                  errors={errors}
+                  label="Comprobante de retención"
+                  name="voucher"
+                  register={register}
+                  type="text"
+                  required
+                />
+              </Col>
+            </Row>
+          )}
+        </>
+      )
+    }
+
+    return <></>
+  }
+
   return (
     <>
       <Row className="justify-content-center">
@@ -505,56 +565,7 @@ const FormCreditNotesByInvoices: React.FC<
           />
         </Col>
       </Row>
-      {+isSpecial === 1 && (
-        <>
-          <Row>
-            <Col xs={12} sm={6}>
-              <SelectInput
-                errors={errors}
-                label="Porcentaje Retencion"
-                name="percentage_retained_iva"
-                onChange={ivaRetainedHandler}
-                options={[
-                  {
-                    title: '75%',
-                    value: 75,
-                  },
-                  {
-                    title: '100%',
-                    value: 100,
-                  },
-                ]}
-                register={register}
-                required
-              />
-            </Col>
-            <Col xs={12} sm={6}>
-              <Input
-                errors={errors}
-                label="Iva Retenido"
-                name="retained_iva"
-                register={register}
-                type="number"
-                readonly
-                step="0.01"
-                required
-              />
-            </Col>
-          </Row>
-          <Row>
-            <Col xs={12} sm={6}>
-              <Input
-                errors={errors}
-                label="Comprobante de retención"
-                name="voucher"
-                register={register}
-                type="text"
-                required
-              />
-            </Col>
-          </Row>
-        </>
-      )}
+      {displayRetainedPercentageFields()}
       <IgtfFieldsCreditNotes
         errors={errors}
         igtfAmountHandler={igtfAmountHandler}

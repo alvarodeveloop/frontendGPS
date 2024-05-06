@@ -1,12 +1,10 @@
 import { IFormPurchaseBook } from '../components/purchase/PurchaseFormComponent/types/PurchaseBookFormComponent.dto'
-import { IFormSaleBook } from '../components/sale/SaleFormComponent/types/SaleBookFormComponent.dto'
 import { BUY_BOOK_ACTIONS } from '../reducer/buyBook.actions'
-import { SELL_BOOK_ACTIONS } from '../reducer/sellBook.actions'
 
 export type MainTabsBuySellBook = 'compras' | 'ventas'
 
 export interface GetPurchaseOperationsResult {
-  purchases: IPurchaseOperationsResult[]
+  results: IPurchaseOperationsResult[]
   total?: number
 }
 
@@ -106,27 +104,9 @@ export interface IInitalReducerPurchaseBook {
   modalNotes: IModalNotes
 }
 
-export interface IInitalReducerSaleBook {
-  sales: ISaleOperationsResult[]
-  isLoading: boolean
-  isOpenDrawerSale: boolean
-  shouldFetchSales: boolean
-  editSaleRecord: IFormSaleBook
-  customFilters: ICustomFiltersPurchaseBook
-  totalSales: number
-  graphicResults: ITotalSUmPurchaseBook
-  isOpenDrawerFilterSale: boolean
-  deleteRecord: IDeleteRecordPurchaseBook
-}
-
 export interface IPurchaseBookActionReducer {
   type: BUY_BOOK_ACTIONS
   payload?: Partial<IInitalReducerPurchaseBook>
-}
-
-export interface ISaleBookActionReducer {
-  type: SELL_BOOK_ACTIONS
-  payload?: Partial<IInitalReducerSaleBook>
 }
 
 export interface ILastMonthRecords {

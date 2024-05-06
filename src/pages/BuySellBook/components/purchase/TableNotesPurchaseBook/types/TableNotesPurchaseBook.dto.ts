@@ -6,4 +6,5 @@ export interface ITableNotesPurchaseBook {
     idInvoice: number,
     creditNote: string
   ) => void
+  isPurchase: boolean
 }

@@ -1,0 +1,35 @@
+@import '../../../../../assets/css/Colors.scss';
+
+.tdFlex {
+  > b {
+    margin-left: 5px;
+  }
+}
+
+.graphicDoughnutContainer {
+  text-align: center;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+}
+
+.divRif {
+  > span {
+    background-color: $amber-400;
+    color: white;
+    padding: 5px;
+    border-radius: 10px;
+  }
+}
+
+.seeNotesButtonText {
+  > #eyeIcon {
+    margin-left: 5px;
+  }
+}
+
+@media (max-width: 992px) {
+  .graphicDoughnutContainer {
+    height: 300px;
+  }
+}

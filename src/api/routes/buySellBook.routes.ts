@@ -1,13 +1,11 @@
 import {
   GetPurchaseOperationsResult,
-  GetSaleOperationsResult,
   ICustomFiltersPurchaseBook,
   ILastMonthRecords,
   ITotalSUmPurchaseBook,
 } from '@main/pages/BuySellBook/types/BuySellBook.dto'
 import AxiosInstance from '../axios.confg'
 import { buildQueryParams } from '@main/utils/buildQueryParams'
-import { IFormSaleBook } from '@main/pages/BuySellBook/components/sale/SaleFormComponent/types/SaleBookFormComponent.dto'
 import { IFormPurchaseBook } from '@main/pages/BuySellBook/components/purchase/PurchaseFormComponent/types/PurchaseBookFormComponent.dto'
 import {
   ICreditNotesDisplay,
@@ -48,15 +46,15 @@ export default {
       JSON.stringify(customFilters)
     )
     const buildParams = buildQueryParams(copyFilters)
-    return AxiosInstance.get<GetSaleOperationsResult>(
+    return AxiosInstance.get<GetPurchaseOperationsResult>(
       `buySellBook/getSales?${buildParams}`
     )
   },
-  storeSales: (body: IFormSaleBook) => {
+  storeSales: (body: IFormPurchaseBook) => {
     return AxiosInstance.post(`buySellBook/sales`, body)
   },
 
-  updateSales: (id: number, body: IFormSaleBook) => {
+  updateSales: (id: number, body: IFormPurchaseBook) => {
     return AxiosInstance.patch(`buySellBook/sales/${id}`, body)
   },
 

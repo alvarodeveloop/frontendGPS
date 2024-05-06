@@ -5,7 +5,9 @@ import { formatNumbersWithDecimas } from '@main/utils/numbers'
 
 const TablePurchaseBookTotal: React.FC<ITablePurchaseBookTotalComponent> = ({
   state,
+  isPurchase,
 }) => {
+  const word = isPurchase ? 'COMPRAS' : 'VENTAS'
   const renderTotalAmounts = (text: string, total: number | undefined) => (
     <Col>
       <p className="mainWordMobileTotal">{text}</p>
@@ -37,12 +39,12 @@ const TablePurchaseBookTotal: React.FC<ITablePurchaseBookTotalComponent> = ({
           </thead>
           <tbody className="text-center">
             <tr>
-              <td>COMPRAS INTERNAS NO GRAVADAS</td>
+              <td>{word} INTERNAS NO GRAVADAS</td>
               <td>{state.graphicResults.total_without_iva}</td>
               <td></td>
             </tr>
             <tr>
-              <td>COMPRAS INTERNAS GRAVADAS POR ALICUOTA GENERAL</td>
+              <td>{word} INTERNAS GRAVADAS POR ALICUOTA GENERAL</td>
               <td>{state.graphicResults.total_base}</td>
               <td>{state.graphicResults.total_iva}</td>
             </tr>
@@ -62,14 +64,14 @@ const TablePurchaseBookTotal: React.FC<ITablePurchaseBookTotalComponent> = ({
       <Col className="d-block d-sm-none">
         <Row className="divTotalTableTotalMobile">
           {renderTotalAmounts(
-            'COMPRAS INTERNAS NO GRAVADA:',
+            `${word} INTERNAS NO GRAVADA:`,
             state.graphicResults.total_without_iva
           )}
           {renderTotalAmounts('IMPUESTO:', 0)}
         </Row>
         <Row className="divTotalTableTotalMobile">
           {renderTotalAmounts(
-            'COMPRAS INTERNAS GRAVADAS:',
+            `${word} INTERNAS GRAVADAS:`,
             state.graphicResults.total_base
           )}
           {renderTotalAmounts('IMPUESTO:', state.graphicResults.total_iva)}

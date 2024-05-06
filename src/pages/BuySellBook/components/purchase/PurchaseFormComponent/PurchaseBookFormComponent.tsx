@@ -51,6 +51,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   dispatchPurchase,
   editPurchase,
   lastMonthRecords,
+  isPurchase,
 }) => {
   // Se usa para saber si el campo tipoContribuyente fue llenado mediante el fetch del provider
   // y mandar en el formulario de guardar la factura el valor de tipoContribuyente
@@ -83,6 +84,10 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   const currentDate = useMemo(() => {
     return getCurrentDate()
   }, [])
+
+  const mainWord = useMemo(() => {
+    return isPurchase ? 'Compra' : 'Venta'
+  }, [isPurchase])
 
   const currentAlicuotas: IAlicuotas[] = useMemo(() => {
     const alicuotas = localStorage.getItem(
@@ -123,6 +128,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   const watchBaseExcempt = watch('excempt_amount')
   const watchBaseIgtf = watch('igtf_base')
   const watchTypePaymentIslr = watch('islr_type_payment')
+  const watchPercentageRetainedIva = watch('iva_retained_percentage')
 
   const cleanForm = () => {
     reset({
@@ -565,6 +571,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           setValue('islr_tax_percentage', dataToEdit.islr_tax_percentage)
           setValue('islr_total', dataToEdit.islr_total)
           setValue('islr_type_payment', dataToEdit.islr_type_payment)
+          setValue('islr_voucher', dataToEdit.islr_voucher)
 
           if (Number(dataToEdit.is_special_provider) === 1) {
             setTimeout(() => {
@@ -573,7 +580,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
                 'iva_retained_percentage',
                 dataToEdit.iva_retained_percentage
               )
-              setReadonlyProviderFields(true)
             }, 500)
           }
 
@@ -650,6 +656,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           displayToastInfoMessages(
             'No se encuentra registrado el proveedor, complete los campos'
           )
+          setFocus('razon_social')
         }
       } catch (error) {
         displayToastErrorMessages(GENERAL_TOAST_ERROR_MESSAGE)
@@ -833,13 +840,18 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
 
       if (isUpdate) {
         word = 'modificada'
-        await buySellBookRoutes.updatePurchase(Number(editPurchase.id), data)
+        const updateFunction = isPurchase
+          ? buySellBookRoutes.updatePurchase
+          : buySellBookRoutes.updateSales
+        await updateFunction(Number(editPurchase.id), data)
       } else {
-        console.log('aqui')
-        await buySellBookRoutes.storePurchase(data)
+        const storeFunction = isPurchase
+          ? buySellBookRoutes.storePurchase
+          : buySellBookRoutes.storeSales
+        await storeFunction(data)
       }
 
-      displayToastSuccessMessages(`Compra ${word} con éxito`)
+      displayToastSuccessMessages(`${mainWord} ${word} con éxito`)
       dispatchPurchase({
         type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,
         payload: {
@@ -1049,7 +1061,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         className="mb-3"
         id="fill-tab-buySellBookPurchaseForm"
       >
-        <Tab eventKey={'main'} title="Compra">
+        <Tab eventKey={'main'} title={mainWord}>
           <PurchaseBookMainFormComponent
             setActiveControlKeyHandler={setActiveControlHandler}
             currentDate={currentDate}
@@ -1070,6 +1082,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
               islr_concept: editPurchase.islr_payment_concept,
             }}
             watchTypePaymentIslr={watchTypePaymentIslr}
+            isPurchase={isPurchase}
+            watchPercentageRetainedIva={watchPercentageRetainedIva}
           />
         </Tab>
         <Tab eventKey={'nota_debito'} title="Nota Debito">
@@ -1114,7 +1128,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         <Col xs={10} lg={6}>
           <CustomButton
             color="main"
-            text="Guardar Compra"
+            text={`Guardar ${mainWord}`}
             type="submit"
             block
             isDisabled={!isValid || isSubmitting}
