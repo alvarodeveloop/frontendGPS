@@ -37,6 +37,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   isPurchase,
   itsJustCurrently,
   alicuotas,
+  isReportZ,
 }) => {
   /**
    * Variables para controlar la ejecucion de los useEffect de calculo de totales
@@ -440,11 +441,12 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         <Col xs={12} sm={6}>
           <Input
             type="text"
-            readonly
+            readonly={!isReportZ}
             register={register}
             errors={errors}
             label="Nro Factura Afectada"
             name="id_invoice_affected"
+            required
           />
         </Col>
       </Row>

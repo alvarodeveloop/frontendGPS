@@ -15,6 +15,7 @@ const theadOrdinaryTable = [
   'Nro Orden',
   'Base',
   'Iva',
+  'Alicuota',
   'Total',
   '',
 ]

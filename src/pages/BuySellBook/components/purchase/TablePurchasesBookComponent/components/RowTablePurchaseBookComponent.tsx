@@ -100,9 +100,8 @@ const RowTablePurchaseBookComponent: React.FC<
         <td>{purchase.nro_invoice}</td>
         <td>{purchase.nro_control}</td>
         <td>{purchase.base}</td>
-        <td>
-          {purchase.tax_iva} - {purchase.alicuota}%
-        </td>
+        <td>{purchase.tax_iva}</td>
+        <td>{purchase.alicuota}%</td>
         <td>{purchase.total}</td>
         <td className="">
           <DropdownButton

@@ -49,6 +49,7 @@ export interface IFormCreditNotesComponent {
   isPurchase?: boolean
   itsJustCurrently?: boolean
   alicuotas: IAlicuotas[]
+  isReportZ?: boolean
 }
 
 export interface IcalculateDiffAmountNoteResult {

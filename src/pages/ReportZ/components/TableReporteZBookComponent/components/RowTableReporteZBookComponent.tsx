@@ -99,9 +99,8 @@ const RowTablePurchaseBookComponent: React.FC<
         <td>{invoice.until_invoice_number}</td>
         <td>{invoice.quantity_invoices}</td>
         <td>{invoice.base}</td>
-        <td>
-          {invoice.tax_iva} - {invoice.alicuota}%
-        </td>
+        <td>{invoice.tax_iva}</td>
+        <td>{invoice.alicuota}%</td>
         <td>{invoice.total}</td>
         <td className="">
           <DropdownButton
@@ -163,9 +162,6 @@ const RowTablePurchaseBookComponent: React.FC<
           IGTF Total: {renderNoteFields(invoice.igtf_total)}
         </td>
         <td className="trExpansibleStyle">
-          IGTF Total: {renderNoteFields(invoice.igtf_total)}
-        </td>
-        <td className="trExpansibleStyle">
           Retencion Iva: {renderNoteFields(`${invoice.iva_retained_amount}`)}
         </td>
         <td className="trExpansibleStyle">
@@ -177,6 +173,9 @@ const RowTablePurchaseBookComponent: React.FC<
         </td>
         <td className="trExpansibleStyle">
           ISLR Retenido: {renderNoteFields(invoice.islr_total)}
+        </td>
+        <td className="trExpansibleStyle">
+          ISLR Voucher: {renderNoteFields(invoice.islr_voucher)}
         </td>
         <td className="trExpansibleStyle" colSpan={3}></td>
       </RowExpansibleReporteZComponent>
@@ -197,7 +196,10 @@ const RowTablePurchaseBookComponent: React.FC<
             {renderNoteFields(note.base_excenta)}
           </td>
           <td className="trExpansibleStyle">
-            Iva: {renderNoteFields(`${note.tax_iva} - ${note.alicuota}%`)}
+            Iva: {renderNoteFields(`${note.tax_iva}`)}
+          </td>
+          <td className="trExpansibleStyle">
+            Alicuota: {renderNoteFields(`${note.alicuota}%`)}
           </td>
           <td className="trExpansibleStyle">
             Total:
@@ -228,6 +230,7 @@ const RowTablePurchaseBookComponent: React.FC<
           <td className="trExpansibleStyle">
             Transaccion: {renderNoteFields(note.type_transaction)}
           </td>
+          <td className="trExpansibleStyle"></td>
         </RowExpansibleReporteZComponent>
       ))}
     </React.Fragment>

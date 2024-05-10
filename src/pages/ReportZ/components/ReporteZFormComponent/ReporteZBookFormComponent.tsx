@@ -544,6 +544,7 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
           setValue('nro_rif', dataToEdit.nro_rif)
           setValue('excempt_amount', dataToEdit.excempt_amount)
           setValue('razon_social', dataToEdit.razon_social)
+          setValue('quantity_invoices', dataToEdit.quantity_invoices)
           setValue('tax_iva', dataToEdit.tax_iva)
           setValue('total', dataToEdit.total)
           setValue('igtf_base', dataToEdit.igtf_base)
@@ -1085,8 +1086,8 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
             typeInvoice={1}
             lastMonthRecords={[]}
             isPurchase
-            itsJustCurrently
             alicuotas={currentAlicuotas}
+            isReportZ={true}
           />
         </Tab>
         <Tab eventKey={'nota_credito'} title="Nota Credito">
@@ -1098,8 +1099,8 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
             typeInvoice={0}
             lastMonthRecords={[]}
             isPurchase
-            itsJustCurrently
             alicuotas={currentAlicuotas}
+            isReportZ={true}
           />
         </Tab>
       </CustomTabs>
