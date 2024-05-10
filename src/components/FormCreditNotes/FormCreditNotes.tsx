@@ -27,6 +27,9 @@ import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContad
 import TableCreditNotes from './components/TableCreditNotes'
 import { ISelectOptions } from '../SelectInput/css/types/SelectInput.dto'
 import { getCurrentDate, getValueDateToForms } from '@main/utils/time'
+import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto'
+import { useSelector } from 'react-redux'
+import { AppState } from '@main/redux-store/appStore'
 
 const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   creditNotes,
@@ -39,6 +42,10 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   alicuotas,
   isReportZ,
 }) => {
+  const companySelector: ICompaniesStoreSlice = useSelector(
+    (state: AppState) => state.companyReducer
+  )
+
   /**
    * Variables para controlar la ejecucion de los useEffect de calculo de totales
    */
@@ -344,7 +351,11 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   }, [alicuotas])
 
   const displayRetainedPercentageFields = () => {
-    if ((+isSpecial === 1 && isPurchase) || !isPurchase) {
+    if (
+      (+isSpecial === 1 && isPurchase) ||
+      (!isPurchase && companySelector.currentCompany.is_special) ||
+      isReportZ
+    ) {
       return (
         <>
           <Row>
@@ -365,7 +376,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                   },
                 ]}
                 register={register}
-                required
+                required={!isReportZ}
               />
             </Col>
             <Col xs={12} sm={6}>
@@ -377,7 +388,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
                 type="number"
                 readonly
                 step="0.01"
-                required
+                required={!isReportZ}
               />
             </Col>
           </Row>

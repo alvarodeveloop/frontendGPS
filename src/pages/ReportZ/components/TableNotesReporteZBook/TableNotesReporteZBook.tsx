@@ -21,6 +21,7 @@ const theadTable = [
   'Base',
   'Base Exen',
   'Iva',
+  'Alicuota',
   'Total',
   'Factura',
   'Tipo',
@@ -103,9 +104,8 @@ const TableNotesReporteZBook: React.FC<ITableNotesReporteZ> = ({
                 <td>{note.credit_note}</td>
                 <td>{note.base}</td>
                 <td>{note.base_excenta}</td>
-                <td>
-                  {note.tax_iva} - {note.alicuota}%
-                </td>
+                <td>{note.tax_iva}</td>
+                <td>{note.alicuota}</td>
                 <td>{note.total}</td>
                 <td>{note.nro_invoice}</td>
                 <td>
@@ -138,12 +138,11 @@ const TableNotesReporteZBook: React.FC<ITableNotesReporteZ> = ({
               >
                 <td className="trExpansibleStyle"></td>
                 <td className="trExpansibleStyle">
-                  Iva Retenido :{' '}
-                  {renderNoteFields(
-                    `${note.retained_iva ?? 0} - ${
-                      note.percentage_retained_iva ?? 0
-                    }%`
-                  )}
+                  Iva Retenido : {renderNoteFields(`${note.retained_iva ?? 0}`)}
+                </td>
+                <td className="trExpansibleStyle">
+                  Porcentage Ret.{' '}
+                  {renderNoteFields(`${note.percentage_retained_iva ?? 0}%`)}
                 </td>
                 <td className="trExpansibleStyle">
                   Voucher: {renderNoteFields(note.voucher)}

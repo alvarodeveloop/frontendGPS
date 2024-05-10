@@ -5,7 +5,10 @@ import { Col, Form, Row, Tab } from 'react-bootstrap'
 import CustomButton from '@main/components/Buttons/Button'
 import CustomTabs from '@main/components/Tabs/CustomTabs'
 import { ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
-import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
+import {
+  displayToastErrorMessages,
+  displayToastSuccessMessages,
+} from '@main/utils/generalConfigsToast'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
 import { IAlicuotas } from '@main/pages/Alicuota/models/Alicuota.dto'
@@ -137,6 +140,10 @@ const DrawerReporteZNoteBook: React.FC<
       const notes = creditNotes.concat(debitNotes)
       await reporteZRoutes.storeNotes(notes, isPurchase)
       clearForm()
+
+      const plural = notes.length > 1 ? 's' : ''
+
+      displayToastSuccessMessages(`Nota${plural} guarda${plural} con éxito`)
       dispatchInvoice({
         type: REPORT_Z_ACTIONS.FETCH_PURCHASES,
         payload: {
@@ -176,6 +183,7 @@ const DrawerReporteZNoteBook: React.FC<
                 lastMonthRecords={[]}
                 isPurchase
                 alicuotas={currentAlicuotas}
+                isReportZ
               />
             </Tab>
             <Tab eventKey={'nota_credito'} title="Nota Credito">
@@ -188,6 +196,7 @@ const DrawerReporteZNoteBook: React.FC<
                 lastMonthRecords={[]}
                 isPurchase
                 alicuotas={currentAlicuotas}
+                isReportZ
               />
             </Tab>
           </CustomTabs>

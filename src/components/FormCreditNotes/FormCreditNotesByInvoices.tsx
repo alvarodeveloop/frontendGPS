@@ -28,6 +28,9 @@ import IgtfFieldsCreditNotes from './components/IgtfFieldsCreditNotes'
 import { commonTypeTransactions } from '@main/utils/commonTypeTransactionsContaduria'
 import TableCreditNotes from './components/TableCreditNotes'
 import { getCurrentDate, getValueDateToForms } from '@main/utils/time'
+import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto'
+import { useSelector } from 'react-redux'
+import { AppState } from '@main/redux-store/appStore'
 
 const FormCreditNotesByInvoices: React.FC<
   Omit<IFormCreditNotesComponent, 'isSpecial'>
@@ -40,6 +43,10 @@ const FormCreditNotesByInvoices: React.FC<
   isPurchase,
   alicuotas,
 }) => {
+  const companySelector: ICompaniesStoreSlice = useSelector(
+    (state: AppState) => state.companyReducer
+  )
+
   /**
    * Variables para controlar la ejecucion de los useEffect de calculo de totales
    */
@@ -386,7 +393,10 @@ const FormCreditNotesByInvoices: React.FC<
   }, [alicuotas])
 
   const displayRetainedPercentageFields = () => {
-    if ((+isSpecial === 1 && isPurchase) || !isPurchase) {
+    if (
+      (+isSpecial === 1 && isPurchase) ||
+      (!isPurchase && companySelector.currentCompany.is_special)
+    ) {
       return (
         <>
           <Row>

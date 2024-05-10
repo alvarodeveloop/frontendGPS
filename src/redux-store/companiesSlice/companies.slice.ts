@@ -40,6 +40,7 @@ const initialCurrentCompanyState = {
   idPeriod: 0,
   razon_social: '',
   period: 0,
+  is_special: false,
 }
 
 const initialState: ICompaniesStoreSlice = {
@@ -58,6 +59,7 @@ export const COMPANY_SLICE = createSlice({
         idPeriod: action.payload.idPeriod,
         period: action.payload.period,
         razon_social: action.payload.razon_social,
+        is_special: action.payload.is_special,
       }
     },
   },
@@ -94,6 +96,7 @@ const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
       idPeriod: companies[0].periods[0].id,
       razon_social: companies[0].razon_social,
       period: companies[0].periods[0].period,
+      is_special: companies[0].contribuyente_especial,
     }
     localStorage.setItem(
       import.meta.env.VITE_ID_PERIOD_COMPANY_KEY,
@@ -112,6 +115,7 @@ const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
       idPeriod: currentCompany.periods[0].id,
       razon_social: currentCompany.razon_social,
       period: currentCompany.periods[0].period,
+      is_special: currentCompany.contribuyente_especial,
     }
     return currentCompanyToStorage
   }
@@ -120,7 +124,7 @@ const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
 }
 
 export const setCurrentCompanyFC =
-  (company: string, idPeriod: number, period: number) =>
+  (company: string, idPeriod: number, period: number, is_special: boolean) =>
   (dispatch: AppDispatch) => {
     localStorage.setItem(
       import.meta.env.VITE_ID_PERIOD_COMPANY_KEY,
@@ -131,6 +135,7 @@ export const setCurrentCompanyFC =
         razon_social: company,
         idPeriod,
         period,
+        is_special,
       })
     )
   }

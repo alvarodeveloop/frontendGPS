@@ -60,19 +60,19 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         let totalSumGraphics = undefined
         let lastMonthRecords = undefined
         if (state.customFilters.isFullFetched) {
-          const sumTotalFC = isPurchase
+          const sumTotalFC = isPurchaseParam
             ? buySellBookRoutes.getSumTotalPurchase
             : buySellBookRoutes.getSumTotalSales
-          const lastMonthRecordFC = isPurchase
-            ? buySellBookRoutes.getLastMonthRecords
-            : buySellBookRoutes.getLastMonthRecords
+
           const fetchPromises = await Promise.all([
             sumTotalFC(state.customFilters),
-            lastMonthRecordFC(isPurchase ? 0 : 1),
+            buySellBookRoutes.getLastMonthRecords(isPurchaseParam ? 0 : 1),
           ])
           totalSumGraphics = fetchPromises[0].data
           lastMonthRecords = fetchPromises[1].data
         }
+
+        setChangeByPagination((prevState) => !prevState)
 
         dispatch({
           type: BUY_BOOK_ACTIONS.FETCHED_PURCHASES,
@@ -91,7 +91,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         localStorage.removeItem(APPLY_FULL_CHANGE)
       }
     },
-    [dispatch, state.customFilters]
+    [dispatch, state.customFilters, setChangeByPagination]
   )
 
   useEffect(() => {
@@ -116,7 +116,6 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
   }, [dispatch, idPeriod])
 
   const handleChangePagination = (offset: number) => {
-    setChangeByPagination(!changeByPagination)
     dispatch({
       type: BUY_BOOK_ACTIONS.FETCH_PURCHASES_BY_PAGINATION,
       payload: {

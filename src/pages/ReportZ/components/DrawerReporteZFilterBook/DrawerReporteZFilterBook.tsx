@@ -103,7 +103,6 @@ const DrawerReporteZFilterBook: React.FC<IDrawerReporteZFilterBook> = ({
               name="begin_invoice_number"
               register={register}
               type="number"
-              min={1}
             />
           </Col>
           <Col xs={12} md={6} lg={6}>
@@ -113,7 +112,6 @@ const DrawerReporteZFilterBook: React.FC<IDrawerReporteZFilterBook> = ({
               name="until_invoice_number"
               register={register}
               type="number"
-              min={1}
             />
           </Col>
         </Row>
@@ -128,6 +126,16 @@ const DrawerReporteZFilterBook: React.FC<IDrawerReporteZFilterBook> = ({
                 title: type,
                 value: type,
               }))}
+            />
+          </Col>
+          <Col xs={12} md={6} lg={6}>
+            <Input
+              errors={errors}
+              label="Rif del Proveedor"
+              name="rif_provider"
+              register={register}
+              type="text"
+              minLength={3}
             />
           </Col>
         </Row>

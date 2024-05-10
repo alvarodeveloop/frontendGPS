@@ -96,6 +96,9 @@ export const SaleReportZReducer = (
         isLoading: true,
         isOpenDrawerReporteZ: false,
         shouldFetchData: true,
+        isOpenDrawerNotesReporteZ: parsePayload.isOpenDrawerNotesReporteZ
+          ? parsePayload.isOpenDrawerNotesReporteZ
+          : false,
         customFilters: {
           ...state.customFilters,
           offset: 1,
@@ -173,6 +176,21 @@ export const SaleReportZReducer = (
         ...state,
         deleteRecord: {
           id: parsePayload.deleteRecord.id,
+        },
+      }
+
+    case REPORT_Z_ACTIONS.OPEN_DRAWER_NOTES:
+      return {
+        ...state,
+        isOpenDrawerNotesReporteZ: !state.isOpenDrawerNotesReporteZ,
+      }
+    case REPORT_Z_ACTIONS.IS_OPEN_MODAL_NOTES:
+      return {
+        ...state,
+        modalNotes: {
+          ...state.modalNotes,
+          isOpen: !state.modalNotes.isOpen,
+          idInvoice: parsePayload.modalNotes.idInvoice,
         },
       }
     default:

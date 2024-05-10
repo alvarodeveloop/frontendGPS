@@ -7,7 +7,10 @@ import CustomTabs from '@main/components/Tabs/CustomTabs'
 import { ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
 import FormCreditNotesByInvoices from '@main/components/FormCreditNotes/FormCreditNotesByInvoices'
 import { IPurchaseBookFormComponet } from '../PurchaseFormComponent/types/PurchaseBookFormComponent.dto'
-import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
+import {
+  displayToastErrorMessages,
+  displayToastSuccessMessages,
+} from '@main/utils/generalConfigsToast'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
@@ -143,6 +146,9 @@ const DrawerPurchaseNoteBook: React.FC<
       const notes = creditNotes.concat(debitNotes)
       await buySellBookRoutes.storeNotes(notes, isPurchase)
       clearForm()
+      const plural = notes.length > 1 ? 's' : ''
+
+      displayToastSuccessMessages(`Nota${plural} guarda${plural} con éxito`)
       dispatchPurchase({
         type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,
         payload: {

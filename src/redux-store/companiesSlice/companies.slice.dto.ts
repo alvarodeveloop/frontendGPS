@@ -4,6 +4,7 @@ export interface ICompaniesSlice {
 
 export interface ICompanySice {
   razon_social: string
+  contribuyente_especial: boolean
   periods: ICompanyPeriodSlice[]
 }
 
@@ -12,14 +13,15 @@ export interface ICompanyPeriodSlice {
   period: number
 }
 
-export interface ICurrentCompanySlice{
-    idPeriod: number;
-    razon_social: string;
-    period: number;
+export interface ICurrentCompanySlice {
+  idPeriod: number
+  razon_social: string
+  period: number
+  is_special: boolean
 }
 
-export interface ICompaniesStoreSlice  extends ICompaniesSlice{
-  loading: boolean;
-  error: boolean;
+export interface ICompaniesStoreSlice extends ICompaniesSlice {
+  loading: boolean
+  error: boolean
   currentCompany: ICurrentCompanySlice
 }

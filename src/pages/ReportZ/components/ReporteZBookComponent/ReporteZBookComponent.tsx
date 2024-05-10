@@ -66,6 +66,8 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
           )
         }
 
+        setChangeByPagination((prevState) => !prevState)
+
         dispatch({
           type: REPORT_Z_ACTIONS.FETCHED_PURCHASES,
           payload: {
@@ -82,7 +84,7 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
         localStorage.removeItem(APPLY_FULL_CHANGE)
       }
     },
-    [dispatch, state.customFilters]
+    [dispatch, state.customFilters, setChangeByPagination]
   )
 
   useEffect(() => {
@@ -107,7 +109,6 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
   }, [dispatch, idPeriod])
 
   const handleChangePagination = (offset: number) => {
-    setChangeByPagination(!changeByPagination)
     dispatch({
       type: REPORT_Z_ACTIONS.FETCH_PURCHASES_BY_PAGINATION,
       payload: {
