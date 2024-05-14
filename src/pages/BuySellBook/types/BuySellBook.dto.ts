@@ -1,7 +1,7 @@
 import { IFormPurchaseBook } from '../components/purchase/PurchaseFormComponent/types/PurchaseBookFormComponent.dto'
 import { BUY_BOOK_ACTIONS } from '../reducer/buyBook.actions'
 
-export type MainTabsBuySellBook = 'compras' | 'ventas'
+export type MainTabsBuySellBook = 'compras' | 'ventas' | 'gastos'
 
 export interface GetPurchaseOperationsResult {
   results: IPurchaseOperationsResult[]

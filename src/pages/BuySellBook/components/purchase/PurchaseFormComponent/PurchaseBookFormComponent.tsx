@@ -44,6 +44,7 @@ import {
 } from '@main/components/FormCreditNotes/utils/FormCreditNotes'
 import { IValuesISLR, getTypeIslrConcept } from '@main/utils/islrTable'
 import { IAlicuotas } from '@main/pages/Alicuota/models/Alicuota.dto'
+import { getTypeWord } from '@main/pages/BuySellBook/hooks/getReducer.hook'
 
 const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   toggleDrawer,
@@ -51,7 +52,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   dispatchPurchase,
   editPurchase,
   lastMonthRecords,
-  isPurchase,
+  typeOperation,
 }) => {
   // Se usa para saber si el campo tipoContribuyente fue llenado mediante el fetch del provider
   // y mandar en el formulario de guardar la factura el valor de tipoContribuyente
@@ -86,8 +87,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   }, [])
 
   const mainWord = useMemo(() => {
-    return isPurchase ? 'Compra' : 'Venta'
-  }, [isPurchase])
+    return getTypeWord(typeOperation)
+  }, [typeOperation])
 
   const currentAlicuotas: IAlicuotas[] = useMemo(() => {
     const alicuotas = localStorage.getItem(
@@ -128,7 +129,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   const watchBaseExcempt = watch('excempt_amount')
   const watchBaseIgtf = watch('igtf_base')
   const watchTypePaymentIslr = watch('islr_type_payment')
-  const watchPercentageRetainedIva = watch('iva_retained_percentage')
 
   const cleanForm = () => {
     reset({
@@ -836,19 +836,13 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
 
       data = parseOnSubmitData(data)
       const isUpdate = !!(editPurchase.id && editPurchase.id > 0)
-      let word = 'guardada'
+      let word = typeOperation !== 2 ? 'guardada' : 'guardado'
 
       if (isUpdate) {
         word = 'modificada'
-        const updateFunction = isPurchase
-          ? buySellBookRoutes.updatePurchase
-          : buySellBookRoutes.updateSales
-        await updateFunction(Number(editPurchase.id), data)
+        await buySellBookRoutes.updateInvoice(Number(editPurchase.id), data)
       } else {
-        const storeFunction = isPurchase
-          ? buySellBookRoutes.storePurchase
-          : buySellBookRoutes.storeSales
-        await storeFunction(data)
+        await buySellBookRoutes.storeInvoice(data, typeOperation)
       }
 
       displayToastSuccessMessages(`${mainWord} ${word} con éxito`)
@@ -1082,8 +1076,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
               islr_concept: editPurchase.islr_payment_concept,
             }}
             watchTypePaymentIslr={watchTypePaymentIslr}
-            isPurchase={isPurchase}
-            watchPercentageRetainedIva={watchPercentageRetainedIva}
+            typeOperation={typeOperation}
           />
         </Tab>
         <Tab eventKey={'nota_debito'} title="Nota Debito">
@@ -1094,7 +1087,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             removeCreditNoteHandler={onSubmitRemoveNotesHandler}
             typeInvoice={1}
             lastMonthRecords={lastMonthRecords}
-            isPurchase
+            typeOperation={typeOperation}
             itsJustCurrently
             alicuotas={currentAlicuotas}
           />
@@ -1107,7 +1100,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
             removeCreditNoteHandler={onSubmitRemoveNotesHandler}
             typeInvoice={0}
             lastMonthRecords={lastMonthRecords}
-            isPurchase
+            typeOperation={typeOperation}
             itsJustCurrently
             alicuotas={currentAlicuotas}
           />

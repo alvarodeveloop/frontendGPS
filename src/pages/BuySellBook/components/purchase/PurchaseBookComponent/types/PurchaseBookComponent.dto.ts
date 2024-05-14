@@ -2,10 +2,10 @@ import { IInitalReducerPurchaseBook } from '@main/pages/BuySellBook/types/BuySel
 
 export interface IPurchaseBookDesktopComponent {
   idPeriod: number
-  isPurchase: boolean
+  typeOperation: number //0 compras, 1 ventas , 2 gastos
 }
 
 export interface ITablePurchaseBookTotalComponent {
   state: IInitalReducerPurchaseBook
-  isPurchase: boolean
+  typeOperation: number //0 compras, 1 ventas , 2 gastos
 }

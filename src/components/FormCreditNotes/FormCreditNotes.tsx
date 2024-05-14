@@ -30,6 +30,8 @@ import { getCurrentDate, getValueDateToForms } from '@main/utils/time'
 import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto'
 import { useSelector } from 'react-redux'
 import { AppState } from '@main/redux-store/appStore'
+import CustomSelectPicker from '../CustomSelectPicker/CustomSelectPicker'
+import { getIsSpecialValue } from './utils/FormCreditNotes'
 
 const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   creditNotes,
@@ -37,10 +39,11 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   removeCreditNoteHandler,
   typeInvoice,
   isSpecial,
-  isPurchase,
+  typeOperation,
   itsJustCurrently,
   alicuotas,
   isReportZ,
+  lastMonthRecords,
 }) => {
   const companySelector: ICompaniesStoreSlice = useSelector(
     (state: AppState) => state.companyReducer
@@ -61,6 +64,8 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   )
   const [expandedRows, setExpandedRows] = useState<number[]>([])
 
+  const [isSpecialControlled, setIsSpecialControlled] = useState<number>(0)
+
   const currentDate = useMemo(() => {
     return getCurrentDate()
   }, [])
@@ -73,14 +78,32 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     reset,
     watch,
     setFocus,
+    trigger,
   } = useForm<ICreditNotesForm>({
     mode: 'onBlur',
     defaultValues: {
       base: 0,
       base_excenta: 0,
+      igtf_base: 0,
       alicuota: alicuotas[0].alicuota,
     },
   })
+
+  /**
+   * Memo para crear las opciones del select picker de las facturas
+   */
+  const optionInvoices: ISelectOptions[] = useMemo(() => {
+    let records: ISelectOptions[] = []
+    records = lastMonthRecords.map((record) => ({
+      title: record.invoice,
+      value: `${record.id}`,
+    }))
+    records.unshift({
+      title: '',
+      value: 0,
+    })
+    return records
+  }, [lastMonthRecords])
 
   /**
    * Funcion para inhabilitar los calculos de los totales a traves de los useEffects
@@ -107,7 +130,6 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   const watchBaseExcenta = watch('base_excenta')
   const watchBaseIgtf = watch('igtf_base')
   const watchAlicuota = watch('alicuota')
-  const watchPercentageRetainedIva = watch('percentage_retained_iva')
 
   /**
    * Funcion para resetear el formulario de guardar o cancelar una edicion
@@ -165,7 +187,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
         igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
       })
 
-      if (isSpecial) {
+      if (getIsSpecialValue(isSpecial, isSpecialControlled)) {
         const percentage_retained = getValues('percentage_retained_iva')
         if (percentage_retained > 0) {
           const totalIvaRetained = formatNumbersWithDecimas(
@@ -178,7 +200,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       setValue('tax_iva', amountCalculates.totalIva)
       setValue('total', amountCalculates.total)
     },
-    [setValue, getValues, isSpecial]
+    [setValue, getValues, isSpecial, isSpecialControlled]
   )
 
   /**
@@ -350,11 +372,37 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
     }))
   }, [alicuotas])
 
+  /**
+   * Funcion que setea el id de la factura afectada por la nota
+   * @param { string } field
+   * @param { string | number} value
+   */
+  const setValuesSelectPickerHandler = useCallback(
+    (field: string, value: string | number) => {
+      if (value.toString() === '0' || value.toString() === '') {
+        setValue(field as keyof ICreditNotesForm, '')
+        setIsSpecialControlled(0)
+        trigger('id_invoice_affected')
+      } else {
+        const invoiceRecord = lastMonthRecords.find(
+          (invoice) => invoice.invoice === value
+        )
+        setValue(field as keyof ICreditNotesForm, value)
+
+        setIsSpecialControlled(invoiceRecord?.is_special === true ? 1 : 0)
+        trigger('id_invoice_affected')
+      }
+    },
+    [setValue, trigger, lastMonthRecords]
+  )
+
   const displayRetainedPercentageFields = () => {
     if (
-      (+isSpecial === 1 && isPurchase) ||
-      (!isPurchase && companySelector.currentCompany.is_special) ||
-      isReportZ
+      (getIsSpecialValue(isSpecial, isSpecialControlled) === 1 &&
+        typeOperation === 1) ||
+      (isReportZ && getIsSpecialValue(isSpecial, isSpecialControlled) === 1) ||
+      (typeOperation === 0 && companySelector.currentCompany.is_special) ||
+      (typeOperation === 2 && companySelector.currentCompany.is_special)
     ) {
       return (
         <>
@@ -392,25 +440,50 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
               />
             </Col>
           </Row>
-          {watchPercentageRetainedIva > 0 && (
-            <Row>
-              <Col xs={12} sm={6}>
-                <Input
-                  errors={errors}
-                  label="Comprobante de retención"
-                  name="voucher"
-                  register={register}
-                  type="text"
-                  required
-                />
-              </Col>
-            </Row>
-          )}
+          <Row>
+            <Col xs={12} sm={6}>
+              <Input
+                errors={errors}
+                label="Comprobante de retención"
+                name="voucher"
+                register={register}
+                type="text"
+                required
+              />
+            </Col>
+          </Row>
         </>
       )
     }
 
     return <></>
+  }
+
+  const renderIdInvoiceAffectedField = () => {
+    if (lastMonthRecords.length > 0) {
+      return (
+        <CustomSelectPicker
+          options={optionInvoices}
+          required
+          label="Nro Factura Afectada"
+          name="id_invoice_affected"
+          setValuesSelectPickerHandler={setValuesSelectPickerHandler}
+          defaultSearchParam={defaultSearchParam}
+        />
+      )
+    } else {
+      return (
+        <Input
+          type="text"
+          readonly={!isReportZ}
+          register={register}
+          errors={errors}
+          label="Nro Factura Afectada"
+          name="id_invoice_affected"
+          required
+        />
+      )
+    }
   }
 
   return (
@@ -450,15 +523,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
           />
         </Col>
         <Col xs={12} sm={6}>
-          <Input
-            type="text"
-            readonly={!isReportZ}
-            register={register}
-            errors={errors}
-            label="Nro Factura Afectada"
-            name="id_invoice_affected"
-            required
-          />
+          {renderIdInvoiceAffectedField()}
         </Col>
       </Row>
       <Row>
@@ -539,10 +604,10 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       <IgtfFieldsCreditNotes
         errors={errors}
         igtfAmountHandler={igtfAmountHandler}
-        isPurchase={isPurchase}
+        typeOperation={typeOperation}
         register={register}
-        isSpecial={isSpecial}
         watchBaseIgtf={watchBaseIgtf}
+        companySlice={companySelector}
       />
       <Row className="justify-content-center mt-2 mb-2">
         <Col xs={10} md={6} lg={3}>

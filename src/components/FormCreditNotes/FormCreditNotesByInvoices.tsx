@@ -40,7 +40,7 @@ const FormCreditNotesByInvoices: React.FC<
   removeCreditNoteHandler,
   typeInvoice,
   lastMonthRecords,
-  isPurchase,
+  typeOperation,
   alicuotas,
 }) => {
   const companySelector: ICompaniesStoreSlice = useSelector(
@@ -394,8 +394,9 @@ const FormCreditNotesByInvoices: React.FC<
 
   const displayRetainedPercentageFields = () => {
     if (
-      (+isSpecial === 1 && isPurchase) ||
-      (!isPurchase && companySelector.currentCompany.is_special)
+      (+isSpecial === 1 && typeOperation === 1) ||
+      (typeOperation === 0 && companySelector.currentCompany.is_special) ||
+      (typeOperation === 2 && companySelector.currentCompany.is_special)
     ) {
       return (
         <>
@@ -579,10 +580,10 @@ const FormCreditNotesByInvoices: React.FC<
       <IgtfFieldsCreditNotes
         errors={errors}
         igtfAmountHandler={igtfAmountHandler}
-        isPurchase={isPurchase}
+        typeOperation={typeOperation}
         register={register}
-        isSpecial={isSpecial}
         watchBaseIgtf={watchBaseIgtf}
+        companySlice={companySelector}
       />
       <Row className="justify-content-center mt-2 mb-2">
         <Col xs={10} md={6} lg={3}>

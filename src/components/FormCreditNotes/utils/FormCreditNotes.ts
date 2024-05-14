@@ -282,3 +282,11 @@ export const addNotesAmountsToBase = (
 
   return formatNumbersWithDecimas(totalBase)
 }
+
+export const getIsSpecialValue = (
+  isSpecial: number | undefined,
+  isSpecialControlled: number
+) => {
+  if (isSpecial === undefined) return isSpecialControlled
+  return isSpecial
+}

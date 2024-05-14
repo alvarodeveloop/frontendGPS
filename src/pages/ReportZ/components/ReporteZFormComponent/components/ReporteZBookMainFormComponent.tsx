@@ -33,7 +33,7 @@ const ReporteZMainFormComponent: React.FC<
   alicuotas,
   editISlR,
   watchTypePaymentIslr,
-  isPurchase,
+  typeOperation,
   watchPercentageRetainedIva,
 }) => {
   const [islrConcepts, setIslrConcepts] = useState<IValuesISLR[]>([])
@@ -166,7 +166,7 @@ const ReporteZMainFormComponent: React.FC<
    * @returns { JSX.Element }
    */
   const renderIvaRetainedFields = () => {
-    if ((isPurchase && +watchIsSpecial === 1) || !isPurchase) {
+    if (typeOperation === 1 && +watchIsSpecial === 1) {
       return (
         <>
           <Row>
@@ -466,7 +466,7 @@ const ReporteZMainFormComponent: React.FC<
                 type="text"
                 errors={errors}
                 register={register}
-                required={watchTypePaymentIslr === '' ? false : true}
+                required={!!watchTypePaymentIslr}
               />
             </Col>
           </Row>

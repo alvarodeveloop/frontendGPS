@@ -10,5 +10,5 @@ export interface IDrawerPurchaseBook {
   dispatchPurchase: (value: IPurchaseBookActionReducer) => void
   editPurchase: IFormPurchaseBook
   lastMonthRecords: ILastMonthRecords[]
-  isPurchase: boolean
+  typeOperation: number
 }

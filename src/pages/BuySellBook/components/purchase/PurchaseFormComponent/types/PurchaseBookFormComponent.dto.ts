@@ -41,5 +41,5 @@ export interface IPurchaseBookFormComponet {
   dispatchPurchase: (action: IPurchaseBookActionReducer) => void
   editPurchase: IFormPurchaseBook
   lastMonthRecords: ILastMonthRecords[]
-  isPurchase: boolean
+  typeOperation: number
 }

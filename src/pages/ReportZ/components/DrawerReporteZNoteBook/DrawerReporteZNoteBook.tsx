@@ -19,7 +19,7 @@ import reporteZRoutes from '@main/api/routes/reporteZ.routes'
 
 const DrawerReporteZNoteBook: React.FC<
   Omit<IReporteZBookFormComponet, 'editInvoice'>
-> = ({ toggleDrawer, isOpenDrawer, dispatchInvoice, isPurchase }) => {
+> = ({ toggleDrawer, isOpenDrawer, dispatchInvoice, typeOperation }) => {
   const [tabs, setTabs] = useState<string>('nota_debito')
   const [keepOpenForm, setKeepFormOpen] = useState<number>(0)
   const [debitNotes, setDebitNotes] = useState<ICreditNotesForm[]>([])
@@ -138,7 +138,7 @@ const DrawerReporteZNoteBook: React.FC<
         return
       }
       const notes = creditNotes.concat(debitNotes)
-      await reporteZRoutes.storeNotes(notes, isPurchase)
+      await reporteZRoutes.storeNotes(notes, typeOperation)
       clearForm()
 
       const plural = notes.length > 1 ? 's' : ''
@@ -181,7 +181,7 @@ const DrawerReporteZNoteBook: React.FC<
                 typeInvoice={1}
                 isSpecial={0}
                 lastMonthRecords={[]}
-                isPurchase
+                typeOperation={1}
                 alicuotas={currentAlicuotas}
                 isReportZ
               />
@@ -194,7 +194,7 @@ const DrawerReporteZNoteBook: React.FC<
                 typeInvoice={0}
                 isSpecial={1}
                 lastMonthRecords={[]}
-                isPurchase
+                typeOperation={1}
                 alicuotas={currentAlicuotas}
                 isReportZ
               />

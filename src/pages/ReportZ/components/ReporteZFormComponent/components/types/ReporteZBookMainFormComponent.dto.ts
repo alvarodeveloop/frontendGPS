@@ -23,6 +23,6 @@ export interface ReporteZMainFormComponentDto<T extends FieldValues> {
     islr_concept: string
   }
   watchTypePaymentIslr: string
-  isPurchase: boolean
+  typeOperation: number
   watchPercentageRetainedIva: number
 }

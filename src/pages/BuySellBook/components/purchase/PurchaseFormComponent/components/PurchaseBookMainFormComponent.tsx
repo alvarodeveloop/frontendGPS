@@ -14,6 +14,9 @@ import {
 } from '@main/utils/islrTable'
 import CustomSelectPicker from '@main/components/CustomSelectPicker/CustomSelectPicker'
 import { ISelectOptions } from '@main/components/SelectInput/css/types/SelectInput.dto'
+import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto'
+import { useSelector } from 'react-redux'
+import { AppState } from '@main/redux-store/appStore'
 
 const PurchaseBookMainFormComponent: React.FC<
   PurchaseBookMainFormComponentDto<IFormPurchaseBook>
@@ -33,11 +36,13 @@ const PurchaseBookMainFormComponent: React.FC<
   alicuotas,
   editISlR,
   watchTypePaymentIslr,
-  isPurchase,
-  watchPercentageRetainedIva,
+  typeOperation,
 }) => {
   const [islrConcepts, setIslrConcepts] = useState<IValuesISLR[]>([])
   const [defaultSearch, setDefaultSearch] = useState<string>('')
+  const companySelector: ICompaniesStoreSlice = useSelector(
+    (state: AppState) => state.companyReducer
+  )
 
   /**
    * useEffect para cargar los datos del islr cuando se esta editando una factura
@@ -166,7 +171,11 @@ const PurchaseBookMainFormComponent: React.FC<
    * @returns { JSX.Element }
    */
   const renderIvaRetainedFields = () => {
-    if ((isPurchase && +watchIsSpecial === 1) || !isPurchase) {
+    if (
+      (typeOperation === 0 && companySelector.currentCompany.is_special) ||
+      (typeOperation === 2 && companySelector.currentCompany.is_special) ||
+      (typeOperation === 1 && watchIsSpecial === 1)
+    ) {
       return (
         <>
           <Row>
@@ -187,6 +196,7 @@ const PurchaseBookMainFormComponent: React.FC<
                   },
                 ]}
                 register={register}
+                required
               />
             </Col>
             <Col xs={10} sm={6}>
@@ -198,23 +208,22 @@ const PurchaseBookMainFormComponent: React.FC<
                 type="number"
                 readonly
                 step="0.01"
+                required
               />
             </Col>
           </Row>
-          {watchPercentageRetainedIva > 0 && (
-            <Row>
-              <Col xs={10} sm={6}>
-                <Input
-                  errors={errors}
-                  label="Comprobante de retención Iva"
-                  name="voucher"
-                  register={register}
-                  type="text"
-                  required
-                />
-              </Col>
-            </Row>
-          )}
+          <Row>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Comprobante de retención Iva"
+                name="voucher"
+                register={register}
+                type="text"
+                required
+              />
+            </Col>
+          </Row>
         </>
       )
     }

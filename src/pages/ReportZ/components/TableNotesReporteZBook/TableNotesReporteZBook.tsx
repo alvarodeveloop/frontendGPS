@@ -31,7 +31,7 @@ const theadTable = [
 const TableNotesReporteZBook: React.FC<ITableNotesReporteZ> = ({
   customFilters,
   downloadVoucherRetainedPdfByNote,
-  isPurchase,
+  typeOperation,
 }) => {
   const [notes, setNotes] = useState<ICreditNotesDisplay[]>([])
   const [expandedRows, setExpandedRows] = useState<number[]>([])
@@ -39,9 +39,8 @@ const TableNotesReporteZBook: React.FC<ITableNotesReporteZ> = ({
   const fetchNotes = useCallback(
     async (customFilters: ICustomFiltersReporteZBook) => {
       try {
-        const typeNotes = isPurchase ? 0 : 1
         const result = await reporteZRoutes.fetchAllNotes(
-          typeNotes,
+          typeOperation,
           customFilters
         )
         setNotes(result.data)

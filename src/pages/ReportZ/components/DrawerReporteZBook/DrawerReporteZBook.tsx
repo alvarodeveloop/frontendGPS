@@ -7,13 +7,13 @@ import ReporteZBookFormComponent from '../ReporteZFormComponent/ReporteZBookForm
 const DrawerReporteZBook: React.FC<IDrawerReporteZBook> = ({
   isOpen,
   toggleDrawer,
-  isPurchase,
+  typeOperation,
   dispatchInvoice,
   editInvoice,
 }) => {
   const word = useMemo(() => {
-    return isPurchase ? 'Compras' : 'Ventas'
-  }, [isPurchase])
+    return typeOperation ? 'Compras' : 'Ventas'
+  }, [typeOperation])
   return (
     <CustomDrawer
       isOpen={isOpen}
@@ -26,7 +26,7 @@ const DrawerReporteZBook: React.FC<IDrawerReporteZBook> = ({
           isOpenDrawer={isOpen}
           dispatchInvoice={dispatchInvoice}
           editInvoice={editInvoice}
-          isPurchase={isPurchase}
+          typeOperation={typeOperation}
         />
       )}
     </CustomDrawer>

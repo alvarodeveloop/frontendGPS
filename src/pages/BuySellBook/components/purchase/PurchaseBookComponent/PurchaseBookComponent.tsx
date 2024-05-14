@@ -32,41 +32,43 @@ import { ValidationConfig } from '@main/utils/validateConfigurationsSettled'
 import { useNavigate } from 'react-router-dom'
 import { AxiosError } from 'axios'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
-import { GetReducerBuySellBook } from '@main/pages/BuySellBook/hooks/getReducer.hook'
+import {
+  GetReducerBuySellBook,
+  getTypeWord,
+} from '@main/pages/BuySellBook/hooks/getReducer.hook'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
 const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
   idPeriod,
-  isPurchase,
+  typeOperation,
 }) => {
   const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
   const [displayNotes, setDisplayNotes] = useState<boolean>(false)
-  const [state, dispatch] = GetReducerBuySellBook(isPurchase)
+  const [state, dispatch] = GetReducerBuySellBook(typeOperation)
 
   const [changeByPagination, setChangeByPagination] = useState<boolean>(false)
   const navigate = useNavigate()
   const idPeriodRef = useRef(idPeriod)
-  const word = isPurchase ? 'Compras' : 'Ventas'
+  const word = getTypeWord(typeOperation)
 
   const fetchData = useCallback(
-    async (isPurchaseParam: boolean) => {
+    async (typeOperation: number) => {
       try {
-        const getFunction = isPurchaseParam
-          ? buySellBookRoutes.getPurchases
-          : buySellBookRoutes.getSales
-        const result = await getFunction(state.customFilters)
+        const result = await buySellBookRoutes.getInvoices(
+          state.customFilters,
+          typeOperation
+        )
 
         let totalSumGraphics = undefined
         let lastMonthRecords = undefined
         if (state.customFilters.isFullFetched) {
-          const sumTotalFC = isPurchaseParam
-            ? buySellBookRoutes.getSumTotalPurchase
-            : buySellBookRoutes.getSumTotalSales
-
           const fetchPromises = await Promise.all([
-            sumTotalFC(state.customFilters),
-            buySellBookRoutes.getLastMonthRecords(isPurchaseParam ? 0 : 1),
+            buySellBookRoutes.getSumTotalInvoice(
+              state.customFilters,
+              typeOperation
+            ),
+            buySellBookRoutes.getLastMonthRecords(typeOperation),
           ])
           totalSumGraphics = fetchPromises[0].data
           lastMonthRecords = fetchPromises[1].data
@@ -97,14 +99,14 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
   useEffect(() => {
     const isConfigValidated = ValidationConfig()
     if (state.shouldFetchPurchases && isConfigValidated) {
-      fetchData(isPurchase)
+      fetchData(typeOperation)
     } else if (!isConfigValidated) {
       displayToastErrorMessages(
         'Debe completar el registro de empresas o cargar las alicuotas'
       )
       navigate('/internal')
     }
-  }, [state.shouldFetchPurchases, fetchData, navigate, isPurchase])
+  }, [state.shouldFetchPurchases, fetchData, navigate, typeOperation])
 
   useEffect(() => {
     if (idPeriod !== idPeriodRef.current) {
@@ -144,9 +146,8 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
 
   const deletePurchaseActionHandler = async (id: number) => {
     try {
-      await buySellBookRoutes.deletePurchase(id)
-      const word = isPurchase ? 'Compra' : 'Anulada'
-      displayToastSuccessMessages(`${word} removida con éxito`)
+      await buySellBookRoutes.deleteInvoice(id)
+      displayToastSuccessMessages(`Factura anulada con éxito`)
       displayModalDeleteHandler()
       dispatch({
         type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,
@@ -206,7 +207,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         },
       })
     },
-    []
+    [dispatch]
   )
 
   const toggleDrawerNotes = () => {
@@ -296,7 +297,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     <>
       {state.isLoading && <LoadingComponent />}
       <Row className="justify-content-between mt-4 align-items-center g-0">
-        <TablePurchaseBookTotal state={state} isPurchase={isPurchase} />
+        <TablePurchaseBookTotal state={state} typeOperation={typeOperation} />
         <Col
           xl={3}
           className="graphicDoughnutContainer d-none d-xl-flex justify-content-center"
@@ -375,7 +376,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         <TableNotesPurchaseBook
           customFilters={state.customFilters}
           downloadVoucherRetainedPdfByNote={downloadVoucherRetainedPdfByNote}
-          isPurchase={isPurchase}
+          typeOperation={typeOperation}
         />
       )}
       <PurchaseAccordionMobileBookComponent
@@ -404,14 +405,14 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         dispatchPurchase={dispatch}
         editPurchase={state.editPurchaseRecord}
         lastMonthRecords={state.lastMonthRecords}
-        isPurchase={isPurchase}
+        typeOperation={typeOperation}
       />
       <DrawerPurchaseNoteBook
         toggleDrawer={toggleDrawerNotes}
         isOpenDrawer={state.isOpenDrawerNotesPurchase}
         lastMonthRecords={state.lastMonthRecords}
         dispatchPurchase={dispatch}
-        isPurchase={isPurchase}
+        typeOperation={typeOperation}
       />
       <DrawerPurchaseFilterBook
         toggleDrawer={toggleDrawerFilter}

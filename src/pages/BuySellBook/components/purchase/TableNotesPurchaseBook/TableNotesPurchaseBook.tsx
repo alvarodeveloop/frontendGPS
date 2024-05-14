@@ -18,6 +18,7 @@ import { CloudDownloadFill } from 'react-bootstrap-icons'
 const theadTable = [
   '#',
   'Nota',
+  'N° Control',
   'Base',
   'Base Exen',
   'Iva',
@@ -31,7 +32,7 @@ const theadTable = [
 const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
   customFilters,
   downloadVoucherRetainedPdfByNote,
-  isPurchase,
+  typeOperation,
 }) => {
   const [notes, setNotes] = useState<ICreditNotesDisplay[]>([])
   const [expandedRows, setExpandedRows] = useState<number[]>([])
@@ -39,9 +40,8 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
   const fetchNotes = useCallback(
     async (customFilters: ICustomFiltersPurchaseBook) => {
       try {
-        const typeNotes = isPurchase ? 0 : 1
         const result = await buySellBookRoutes.fetchAllNotes(
-          typeNotes,
+          typeOperation,
           customFilters
         )
         setNotes(result.data)
@@ -49,7 +49,7 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
         displayToastErrorMessages(error as AxiosError<IErrorAxios>)
       }
     },
-    []
+    [typeOperation]
   )
 
   useEffect(() => {
@@ -102,6 +102,7 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
                   <b>{index + 1}</b>
                 </td>
                 <td>{note.credit_note}</td>
+                <td>{note.nro_control}</td>
                 <td>{note.base}</td>
                 <td>{note.base_excenta}</td>
                 <td>{note.tax_iva}</td>
@@ -138,25 +139,25 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
               >
                 <td className="trExpansibleStyle"></td>
                 <td className="trExpansibleStyle">
-                  Iva Retenido : {renderNoteFields(`${note.retained_iva ?? 0}`)}
+                  Iva Retenido {renderNoteFields(`${note.retained_iva ?? 0}`)}
                 </td>
                 <td className="trExpansibleStyle">
-                  Porcentage Ret. :{' '}
+                  Porcentage Ret.{' '}
                   {renderNoteFields(`${note.percentage_retained_iva ?? 0}%`)}
                 </td>
                 <td className="trExpansibleStyle">
-                  Voucher: {renderNoteFields(note.voucher)}
+                  Voucher {renderNoteFields(note.voucher)}
                 </td>
                 <td className="trExpansibleStyle">
-                  IGTF Base: {renderNoteFields(note.igtf_base)}
+                  IGTF Base {renderNoteFields(note.igtf_base)}
                 </td>
                 <td className="trExpansibleStyle">
-                  IGTF Total: {renderNoteFields(note.igtf_total)}
+                  IGTF Total {renderNoteFields(note.igtf_total)}
                 </td>
                 <td className="trExpansibleStyle">
-                  <b>{note.type_transaction}</b>
+                  Tipo Transacción {renderNoteFields(note.type_transaction)}
                 </td>
-                <td colSpan={3} className="trExpansibleStyle"></td>
+                <td colSpan={4} className="trExpansibleStyle"></td>
               </RowExpansiblePurchaseBookComponent>
             </React.Fragment>
           ))}

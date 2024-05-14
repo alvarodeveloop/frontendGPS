@@ -6,5 +6,5 @@ export interface ITableNotesReporteZ {
     idInvoice: number,
     creditNote: string
   ) => void
-  isPurchase: boolean
+  typeOperation: number
 }

@@ -41,7 +41,7 @@ const BuySellBook = () => {
               {activeKey === 'compras' && (
                 <PurchaseBookComponent
                   idPeriod={companySelector.currentCompany.idPeriod}
-                  isPurchase={true}
+                  typeOperation={0}
                 />
               )}
             </Tab>
@@ -49,7 +49,15 @@ const BuySellBook = () => {
               {activeKey === 'ventas' && (
                 <PurchaseBookComponent
                   idPeriod={companySelector.currentCompany.idPeriod}
-                  isPurchase={false}
+                  typeOperation={1}
+                />
+              )}
+            </Tab>
+            <Tab eventKey="gastos" title="Gastos">
+              {activeKey === 'gastos' && (
+                <PurchaseBookComponent
+                  idPeriod={companySelector.currentCompany.idPeriod}
+                  typeOperation={2}
                 />
               )}
             </Tab>

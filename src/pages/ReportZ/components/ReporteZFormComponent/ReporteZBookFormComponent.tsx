@@ -48,7 +48,7 @@ import { REPORT_Z_ACTIONS } from '../../reducers/reporteZ.actions'
 const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
   toggleDrawer,
   isOpenDrawer,
-  isPurchase,
+  typeOperation,
   dispatchInvoice,
   editInvoice,
 }) => {
@@ -85,8 +85,8 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
   }, [])
 
   const mainWord = useMemo(() => {
-    return isPurchase ? 'Compra' : 'Venta'
-  }, [isPurchase])
+    return typeOperation === 0 ? 'Compra' : 'Venta'
+  }, [typeOperation])
 
   const currentAlicuotas: IAlicuotas[] = useMemo(() => {
     const alicuotas = localStorage.getItem(
@@ -832,8 +832,6 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
       data = parseOnSubmitData(data)
       const isUpdate = !!(editInvoice.id && editInvoice.id > 0)
       let word = 'guardada'
-      const typeOperation = isPurchase ? 0 : 1
-
       if (isUpdate) {
         word = 'modificada'
 
@@ -1073,7 +1071,7 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
               islr_concept: editInvoice.islr_payment_concept,
             }}
             watchTypePaymentIslr={watchTypePaymentIslr}
-            isPurchase={isPurchase}
+            typeOperation={typeOperation}
             watchPercentageRetainedIva={watchPercentageRetainedIva}
           />
         </Tab>
@@ -1085,7 +1083,7 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
             removeCreditNoteHandler={onSubmitRemoveNotesHandler}
             typeInvoice={1}
             lastMonthRecords={[]}
-            isPurchase
+            typeOperation={1}
             alicuotas={currentAlicuotas}
             isReportZ={true}
           />
@@ -1098,7 +1096,7 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
             removeCreditNoteHandler={onSubmitRemoveNotesHandler}
             typeInvoice={0}
             lastMonthRecords={[]}
-            isPurchase
+            typeOperation={1}
             alicuotas={currentAlicuotas}
             isReportZ={true}
           />

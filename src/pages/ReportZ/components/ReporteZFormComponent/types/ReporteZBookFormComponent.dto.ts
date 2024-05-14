@@ -36,5 +36,5 @@ export interface IReporteZBookFormComponet {
   isOpenDrawer: boolean
   dispatchInvoice: (action: IPurchaseReportZActionReducer) => void
   editInvoice: IFormReporteZBook
-  isPurchase: boolean
+  typeOperation: number
 }

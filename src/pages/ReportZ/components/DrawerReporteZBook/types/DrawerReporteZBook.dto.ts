@@ -6,5 +6,5 @@ export interface IDrawerReporteZBook {
   toggleDrawer: () => void
   dispatchInvoice: (value: IPurchaseReportZActionReducer) => void
   editInvoice: IFormReporteZBook
-  isPurchase: boolean
+  typeOperation: number
 }

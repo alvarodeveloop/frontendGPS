@@ -5,7 +5,6 @@ import { Col, Form, Row, Tab } from 'react-bootstrap'
 import CustomButton from '@main/components/Buttons/Button'
 import CustomTabs from '@main/components/Tabs/CustomTabs'
 import { ICreditNotesForm } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
-import FormCreditNotesByInvoices from '@main/components/FormCreditNotes/FormCreditNotesByInvoices'
 import { IPurchaseBookFormComponet } from '../PurchaseFormComponent/types/PurchaseBookFormComponent.dto'
 import {
   displayToastErrorMessages,
@@ -16,6 +15,7 @@ import { IErrorAxios } from '@main/common/errorAxios.dto'
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
 import { BUY_BOOK_ACTIONS } from '@main/pages/BuySellBook/reducer/buyBook.actions'
 import { IAlicuotas } from '@main/pages/Alicuota/models/Alicuota.dto'
+import FormCreditNotes from '@main/components/FormCreditNotes/FormCreditNotes'
 
 const DrawerPurchaseNoteBook: React.FC<
   Omit<IPurchaseBookFormComponet, 'editPurchase'>
@@ -24,7 +24,7 @@ const DrawerPurchaseNoteBook: React.FC<
   isOpenDrawer,
   lastMonthRecords,
   dispatchPurchase,
-  isPurchase,
+  typeOperation,
 }) => {
   const [tabs, setTabs] = useState<string>('nota_debito')
   const [keepOpenForm, setKeepFormOpen] = useState<number>(0)
@@ -144,7 +144,7 @@ const DrawerPurchaseNoteBook: React.FC<
         return
       }
       const notes = creditNotes.concat(debitNotes)
-      await buySellBookRoutes.storeNotes(notes, isPurchase)
+      await buySellBookRoutes.storeNotes(notes, typeOperation)
       clearForm()
       const plural = notes.length > 1 ? 's' : ''
 
@@ -179,25 +179,27 @@ const DrawerPurchaseNoteBook: React.FC<
             id="fill-tab-buySellBookPurchaseForm"
           >
             <Tab eventKey={'nota_debito'} title="Nota Debito">
-              <FormCreditNotesByInvoices
+              <FormCreditNotes
                 creditNotes={debitNotes}
                 onSubmitHandler={onSubmitNotesHandler}
                 removeCreditNoteHandler={onSubmitRemoveNotesHandler}
                 typeInvoice={1}
                 lastMonthRecords={lastMonthRecords}
-                isPurchase
+                typeOperation={typeOperation}
                 alicuotas={currentAlicuotas}
+                isSpecial={0}
               />
             </Tab>
             <Tab eventKey={'nota_credito'} title="Nota Credito">
-              <FormCreditNotesByInvoices
+              <FormCreditNotes
                 creditNotes={creditNotes}
                 onSubmitHandler={onSubmitNotesHandler}
                 removeCreditNoteHandler={onSubmitRemoveNotesHandler}
                 typeInvoice={0}
                 lastMonthRecords={lastMonthRecords}
-                isPurchase
+                typeOperation={typeOperation}
                 alicuotas={currentAlicuotas}
+                isSpecial={0}
               />
             </Tab>
           </CustomTabs>

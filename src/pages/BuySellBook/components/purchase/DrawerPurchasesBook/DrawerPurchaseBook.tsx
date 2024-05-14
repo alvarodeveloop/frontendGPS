@@ -3,6 +3,7 @@ import 'react-modern-drawer/dist/index.css'
 import CustomDrawer from '@main/components/Drawer/CustomDrawer'
 import { IDrawerPurchaseBook } from './types/DrawerPurchaseBook.dto'
 import PurchaseBookFormComponent from '../PurchaseFormComponent/PurchaseBookFormComponent'
+import { getTypeWord } from '@main/pages/BuySellBook/hooks/getReducer.hook'
 
 const DrawerPurchaseBook: React.FC<IDrawerPurchaseBook> = ({
   isOpen,
@@ -10,11 +11,11 @@ const DrawerPurchaseBook: React.FC<IDrawerPurchaseBook> = ({
   dispatchPurchase,
   editPurchase,
   lastMonthRecords,
-  isPurchase,
+  typeOperation,
 }) => {
   const word = useMemo(() => {
-    return isPurchase ? 'Compras' : 'Ventas'
-  }, [isPurchase])
+    return getTypeWord(typeOperation)
+  }, [typeOperation])
   return (
     <CustomDrawer
       isOpen={isOpen}
@@ -28,7 +29,7 @@ const DrawerPurchaseBook: React.FC<IDrawerPurchaseBook> = ({
           dispatchPurchase={dispatchPurchase}
           editPurchase={editPurchase}
           lastMonthRecords={lastMonthRecords}
-          isPurchase={isPurchase}
+          typeOperation={typeOperation}
         />
       )}
     </CustomDrawer>

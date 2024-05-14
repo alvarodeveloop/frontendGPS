@@ -13,59 +13,40 @@ import {
 } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
 
 export default {
-  getPurchases: (customFilters: ICustomFiltersPurchaseBook) => {
+  getInvoices: (
+    customFilters: ICustomFiltersPurchaseBook,
+    typeOperation: number
+  ) => {
     const copyFilters: ICustomFiltersPurchaseBook = JSON.parse(
       JSON.stringify(customFilters)
     )
     const buildParams = buildQueryParams(copyFilters)
     return AxiosInstance.get<GetPurchaseOperationsResult>(
-      `buySellBook/getPurchases?${buildParams}`
+      `buySellBook/getInvoices/${typeOperation}?${buildParams}`
     )
   },
-  storePurchase: (body: IFormPurchaseBook) => {
-    return AxiosInstance.post(`buySellBook`, body)
+  storeInvoice: (body: IFormPurchaseBook, typeOperation: number) => {
+    return AxiosInstance.post(
+      `buySellBook?typeOperation=${typeOperation}`,
+      body
+    )
   },
 
-  updatePurchase: (id: number, body: IFormPurchaseBook) => {
+  updateInvoice: (id: number, body: IFormPurchaseBook) => {
     return AxiosInstance.patch(`buySellBook/${id}`, body)
   },
 
-  deletePurchase: (id: number) => {
+  deleteInvoice: (id: number) => {
     return AxiosInstance.delete(`buySellBook/${id}`)
   },
 
-  getSumTotalPurchase: (customFilters: ICustomFiltersPurchaseBook) => {
+  getSumTotalInvoice: (
+    customFilters: ICustomFiltersPurchaseBook,
+    typeOperation: number
+  ) => {
     const buildParams = buildQueryParams(customFilters)
     return AxiosInstance.get<ITotalSUmPurchaseBook>(
-      `buySellBook/getPurchases/totalSumados?${buildParams}`
-    )
-  },
-
-  getSales: (customFilters: ICustomFiltersPurchaseBook) => {
-    const copyFilters: ICustomFiltersPurchaseBook = JSON.parse(
-      JSON.stringify(customFilters)
-    )
-    const buildParams = buildQueryParams(copyFilters)
-    return AxiosInstance.get<GetPurchaseOperationsResult>(
-      `buySellBook/getSales?${buildParams}`
-    )
-  },
-  storeSales: (body: IFormPurchaseBook) => {
-    return AxiosInstance.post(`buySellBook/sales`, body)
-  },
-
-  updateSales: (id: number, body: IFormPurchaseBook) => {
-    return AxiosInstance.patch(`buySellBook/sales/${id}`, body)
-  },
-
-  deleteSales: (id: number) => {
-    return AxiosInstance.delete(`buySellBook/sales/${id}`)
-  },
-
-  getSumTotalSales: (customFilters: ICustomFiltersPurchaseBook) => {
-    const buildParams = buildQueryParams(customFilters)
-    return AxiosInstance.get<ITotalSUmPurchaseBook>(
-      `buySellBook/getSales/totalSumados?${buildParams}`
+      `buySellBook/getInvoices/totalSumados/${typeOperation}?${buildParams}`
     )
   },
 
@@ -76,7 +57,7 @@ export default {
   },
 
   fetchAllNotes: (
-    isPurchase: number,
+    typeOperation: number,
     customFilters: ICustomFiltersPurchaseBook
   ) => {
     const copyFilters: ICustomFiltersPurchaseBook = JSON.parse(
@@ -84,7 +65,7 @@ export default {
     )
     const buildParams = buildQueryParams(copyFilters)
     return AxiosInstance.get<ICreditNotesDisplay[]>(
-      `buySellBook/getAllNotes?isPurchase=${isPurchase}&${buildParams}`
+      `buySellBook/getAllNotes?typeOperation=${typeOperation}&${buildParams}`
     )
   },
 
@@ -94,10 +75,10 @@ export default {
     )
   },
 
-  storeNotes: (notes: ICreditNotesForm[], isPurchase: boolean) => {
+  storeNotes: (notes: ICreditNotesForm[], typeOperation: number) => {
     return AxiosInstance.post(`buySellBook/storeNotes`, {
       notes,
-      isPurchase,
+      typeOperation: typeOperation.toString(),
     })
   },
 

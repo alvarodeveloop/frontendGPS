@@ -23,6 +23,5 @@ export interface PurchaseBookMainFormComponentDto<T extends FieldValues> {
     islr_concept: string
   }
   watchTypePaymentIslr: string
-  isPurchase: boolean
-  watchPercentageRetainedIva: number
+  typeOperation: number
 }

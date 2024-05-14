@@ -5,9 +5,9 @@ import { formatNumbersWithDecimas } from '@main/utils/numbers'
 
 const TableReporteZBookTotal: React.FC<ITableReporteZBookTotalComponent> = ({
   state,
-  isPurchase,
+  typeOperation,
 }) => {
-  const word = isPurchase ? 'COMPRAS' : 'VENTAS'
+  const word = typeOperation === 0 ? 'COMPRAS' : 'VENTAS'
   const renderTotalAmounts = (text: string, total: number | undefined) => (
     <Col>
       <p className="mainWordMobileTotal">{text}</p>

@@ -5,7 +5,8 @@ import {
 } from '../reducers/purchaseReporteZ.reducer'
 import { SaleReportZReducer } from '../reducers/saleReporteZ.reducer'
 
-export const GetReducerReporteZ = (isPurchase: boolean) => {
-  const reducer = isPurchase ? PurchaseReportZReducer : SaleReportZReducer
+export const GetReducerReporteZ = (typeOperation: number) => {
+  const reducer =
+    typeOperation === 0 ? PurchaseReportZReducer : SaleReportZReducer
   return useReducer(reducer, ReportZInitialState)
 }

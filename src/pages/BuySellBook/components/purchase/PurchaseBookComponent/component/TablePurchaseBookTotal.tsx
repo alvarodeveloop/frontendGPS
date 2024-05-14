@@ -2,12 +2,14 @@ import React from 'react'
 import { Col, Row, Table } from 'react-bootstrap'
 import { ITablePurchaseBookTotalComponent } from '../types/PurchaseBookComponent.dto'
 import { formatNumbersWithDecimas } from '@main/utils/numbers'
+import { getTypeWord } from '@main/pages/BuySellBook/hooks/getReducer.hook'
 
 const TablePurchaseBookTotal: React.FC<ITablePurchaseBookTotalComponent> = ({
   state,
-  isPurchase,
+  typeOperation,
 }) => {
-  const word = isPurchase ? 'COMPRAS' : 'VENTAS'
+  const word = getTypeWord(typeOperation).toUpperCase()
+  const word2 = word === 'GASTOS' ? 'INTERNOS' : 'INTERNAS'
   const renderTotalAmounts = (text: string, total: number | undefined) => (
     <Col>
       <p className="mainWordMobileTotal">{text}</p>
@@ -39,12 +41,16 @@ const TablePurchaseBookTotal: React.FC<ITablePurchaseBookTotalComponent> = ({
           </thead>
           <tbody className="text-center">
             <tr>
-              <td>{word} INTERNAS NO GRAVADAS</td>
+              <td>
+                {word} {word2} NO GRAVADAS
+              </td>
               <td>{state.graphicResults.total_without_iva}</td>
               <td></td>
             </tr>
             <tr>
-              <td>{word} INTERNAS GRAVADAS POR ALICUOTA GENERAL</td>
+              <td>
+                {word} {word2} GRAVADAS POR ALICUOTA GENERAL
+              </td>
               <td>{state.graphicResults.total_base}</td>
               <td>{state.graphicResults.total_iva}</td>
             </tr>
@@ -64,14 +70,14 @@ const TablePurchaseBookTotal: React.FC<ITablePurchaseBookTotalComponent> = ({
       <Col className="d-block d-sm-none">
         <Row className="divTotalTableTotalMobile">
           {renderTotalAmounts(
-            `${word} INTERNAS NO GRAVADA:`,
+            `${word} ${word2} NO GRAVADA:`,
             state.graphicResults.total_without_iva
           )}
           {renderTotalAmounts('IMPUESTO:', 0)}
         </Row>
         <Row className="divTotalTableTotalMobile">
           {renderTotalAmounts(
-            `${word} INTERNAS GRAVADAS:`,
+            `${word} ${word2} GRAVADAS:`,
             state.graphicResults.total_base
           )}
           {renderTotalAmounts('IMPUESTO:', state.graphicResults.total_iva)}

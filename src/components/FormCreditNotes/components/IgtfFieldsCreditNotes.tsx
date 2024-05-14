@@ -9,11 +9,11 @@ import { Col, Row } from 'react-bootstrap'
 const IgtfFieldsCreditNotes: React.FC<
   IIgtfFieldsCreditNotes<ICreditNotesForm>
 > = ({
-  isPurchase,
+  typeOperation,
   register,
   errors,
   igtfAmountHandler,
-  isSpecial,
+  companySlice,
   watchBaseIgtf,
 }) => {
   /**
@@ -28,7 +28,7 @@ const IgtfFieldsCreditNotes: React.FC<
     return () => clearTimeout(delayDebounceFn)
   }, [watchBaseIgtf, igtfAmountHandler])
 
-  if (isPurchase || (!isPurchase && isSpecial)) {
+  if (typeOperation === 1 && companySlice.currentCompany.is_special) {
     return (
       <Row className="">
         <Col xs={12} md={6} lg={6}>

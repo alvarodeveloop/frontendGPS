@@ -54,7 +54,7 @@ export default {
   },
 
   fetchAllNotes: (
-    isPurchase: number,
+    typeOperation: number,
     customFilters: ICustomFiltersReporteZBook
   ) => {
     const copyFilters: ICustomFiltersReporteZBook = JSON.parse(
@@ -62,7 +62,7 @@ export default {
     )
     const buildParams = buildQueryParams(copyFilters)
     return AxiosInstance.get<ICreditNotesDisplay[]>(
-      `report-z/getAllNotes?isPurchase=${isPurchase}&${buildParams}`
+      `report-z/getAllNotes?isPurchase=${typeOperation}&${buildParams}`
     )
   },
 
@@ -72,10 +72,10 @@ export default {
     )
   },
 
-  storeNotes: (notes: ICreditNotesForm[], isPurchase: boolean) => {
+  storeNotes: (notes: ICreditNotesForm[], typeOperation: number) => {
     return AxiosInstance.post(`report-z/storeNotes`, {
       notes,
-      isPurchase,
+      typeOperation,
     })
   },
 }

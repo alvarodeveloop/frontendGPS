@@ -1,5 +1,6 @@
 import { IAlicuotas } from '@main/pages/Alicuota/models/Alicuota.dto'
 import { ILastMonthRecords } from '@main/pages/BuySellBook/types/BuySellBook.dto'
+import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto'
 import { FieldErrors, UseFormRegister } from 'react-hook-form'
 
 export interface ICreditNotesData {
@@ -46,7 +47,7 @@ export interface IFormCreditNotesComponent {
   typeInvoice: number //0 credito | 1 debito
   isSpecial: number //0 ordinario | 1 especial
   lastMonthRecords: ILastMonthRecords[]
-  isPurchase?: boolean
+  typeOperation?: number
   itsJustCurrently?: boolean
   alicuotas: IAlicuotas[]
   isReportZ?: boolean
@@ -64,11 +65,11 @@ export interface IExistNoteToUpdate {
 
 export interface IIgtfFieldsCreditNotes<T extends ICreditNotesForm> {
   register: UseFormRegister<T>
-  isPurchase?: boolean
+  typeOperation?: number
   errors: FieldErrors<T>
   igtfAmountHandler: (value: number) => void
-  isSpecial: number
   watchBaseIgtf: number
+  companySlice: ICompaniesStoreSlice
 }
 
 export interface ITableCreditNotes {

@@ -2,10 +2,10 @@ import { IInitalReducerReporteZBook } from '@main/pages/ReportZ/types/ReporteZ.d
 
 export interface IReporteZBookDesktopComponent {
   idPeriod: number
-  isPurchase: boolean
+  typeOperation: number
 }
 
 export interface ITableReporteZBookTotalComponent {
   state: IInitalReducerReporteZBook
-  isPurchase: boolean
+  typeOperation: number
 }

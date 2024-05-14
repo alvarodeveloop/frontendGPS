@@ -38,31 +38,30 @@ ChartJS.register(ArcElement, Tooltip, Legend)
 
 const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
   idPeriod,
-  isPurchase,
+  typeOperation,
 }) => {
   const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
   const [displayNotes, setDisplayNotes] = useState<boolean>(false)
-  const [state, dispatch] = GetReducerReporteZ(isPurchase)
+  const [state, dispatch] = GetReducerReporteZ(typeOperation)
 
   const [changeByPagination, setChangeByPagination] = useState<boolean>(false)
   const navigate = useNavigate()
   const idPeriodRef = useRef(idPeriod)
-  const word = isPurchase ? 'Compras' : 'Ventas'
+  const word = typeOperation === 0 ? 'Compras' : 'Ventas'
 
   const fetchData = useCallback(
-    async (isPurchaseParam: boolean) => {
+    async (typeOperationParam: number) => {
       try {
-        const typeOperation = isPurchaseParam ? 0 : 1
         const result = await reporteZRoutes.getInvoices(
           state.customFilters,
-          typeOperation
+          typeOperationParam
         )
 
         let totalSumGraphics = undefined
         if (state.customFilters.isFullFetched) {
           totalSumGraphics = await reporteZRoutes.getSumTotalInvoices(
             state.customFilters,
-            typeOperation
+            typeOperationParam
           )
         }
 
@@ -90,14 +89,14 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
   useEffect(() => {
     const isConfigValidated = ValidationConfig()
     if (state.shouldFetchData && isConfigValidated) {
-      fetchData(isPurchase)
+      fetchData(typeOperation)
     } else if (!isConfigValidated) {
       displayToastErrorMessages(
         'Debe completar el registro de empresas o cargar las alicuotas'
       )
       navigate('/internal')
     }
-  }, [state.shouldFetchData, fetchData, navigate, isPurchase])
+  }, [state.shouldFetchData, fetchData, navigate, typeOperation])
 
   useEffect(() => {
     if (idPeriod !== idPeriodRef.current) {
@@ -138,8 +137,8 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
   const deletePurchaseActionHandler = async (id: number) => {
     try {
       await reporteZRoutes.deletePurchase(id)
-      const word = isPurchase ? 'Compra' : 'Anulada'
-      displayToastSuccessMessages(`${word} removida con éxito`)
+      const word = typeOperation === 0 ? 'Compra' : 'Venta'
+      displayToastSuccessMessages(`${word} anulada con éxito`)
       displayModalDeleteHandler()
       dispatch({
         type: REPORT_Z_ACTIONS.FETCH_PURCHASES,
@@ -290,7 +289,7 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
     <>
       {state.isLoading && <LoadingComponent />}
       <Row className="justify-content-between mt-4 align-items-center g-0">
-        <TableReporteZBookTotal state={state} isPurchase={isPurchase} />
+        <TableReporteZBookTotal state={state} typeOperation={typeOperation} />
         <Col
           xl={3}
           className="graphicDoughnutContainer d-none d-xl-flex justify-content-center"
@@ -369,7 +368,7 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
         <TableNotesReporteZBook
           customFilters={state.customFilters}
           downloadVoucherRetainedPdfByNote={downloadVoucherRetainedPdfByNote}
-          isPurchase={isPurchase}
+          typeOperation={typeOperation}
         />
       )}
       <ReporteZAccordionMobileBookComponent
@@ -397,13 +396,13 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
         isOpen={state.isOpenDrawerReporteZ}
         dispatchInvoice={dispatch}
         editInvoice={state.editReporteZRecord}
-        isPurchase={isPurchase}
+        typeOperation={typeOperation}
       />
       <DrawerReporteZNoteBook
         toggleDrawer={toggleDrawerNotes}
         isOpenDrawer={state.isOpenDrawerNotesReporteZ}
         dispatchInvoice={dispatch}
-        isPurchase={isPurchase}
+        typeOperation={typeOperation}
       />
       <DrawerReporteZFilterBook
         toggleDrawer={toggleDrawerFilter}
