@@ -12,7 +12,7 @@ const DrawerReporteZBook: React.FC<IDrawerReporteZBook> = ({
   editInvoice,
 }) => {
   const word = useMemo(() => {
-    return typeOperation ? 'Compras' : 'Ventas'
+    return typeOperation === 0 ? 'Compras' : 'Ventas'
   }, [typeOperation])
   return (
     <CustomDrawer

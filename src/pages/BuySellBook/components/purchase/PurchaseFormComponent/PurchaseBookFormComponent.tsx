@@ -791,8 +791,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       excempt_amount: Number(data.excempt_amount ?? 0),
       tax_iva: Number(data.tax_iva),
       total: Number(data.total),
-      igtf_base: Number(data.igtf_base),
-      igtf_total: Number(data.igtf_total),
+      igtf_base: Number(data.igtf_base ?? 0),
+      igtf_total: Number(data.igtf_total ?? 0),
       iva_retained_amount: Number(data.iva_retained_amount),
       iva_retained_percentage: Number(data.iva_retained_percentage),
       isRegisteredProvider: readonlyProviderFields,
@@ -845,7 +845,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         await buySellBookRoutes.storeInvoice(data, typeOperation)
       }
 
-      displayToastSuccessMessages(`${mainWord} ${word} con éxito`)
+      const singularPhrase = mainWord.substring(0, mainWord.length - 1)
+      displayToastSuccessMessages(`${singularPhrase} ${word} con éxito`)
       dispatchPurchase({
         type: BUY_BOOK_ACTIONS.FETCH_PURCHASES,
         payload: {

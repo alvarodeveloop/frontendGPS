@@ -85,6 +85,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
       base: 0,
       base_excenta: 0,
       igtf_base: 0,
+      igtf_total: 0,
       alicuota: alicuotas[0].alicuota,
     },
   })
@@ -460,7 +461,7 @@ const FormCreditNotes: React.FC<IFormCreditNotesComponent> = ({
   }
 
   const renderIdInvoiceAffectedField = () => {
-    if (lastMonthRecords.length > 0) {
+    if (lastMonthRecords.length > 0 && !itsJustCurrently) {
       return (
         <CustomSelectPicker
           options={optionInvoices}

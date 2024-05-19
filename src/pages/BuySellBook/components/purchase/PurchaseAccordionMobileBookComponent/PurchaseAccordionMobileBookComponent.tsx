@@ -81,12 +81,18 @@ export const PurchaseAccordionMobileBookComponent: React.FC<
                   </Row>
                   <Row className="mt-4">
                     <Col className="text-center" xs={6}>
-                      <p className="labelInfoAccordion">Voucher Retención</p>
+                      <p className="labelInfoAccordion">Comprobante Iva</p>
                       {purchase.voucher}
                     </Col>
+                  </Row>
+                  <Row className="mt-4">
                     <Col className="text-center" xs={6}>
                       <p className="labelInfoAccordion">ISLR Retenido</p>
                       {purchase.islr_total}
+                    </Col>
+                    <Col className="text-center" xs={6}>
+                      <p className="labelInfoAccordion">ISLR Comprobante</p>
+                      {purchase.islr_voucher}
                     </Col>
                   </Row>
                   <Row className="mt-4">

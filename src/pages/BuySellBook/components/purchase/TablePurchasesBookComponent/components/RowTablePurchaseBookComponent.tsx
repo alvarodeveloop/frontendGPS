@@ -8,6 +8,8 @@ import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
 import { displayToastErrorMessages } from '@main/utils/generalConfigsToast'
 import { CommonTypeTransactionsEnum } from '@main/utils/commonTypeTransactionsContaduria'
 import { Dropdown, DropdownButton } from 'react-bootstrap'
+import { PDFDownloadLink } from '@react-pdf/renderer'
+import PdfIvaRetained from '@main/components/Pdf/retainedIva/pdfRetainedIva'
 
 const RowTablePurchaseBookComponent: React.FC<
   ITablePurchaseBookRowComponent
@@ -17,7 +19,8 @@ const RowTablePurchaseBookComponent: React.FC<
   purchase,
   index,
   changeByPagination,
-  downloadVoucherRetainedPdf,
+  typeOperation,
+  companySelector,
 }) => {
   const [notes, setNotes] = useState<ICreditNotesForm[]>([])
   const [expandedRows, setExpandedRows] = useState<number[]>([])
@@ -123,31 +126,35 @@ const RowTablePurchaseBookComponent: React.FC<
               Eliminar
             </Dropdown.Item>
             {purchase.voucher && (
-              <Dropdown.Item
-                onClick={() =>
-                  downloadVoucherRetainedPdf(
-                    purchase.id,
-                    purchase.nro_invoice,
-                    true
-                  )
+              <PDFDownloadLink
+                document={
+                  <PdfIvaRetained
+                    body={purchase}
+                    typeOperation={typeOperation}
+                    companySelector={companySelector}
+                  />
                 }
+                fileName="comprobante_retencion_test.pdf"
+                className="dropdown-item"
               >
                 Retencion de IVA
-              </Dropdown.Item>
+              </PDFDownloadLink>
             )}
 
             {purchase.islr_voucher && (
-              <Dropdown.Item
-                onClick={() =>
-                  downloadVoucherRetainedPdf(
-                    purchase.id,
-                    purchase.nro_invoice,
-                    false
-                  )
+              <PDFDownloadLink
+                document={
+                  <PdfIvaRetained
+                    body={purchase}
+                    typeOperation={typeOperation}
+                    companySelector={companySelector}
+                  />
                 }
+                fileName="test.pdf"
+                className="dropdown-item"
               >
                 Retencion de ISLR
-              </Dropdown.Item>
+              </PDFDownloadLink>
             )}
           </DropdownButton>
         </td>
@@ -169,7 +176,7 @@ const RowTablePurchaseBookComponent: React.FC<
           Iva Retenido {renderNoteFields(`${purchase.iva_retained_amount}`)}
         </td>
         <td className="trExpansibleStyle">
-          Alicuota {renderNoteFields(`${purchase.iva_retained_percentage}`)}
+          Alicuota {renderNoteFields(`${purchase.iva_retained_percentage}%`)}
         </td>
         <td className="trExpansibleStyle">
           Voucher {renderNoteFields(purchase.voucher)}

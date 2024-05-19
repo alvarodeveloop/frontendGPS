@@ -13,9 +13,15 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
 }) => {
   const dispatch: AppDispatch = useAppDispatch()
 
-  const [selectedCompany, setSelectedCompany] = useState<string>(
-    currentCompany.razon_social
-  )
+  const [selectedCompany, setSelectedCompany] = useState<{
+    razon_social: string
+    rif: string
+    direccion: string
+  }>({
+    direccion: currentCompany.direccion,
+    razon_social: currentCompany.razon_social,
+    rif: currentCompany.rif,
+  })
 
   const [isSpecial, setIspecial] = useState<boolean>(false)
 
@@ -25,9 +31,12 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
 
   const currentPeriods = useMemo(() => {
     const periods = companies.find(
-      (company) => company.razon_social === selectedCompany
+      (company) => company.razon_social === selectedCompany.razon_social
     )?.periods
-    if (periods?.length && currentCompany.razon_social !== selectedCompany) {
+    if (
+      periods?.length &&
+      currentCompany.razon_social !== selectedCompany.razon_social
+    ) {
       setSelectedPeriod(periods[0].id)
     }
 
@@ -39,7 +48,11 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
       (element) => element.razon_social === e.target.value
     )
     if (!company) return
-    setSelectedCompany(company.razon_social)
+    setSelectedCompany({
+      direccion: company.direccion,
+      razon_social: company.razon_social,
+      rif: company.rif,
+    })
     setIspecial(company.contribuyente_especial)
   }
 
@@ -49,7 +62,7 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
 
   const isAbleToApplyChanges = useMemo(() => {
     return (
-      selectedCompany === currentCompany.razon_social &&
+      selectedCompany.razon_social === currentCompany.razon_social &&
       +selectedPeriod === +currentCompany.idPeriod
     )
   }, [selectedCompany, selectedPeriod, currentCompany])
@@ -61,10 +74,12 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
     if (currentPeriod) {
       dispatch(
         setCurrentCompanyFC(
-          selectedCompany,
+          selectedCompany.razon_social,
           selectedPeriod,
           currentPeriod.period,
-          isSpecial
+          isSpecial,
+          selectedCompany.direccion,
+          selectedCompany.rif
         )
       )
 
@@ -92,7 +107,7 @@ const ModalCompanies: React.FC<IModalCompanies> = ({
             <Form.Select
               aria-label="Companias"
               onChange={companiesChangeHandler}
-              value={selectedCompany}
+              value={selectedCompany.razon_social}
             >
               {companies.map((company, index: number) => (
                 <option

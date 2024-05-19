@@ -11,7 +11,6 @@ const TableCreditNotes: React.FC<ITableCreditNotes> = ({
   creditNotes,
   typeInvoice,
   toggleRow,
-  isSpecial,
   customRemoveCreditNote,
   editCreditNote,
   expandedRows,
@@ -20,6 +19,19 @@ const TableCreditNotes: React.FC<ITableCreditNotes> = ({
     if (window && window.screen.width > 765) return true
     return false
   }, [])
+
+  /**
+   * Funcion para dar formato al renderizado de datos en las celdas de las notas en la tabla
+   * @param { string | number } field
+   * @returns { JSX.Element }
+   */
+  const renderNoteFields = (field: string | number) => {
+    return (
+      <div>
+        <b>{field}</b>
+      </div>
+    )
+  }
 
   if (isGreaterThanTablet) {
     return (
@@ -62,26 +74,44 @@ const TableCreditNotes: React.FC<ITableCreditNotes> = ({
             <RowExpansiblePurchaseBookComponent
               expanded={expandedRows.includes(index)}
             >
-              <td className="trExpansibleStyle" colSpan={2}>
-                <b>Iva:</b> {creditNote.alicuota}% - {creditNote.tax_iva}
+              <td className="trExpansibleStyle">
+                Nro Control
+                {renderNoteFields(creditNote.nro_control)}
               </td>
-              <td className="trExpansibleStyle" colSpan={2}>
-                <b>Base Excenta:</b> {creditNote.base_excenta}
+              <td className="trExpansibleStyle">
+                Fecha {renderNoteFields(creditNote.invoice_date)}
               </td>
-              <td className="trExpansibleStyle" colSpan={1}></td>
+              <td className="trExpansibleStyle">
+                Base Excenta
+                {renderNoteFields(creditNote.base_excenta)}
+              </td>
+              <td className="trExpansibleStyle">
+                Iva {renderNoteFields(`${creditNote.tax_iva}`)}
+              </td>
+              <td className="trExpansibleStyle">
+                Alicuota {renderNoteFields(`${creditNote.alicuota}%`)}
+              </td>
             </RowExpansiblePurchaseBookComponent>
-            {!!isSpecial && (
-              <RowExpansiblePurchaseBookComponent
-                expanded={expandedRows.includes(index)}
-              >
-                <td className="trExpansibleStyle" colSpan={2}>
-                  <b>Iva Retenido: </b>
-                  {creditNote.percentage_retained_iva}% -{' '}
-                  {creditNote.retained_iva}
-                </td>
-                <td className="trExpansibleStyle" colSpan={3}></td>
-              </RowExpansiblePurchaseBookComponent>
-            )}
+            <RowExpansiblePurchaseBookComponent
+              expanded={expandedRows.includes(index)}
+            >
+              <td className="trExpansibleStyle">
+                Iva Retenido {renderNoteFields(`${creditNote.retained_iva}`)}
+              </td>
+              <td className="trExpansibleStyle">
+                Alicuota{' '}
+                {renderNoteFields(`${creditNote.percentage_retained_iva}%`)}
+              </td>
+              <td className="trExpansibleStyle">
+                Comprobante {renderNoteFields(`${creditNote.voucher}`)}
+              </td>
+              <td className="trExpansibleStyle">
+                Igtf Base {renderNoteFields(`${creditNote.igtf_base}`)}
+              </td>
+              <td className="trExpansibleStyle">
+                Igtf Total {renderNoteFields(`${creditNote.igtf_total ?? 0}`)}
+              </td>
+            </RowExpansiblePurchaseBookComponent>
           </React.Fragment>
         ))}
       </CustomTable>
@@ -108,16 +138,22 @@ const TableCreditNotes: React.FC<ITableCreditNotes> = ({
                     {note.base}
                   </Col>
                   <Col className="text-center">
-                    <p className="labelInfoAccordion">Iva - Alicuota</p>
-                    {note.tax_iva} - {note.alicuota}%
+                    <p className="labelInfoAccordion">Base excenta</p>
+                    {note.base_excenta}
                   </Col>
                 </Row>
                 <Row className="mt-4">
                   <Col className="text-center">
-                    <p className="labelInfoAccordion">Base excenta</p>
-                    {note.base_excenta}
+                    <p className="labelInfoAccordion">Iva</p>
+                    {note.tax_iva} - {note.alicuota}%
                   </Col>
                   <Col className="text-center">
+                    <p className="labelInfoAccordion">Alicuota</p>
+                    {note.alicuota}%
+                  </Col>
+                </Row>
+                <Row className="mt-4">
+                  <Col className="text-center" xs={6}>
                     <p className="labelInfoAccordion">Total</p>
                     {note.total}
                   </Col>

@@ -36,6 +36,9 @@ import {
   GetReducerBuySellBook,
   getTypeWord,
 } from '@main/pages/BuySellBook/hooks/getReducer.hook'
+import { useSelector } from 'react-redux'
+import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto'
+import { AppState } from '@main/redux-store/appStore'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -51,6 +54,10 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
   const navigate = useNavigate()
   const idPeriodRef = useRef(idPeriod)
   const word = getTypeWord(typeOperation)
+
+  const companySelector: ICompaniesStoreSlice = useSelector(
+    (state: AppState) => state.companyReducer
+  )
 
   const fetchData = useCallback(
     async (typeOperation: number) => {
@@ -371,6 +378,8 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
           changeByPagination={changeByPagination}
           handleChangePagination={handleChangePagination}
           downloadVoucherRetainedPdf={downloadVoucherRetainedPdf}
+          typeOperation={typeOperation}
+          companySelector={companySelector}
         />
       ) : (
         <TableNotesPurchaseBook

@@ -27,6 +27,8 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
   changeByPagination,
   handleChangePagination,
   downloadVoucherRetainedPdf,
+  typeOperation,
+  companySelector,
 }) => {
   return (
     <>
@@ -42,6 +44,8 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
                 index={index}
                 changeByPagination={changeByPagination}
                 downloadVoucherRetainedPdf={downloadVoucherRetainedPdf}
+                typeOperation={typeOperation}
+                companySelector={companySelector}
               />
             ))}
           </CustomTable>

@@ -60,7 +60,10 @@ export const getValueDateToForms = (date: Date | string) => {
  * @returns { string }
  */
 
-export const getValueDateToDisplay = (date: string) => {
+export const getValueDateToDisplay = (date: Date | string) => {
+  if (typeof date === 'string') {
+    date = new Date(date)
+  }
   const dateToFormat = new Date(date)
   const day = dateToFormat.getDate().toString().padStart(2, '0')
   const month = (dateToFormat.getMonth() + 1).toString().padStart(2, '0')

@@ -174,7 +174,7 @@ const PurchaseBookMainFormComponent: React.FC<
     if (
       (typeOperation === 0 && companySelector.currentCompany.is_special) ||
       (typeOperation === 2 && companySelector.currentCompany.is_special) ||
-      (typeOperation === 1 && watchIsSpecial === 1)
+      (typeOperation === 1 && +watchIsSpecial === 1)
     ) {
       return (
         <>
@@ -229,6 +229,48 @@ const PurchaseBookMainFormComponent: React.FC<
     }
 
     return <></>
+  }
+
+  /**
+   * Funcion para renderizar los campos del igtf
+   * @returns { JSX.Element }
+   */
+  const renderIgtfFields = () => {
+    if (typeOperation === 1 && companySelector.currentCompany.is_special) {
+      return (
+        <Row className="">
+          <Col xs={12} md={6} lg={6}>
+            <Input
+              errors={errors}
+              label="IGTF base (Monto en bss)"
+              name="igtf_base"
+              register={register}
+              type="number"
+              step="0.01"
+            />
+          </Col>
+          <Col xs={12} md={6} lg={6}>
+            <Input
+              errors={errors}
+              label="IGTF total"
+              name="igtf_total"
+              register={register}
+              type="number"
+              step="0.01"
+              readonly
+            />
+          </Col>
+        </Row>
+      )
+    }
+
+    return <></>
+  }
+
+  const renderBodyAccordionName = () => {
+    if (typeOperation === 0) return 'Datos de la Compra'
+    if (typeOperation === 1) return 'Datos de la Venta'
+    if (typeOperation === 2) return 'Datos de los Gastos'
   }
 
   return (
@@ -302,7 +344,7 @@ const PurchaseBookMainFormComponent: React.FC<
       </Accordion.Item>
       <Accordion.Item className="accordionCompany" eventKey="1">
         <Accordion.Header className="headerCompanyAccordion">
-          Datos de la compra
+          {renderBodyAccordionName()}
         </Accordion.Header>
         <Accordion.Body className="accordionCompanyBody">
           <Row className="">
@@ -420,29 +462,7 @@ const PurchaseBookMainFormComponent: React.FC<
               />
             </Col>
           </Row>
-          <Row className="">
-            <Col xs={12} md={6} lg={6}>
-              <Input
-                errors={errors}
-                label="IGTF base (Monto en bss)"
-                name="igtf_base"
-                register={register}
-                type="number"
-                step="0.01"
-              />
-            </Col>
-            <Col xs={12} md={6} lg={6}>
-              <Input
-                errors={errors}
-                label="IGTF total"
-                name="igtf_total"
-                register={register}
-                type="number"
-                step="0.01"
-                readonly
-              />
-            </Col>
-          </Row>
+          {renderIgtfFields()}
         </Accordion.Body>
       </Accordion.Item>
       <Accordion.Item className="accordionCompany" eventKey="2">

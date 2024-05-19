@@ -36,11 +36,13 @@ export const getAllCompanies = createAsyncThunk(
   }
 )
 
-const initialCurrentCompanyState = {
+const initialCurrentCompanyState: ICurrentCompanySlice = {
   idPeriod: 0,
   razon_social: '',
   period: 0,
   is_special: false,
+  direccion: '',
+  rif: '',
 }
 
 const initialState: ICompaniesStoreSlice = {
@@ -60,6 +62,8 @@ export const COMPANY_SLICE = createSlice({
         period: action.payload.period,
         razon_social: action.payload.razon_social,
         is_special: action.payload.is_special,
+        direccion: action.payload.direccion,
+        rif: action.payload.rif,
       }
     },
   },
@@ -97,6 +101,8 @@ const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
       razon_social: companies[0].razon_social,
       period: companies[0].periods[0].period,
       is_special: companies[0].contribuyente_especial,
+      direccion: companies[0].direccion,
+      rif: companies[0].rif,
     }
     localStorage.setItem(
       import.meta.env.VITE_ID_PERIOD_COMPANY_KEY,
@@ -111,11 +117,13 @@ const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
     )
     if (!currentCompany) return initialCurrentCompanyState
 
-    const currentCompanyToStorage = {
+    const currentCompanyToStorage: ICurrentCompanySlice = {
       idPeriod: currentCompany.periods[0].id,
       razon_social: currentCompany.razon_social,
       period: currentCompany.periods[0].period,
       is_special: currentCompany.contribuyente_especial,
+      direccion: currentCompany.direccion,
+      rif: currentCompany.rif,
     }
     return currentCompanyToStorage
   }
@@ -124,7 +132,14 @@ const getCurrentCompany = (companies: ICompanySice[]): ICurrentCompanySlice => {
 }
 
 export const setCurrentCompanyFC =
-  (company: string, idPeriod: number, period: number, is_special: boolean) =>
+  (
+    company: string,
+    idPeriod: number,
+    period: number,
+    is_special: boolean,
+    direccion: string,
+    rif: string
+  ) =>
   (dispatch: AppDispatch) => {
     localStorage.setItem(
       import.meta.env.VITE_ID_PERIOD_COMPANY_KEY,
@@ -136,6 +151,8 @@ export const setCurrentCompanyFC =
         idPeriod,
         period,
         is_special,
+        direccion,
+        rif,
       })
     )
   }

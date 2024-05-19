@@ -3,6 +3,7 @@ import {
   IInitalReducerPurchaseBook,
   IPurchaseOperationsResult,
 } from '@main/pages/BuySellBook/types/BuySellBook.dto'
+import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto'
 
 export interface ITablePurchaseBookComponent {
   state: IInitalReducerPurchaseBook
@@ -15,6 +16,8 @@ export interface ITablePurchaseBookComponent {
     nroInvoice: string,
     isIva: boolean
   ) => Promise<void>
+  typeOperation: number
+  companySelector: ICompaniesStoreSlice
 }
 
 export interface ITablePurchaseBookRowComponent {
@@ -28,4 +31,6 @@ export interface ITablePurchaseBookRowComponent {
     nroInvoice: string,
     isIva: boolean
   ) => Promise<void>
+  typeOperation: number
+  companySelector: ICompaniesStoreSlice
 }
