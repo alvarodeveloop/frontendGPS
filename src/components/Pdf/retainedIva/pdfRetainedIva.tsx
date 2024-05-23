@@ -1,12 +1,6 @@
-import {
-  Page,
-  Text,
-  View,
-  Document,
-  StyleSheet,
-  Font,
-} from '@react-pdf/renderer'
-import RobotoFont from '../fonts/Rotobo.ttf'
+import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer'
+//import OpenSansRegular from '../fonts/open-sans.regular.ttf'
+//import OpenSansBold from '../fonts/OpenSans-Bold.ttf'
 import RetainedIvaInformationPdf from './retainedIvaInformationPdf'
 import HeaderTableIvaRetainedPdf from './headerTableIvaRetainedPdf'
 import BodyTableIvaRetainedPdf from './bodyTableIvaRetainedPdf'
@@ -14,11 +8,6 @@ import { IRetainedIvaPdf } from './types/retainedIva.dto'
 import TitleHeaderTableRetainedIvaPdf from './titleHeaderTableRetainedIvaPdf'
 import TotalTdTableIvaRetainedPdf from './totalTdTableIvaRetainedPdf'
 import { getCurrentDate, getValueDateToDisplay } from '@main/utils/time'
-
-Font.register({
-  family: 'Roboto',
-  src: RobotoFont,
-})
 
 // Create styles
 const styles = StyleSheet.create({
@@ -53,8 +42,7 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
   titleInformation: {
-    fontSize: 8,
-    fontWeight: 'bold',
+    fontSize: 10,
     marginBottom: 5,
   },
   contentInformation: {

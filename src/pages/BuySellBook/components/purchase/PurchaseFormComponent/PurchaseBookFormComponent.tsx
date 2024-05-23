@@ -533,7 +533,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
    * @returns { Promise<void> }
    * @memberof useEffect
    */
-  const fetchNotesToEdit = useCallback(
+  const editInvoiceHandler = useCallback(
     async (dataToEdit: IFormPurchaseBook) => {
       try {
         if (dataToEdit.id && dataToEdit.id > 0) {
@@ -573,15 +573,16 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           setValue('islr_type_payment', dataToEdit.islr_type_payment)
           setValue('islr_voucher', dataToEdit.islr_voucher)
 
-          if (Number(dataToEdit.is_special_provider) === 1) {
-            setTimeout(() => {
+          setTimeout(() => {
+            if (dataToEdit.iva_retained_amount > 0) {
               setValue('iva_retained_amount', dataToEdit.iva_retained_amount)
               setValue(
                 'iva_retained_percentage',
                 dataToEdit.iva_retained_percentage
               )
-            }, 500)
-          }
+              setValue('voucher', dataToEdit.voucher)
+            }
+          }, 500)
 
           const creditNotes = result.data.filter(
             (note) => note.typeInvoice === 0
@@ -732,12 +733,12 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   useEffect(() => {
     if (isOpenDrawer) {
       localStorage.removeItem(import.meta.env.VITE_ISLR_LOCALSTORAGE)
-      fetchNotesToEdit(editPurchase)
+      editInvoiceHandler(editPurchase)
       setTimeout(() => {
         setFocus('nro_rif')
       }, 200)
     }
-  }, [isOpenDrawer, editPurchase, fetchNotesToEdit, setFocus])
+  }, [isOpenDrawer, editPurchase, editInvoiceHandler, setFocus])
 
   /**
    * useEffect para calcular el total en base al cambio de la base de la factura

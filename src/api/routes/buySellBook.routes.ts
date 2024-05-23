@@ -11,6 +11,7 @@ import {
   ICreditNotesDisplay,
   ICreditNotesForm,
 } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
+import { INoteIvaRetainedPdf } from '@main/components/Pdf/retainedIvaNotes/types/retainedIvaNote.dto'
 
 export default {
   getInvoices: (
@@ -81,7 +82,11 @@ export default {
       typeOperation: typeOperation.toString(),
     })
   },
-
+  fetchNotePdfData: (idNote: number) => {
+    return AxiosInstance.get<INoteIvaRetainedPdf>(
+      `buySellBook/getNotePdfData/${idNote}`
+    )
+  },
   downloadRetainedIvaPdf: (idInvoice: number) => {
     return AxiosInstance.get<Buffer>(
       `buySellBook/getIvaRetainedPDF/${idInvoice}`

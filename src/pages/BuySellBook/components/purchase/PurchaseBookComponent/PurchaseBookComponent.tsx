@@ -39,6 +39,8 @@ import {
 import { useSelector } from 'react-redux'
 import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto'
 import { AppState } from '@main/redux-store/appStore'
+import { pdf } from '@react-pdf/renderer'
+import PdfIvaRetainedNote from '@main/components/Pdf/retainedIvaNotes/pdfRetainedIvaNote'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -240,61 +242,26 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
   }
 
   /**
-   * Funcion para descargar los comprobantes de rentencion de iva o islr
-   * @param { number } id
-   * @param { string } nroInvoice
-   * @param { boolean } isIva
-   * @returns { Promise<void> }
+   * Funcion para generar un comprobante de retencion de las notas
+   * @param { number } idNote
    */
-  const downloadVoucherRetainedPdf = async (
-    id: number,
-    nroInvoice: string,
-    isIva: boolean
-  ) => {
+  const fetchNoteDataToPdf = async (idNote: number) => {
     try {
-      const getFunction = isIva
-        ? buySellBookRoutes.downloadRetainedIvaPdf
-        : buySellBookRoutes.downloadRetainedIslrPdf
-      const pdfBuffer = await getFunction(id)
+      const data = await buySellBookRoutes.fetchNotePdfData(idNote)
+      const blob = await pdf(
+        <PdfIvaRetainedNote
+          body={data.data}
+          companySelector={companySelector}
+          typeOperation={typeOperation}
+        />
+      ).toBlob()
 
-      const namePdf = isIva
-        ? 'iva_retencion_factura_'
-        : 'islr_retencion_factura_'
-
-      const linkSource = `data:application/pdf;base64,${pdfBuffer.data}`
-      const downloadLink = document.createElement('a')
-      const fileName = `${namePdf}${nroInvoice}.pdf`
-      downloadLink.href = linkSource
-      downloadLink.download = fileName
-      downloadLink.click()
-      downloadLink.remove()
-    } catch (error) {
-      displayToastErrorMessages(error as AxiosError<IErrorAxios>)
-    }
-  }
-
-  /**
-   * Funcion para descargar el comprobante de rentencion de iva de una nota
-   *  @param { number } id
-   * @param { string } creditNote
-   * @returns { Promise<void> }
-   */
-  const downloadVoucherRetainedPdfByNote = async (
-    id: number,
-    creditNote: string
-  ) => {
-    try {
-      const pdfBuffer = await buySellBookRoutes.downloadRetainedIvaPdfByNote(id)
-
-      const namePdf = 'iva_retencion_nota_'
-
-      const linkSource = `data:application/pdf;base64,${pdfBuffer.data}`
-      const downloadLink = document.createElement('a')
-      const fileName = `${namePdf}${creditNote}.pdf`
-      downloadLink.href = linkSource
-      downloadLink.download = fileName
-      downloadLink.click()
-      downloadLink.remove()
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'document.pdf'
+      link.click()
+      link.remove()
     } catch (error) {
       displayToastErrorMessages(error as AxiosError<IErrorAxios>)
     }
@@ -377,15 +344,14 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
           deletePurchaseHandler={deletePurchaseHandler}
           changeByPagination={changeByPagination}
           handleChangePagination={handleChangePagination}
-          downloadVoucherRetainedPdf={downloadVoucherRetainedPdf}
           typeOperation={typeOperation}
           companySelector={companySelector}
         />
       ) : (
         <TableNotesPurchaseBook
           customFilters={state.customFilters}
-          downloadVoucherRetainedPdfByNote={downloadVoucherRetainedPdfByNote}
           typeOperation={typeOperation}
+          fetchNoteDataToPdf={fetchNoteDataToPdf}
         />
       )}
       <PurchaseAccordionMobileBookComponent
@@ -398,7 +364,7 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
       <ModalNotesMobile
         modalNotes={state.modalNotes}
         onCloseModal={displayModallNotesHandler}
-        downloadVoucherRetainedPdfByNote={downloadVoucherRetainedPdfByNote}
+        fetchNoteDataToPdf={fetchNoteDataToPdf}
       />
 
       <ModalDelete

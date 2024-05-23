@@ -11,11 +11,6 @@ export interface ITablePurchaseBookComponent {
   deletePurchaseHandler: (record: IDeleteRecordPurchaseBook) => void
   changeByPagination: boolean
   handleChangePagination: (offset: number) => void
-  downloadVoucherRetainedPdf: (
-    id: number,
-    nroInvoice: string,
-    isIva: boolean
-  ) => Promise<void>
   typeOperation: number
   companySelector: ICompaniesStoreSlice
 }
@@ -26,11 +21,6 @@ export interface ITablePurchaseBookRowComponent {
   purchase: IPurchaseOperationsResult
   index: number
   changeByPagination: boolean
-  downloadVoucherRetainedPdf: (
-    id: number,
-    nroInvoice: string,
-    isIva: boolean
-  ) => Promise<void>
   typeOperation: number
   companySelector: ICompaniesStoreSlice
 }

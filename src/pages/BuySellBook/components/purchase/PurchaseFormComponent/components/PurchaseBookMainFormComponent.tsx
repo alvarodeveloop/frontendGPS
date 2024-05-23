@@ -48,7 +48,11 @@ const PurchaseBookMainFormComponent: React.FC<
    * useEffect para cargar los datos del islr cuando se esta editando una factura
    */
   useEffect(() => {
-    if (editISlR.idEdit && editISlR.idEdit > 0) {
+    if (
+      editISlR.idEdit &&
+      editISlR.idEdit > 0 &&
+      editISlR.islr_type_payment !== ''
+    ) {
       const concepts = getTypeIslrConcept(editISlR.islr_type_payment)
       setIslrConcepts(concepts)
       setDefaultSearch(editISlR.islr_concept)

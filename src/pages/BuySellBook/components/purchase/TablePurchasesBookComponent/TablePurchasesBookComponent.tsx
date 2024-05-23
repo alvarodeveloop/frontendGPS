@@ -26,7 +26,6 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
   deletePurchaseHandler,
   changeByPagination,
   handleChangePagination,
-  downloadVoucherRetainedPdf,
   typeOperation,
   companySelector,
 }) => {
@@ -43,7 +42,6 @@ const TablePurchasesBookComponent: React.FC<ITablePurchaseBookComponent> = ({
                 key={`tr-purchase-${index}-${purchase.nro_invoice}`}
                 index={index}
                 changeByPagination={changeByPagination}
-                downloadVoucherRetainedPdf={downloadVoucherRetainedPdf}
                 typeOperation={typeOperation}
                 companySelector={companySelector}
               />

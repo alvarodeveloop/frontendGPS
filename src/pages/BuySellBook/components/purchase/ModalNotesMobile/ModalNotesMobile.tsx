@@ -13,7 +13,7 @@ import { CloudDownloadFill } from 'react-bootstrap-icons'
 const ModalNotesMobile: React.FC<IModalNotesMobile> = ({
   modalNotes,
   onCloseModal,
-  downloadVoucherRetainedPdfByNote,
+  fetchNoteDataToPdf,
 }) => {
   const [notas, setNotas] = useState<ICreditNotesDisplay[]>([])
 
@@ -115,12 +115,7 @@ const ModalNotesMobile: React.FC<IModalNotesMobile> = ({
                                 </span>
                               }
                               block
-                              onClick={() =>
-                                downloadVoucherRetainedPdfByNote(
-                                  note.id,
-                                  note.credit_note
-                                )
-                              }
+                              onClick={() => fetchNoteDataToPdf(note.id)}
                             />
                           </RenderTooltip>
                         </Col>

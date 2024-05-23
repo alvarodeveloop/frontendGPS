@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import buySellBookRoutes from '@main/api/routes/buySellBook.routes'
 import { IErrorAxios } from '@main/common/errorAxios.dto'
 import { ICreditNotesDisplay } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
@@ -31,12 +32,14 @@ const theadTable = [
 
 const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
   customFilters,
-  downloadVoucherRetainedPdfByNote,
   typeOperation,
+  fetchNoteDataToPdf,
 }) => {
   const [notes, setNotes] = useState<ICreditNotesDisplay[]>([])
   const [expandedRows, setExpandedRows] = useState<number[]>([])
-
+  /**
+   * Funcion para buscar las notas de la tabla
+   */
   const fetchNotes = useCallback(
     async (customFilters: ICustomFiltersPurchaseBook) => {
       try {
@@ -52,10 +55,17 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
     [typeOperation]
   )
 
+  /**
+   * useEffect para buscar las notas si cambian los filtros
+   */
   useEffect(() => {
     fetchNotes(customFilters)
   }, [fetchNotes, customFilters])
 
+  /**
+   * Funcion para desplegar las celdas ocultas de la tabla
+   * @param { number } index
+   */
   const toggleRow = async (index: number) => {
     const isRowExpanded = expandedRows.includes(index)
     const newExpandedRows = isRowExpanded
@@ -64,6 +74,11 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
     setExpandedRows(newExpandedRows)
   }
 
+  /**
+   * Funcion para renderizar los valores de las celdas ocultas
+   * @param { string | number } field
+   * @returns { JSX.Element }
+   */
   const renderNoteFields = (field: string | number) => {
     return (
       <div>
@@ -71,6 +86,7 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
       </div>
     )
   }
+
   return (
     <Row className="g-0 d-none d-lg-flex">
       <Col>
@@ -122,13 +138,8 @@ const TableNotesPurchaseBook: React.FC<ITableNotesPurchaseBook> = ({
                       <CustomButton
                         type="button"
                         color="red"
+                        onClick={() => fetchNoteDataToPdf(note.id)}
                         text={<CloudDownloadFill />}
-                        onClick={() =>
-                          downloadVoucherRetainedPdfByNote(
-                            note.id,
-                            note.credit_note
-                          )
-                        }
                       />
                     </RenderTooltip>
                   )}

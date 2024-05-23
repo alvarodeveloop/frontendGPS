@@ -10,6 +10,7 @@ import { CommonTypeTransactionsEnum } from '@main/utils/commonTypeTransactionsCo
 import { Dropdown, DropdownButton } from 'react-bootstrap'
 import { PDFDownloadLink } from '@react-pdf/renderer'
 import PdfIvaRetained from '@main/components/Pdf/retainedIva/pdfRetainedIva'
+import IslrRetainedPdf from '@main/components/Pdf/islrRetained/IslrRetainedPdf'
 
 const RowTablePurchaseBookComponent: React.FC<
   ITablePurchaseBookRowComponent
@@ -144,7 +145,7 @@ const RowTablePurchaseBookComponent: React.FC<
             {purchase.islr_voucher && (
               <PDFDownloadLink
                 document={
-                  <PdfIvaRetained
+                  <IslrRetainedPdf
                     body={purchase}
                     typeOperation={typeOperation}
                     companySelector={companySelector}

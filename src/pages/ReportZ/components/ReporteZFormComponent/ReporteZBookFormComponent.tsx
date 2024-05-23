@@ -530,7 +530,7 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
    * @returns { Promise<void> }
    * @memberof useEffect
    */
-  const fetchNotesToEdit = useCallback(
+  const editInvoiceHandler = useCallback(
     async (dataToEdit: IFormReporteZBook) => {
       try {
         if (dataToEdit.id && dataToEdit.id > 0) {
@@ -726,12 +726,12 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
   useEffect(() => {
     if (isOpenDrawer) {
       localStorage.removeItem(import.meta.env.VITE_ISLR_LOCALSTORAGE)
-      fetchNotesToEdit(editInvoice)
+      editInvoiceHandler(editInvoice)
       setTimeout(() => {
         setFocus('nro_rif')
       }, 200)
     }
-  }, [isOpenDrawer, editInvoice, fetchNotesToEdit, setFocus])
+  }, [isOpenDrawer, editInvoice, editInvoiceHandler, setFocus])
 
   /**
    * useEffect para calcular el total en base al cambio de la base de la factura
