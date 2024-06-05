@@ -558,6 +558,27 @@ const PurchaseBookMainFormComponent: React.FC<
               />
             </Col>
           </Row>
+          <Row>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Alcaldia Porcentaje"
+                name="alcaldia_tax_percentage"
+                register={register}
+                type="number"
+              />
+            </Col>
+            <Col xs={10} sm={6}>
+              <Input
+                errors={errors}
+                label="Alcaldia Total"
+                name="alcaldia_tax_total"
+                register={register}
+                type="text"
+                readonly
+              />
+            </Col>
+          </Row>
         </Accordion.Body>
       </Accordion.Item>
     </Accordion>

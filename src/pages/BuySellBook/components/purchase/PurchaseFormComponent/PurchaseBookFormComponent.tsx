@@ -129,6 +129,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
   const watchBaseExcempt = watch('excempt_amount')
   const watchBaseIgtf = watch('igtf_base')
   const watchTypePaymentIslr = watch('islr_type_payment')
+  const alcaldiaTaxPercentage = watch('alcaldia_tax_percentage')
 
   const cleanForm = () => {
     reset({
@@ -160,6 +161,9 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       islr_total: 0,
       islr_type_payment: '',
       islr_voucher: '',
+      islr_seniat_code: '',
+      alcaldia_tax_percentage: 0,
+      alcaldia_tax_total: 0,
       id: 0,
     })
     unableTriggerEffects()
@@ -434,8 +438,12 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           )
         }
 
-        outputResult.currentBase = outComingFinalResult.currentBase
-        outputResult.excemptAmount = outComingFinalResult.exceptAmount
+        outputResult.currentBase = formatNumbersWithDecimas(
+          outComingFinalResult.currentBase
+        )
+        outputResult.excemptAmount = formatNumbersWithDecimas(
+          outComingFinalResult.exceptAmount
+        )
       }
 
       return outputResult
@@ -465,6 +473,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         debitNotes
       )
 
+      debugger
       const amountCalculates = calculateTotalInvoices({
         alicuouta: alicuota,
         base: amountWithNotesCalculated.currentBase,
@@ -472,6 +481,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         igtf_base: baseIgtf,
         igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
       })
+      debugger
       setValue('tax_iva', amountCalculates.totalIva)
       setValue('total', amountCalculates.total)
       setValue('igtf_total', amountCalculates.igtfTotal)
@@ -508,6 +518,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       }
 
       if (base !== amountWithNotesCalculated.currentBase) {
+        debugger
         setValue('base', amountWithNotesCalculated.currentBase)
         shouldExecuteUseEffectBase.current = false
       }
@@ -572,6 +583,11 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
           setValue('islr_total', dataToEdit.islr_total)
           setValue('islr_type_payment', dataToEdit.islr_type_payment)
           setValue('islr_voucher', dataToEdit.islr_voucher)
+          setValue(
+            'alcaldia_tax_percentage',
+            dataToEdit.alcaldia_tax_percentage
+          )
+          setValue('alcaldia_tax_total', dataToEdit.alcaldia_tax_total)
 
           setTimeout(() => {
             if (dataToEdit.iva_retained_amount > 0) {
@@ -696,6 +712,17 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     })
   }, [setValue])
 
+  const onChangeAlcaldiaPercentageHandler = useCallback(
+    (paramTax: number) => {
+      const totalInvoice = parseNumber(getValues('total'))
+      const totalTaxAlcaldia = formatNumbersWithDecimas(
+        (totalInvoice * parseNumber(paramTax)) / 100
+      )
+
+      setValue('alcaldia_tax_total', totalTaxAlcaldia)
+    },
+    [setValue, getValues]
+  )
   /**
    * useEffect trigger de la funcion que limpia el iva retenido si el contribuyente no es especial
    */
@@ -726,6 +753,21 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       setReadonlyProviderFields(false)
     }
   }, [watchRif, onChangeRifHandler])
+
+  /**
+   * useEffect para estar a la escucha del campo de tax de alcaldias
+   */
+  useEffect(() => {
+    if (!shouldExecuteEffectsByEdit.current) {
+      return () => {}
+    }
+
+    const delayDebounceFn = setTimeout(() => {
+      onChangeAlcaldiaPercentageHandler(alcaldiaTaxPercentage)
+    }, 1500)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [alcaldiaTaxPercentage, onChangeAlcaldiaPercentageHandler])
 
   /**
    * useEffect que reacciona al evento de abrir o cerrar el drawer
@@ -804,6 +846,8 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       islr_total: Number(data.islr_total),
       islr_is_accumulated: Number(data.islr_is_accumulated),
       igtf_percentage: Number(import.meta.env.VITE_IGTF_PERCENTAGE),
+      alcaldia_tax_percentage: parseNumber(data.alcaldia_tax_percentage),
+      alcaldia_tax_total: parseNumber(data.alcaldia_tax_total),
       creditNote: creditNotes,
       debitNote: debitNotes,
     }
@@ -1014,6 +1058,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
     setValue('islr_tax_percentage', 0)
     setValue('islr_total', 0)
     setValue('islr_payment_concept', '')
+    setValue('islr_seniat_code', '')
     localStorage.removeItem(import.meta.env.VITE_ISLR_LOCALSTORAGE)
   }, [setValue])
 
@@ -1038,6 +1083,7 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         setValue('islr_tax_percentage', result.islrPercentage)
         setValue('islr_total', result.islrTotal)
         setValue('islr_payment_concept', value.title)
+        setValue('islr_seniat_code', value.seniatCode ?? '')
         localStorage.setItem(
           import.meta.env.VITE_ISLR_LOCALSTORAGE,
           JSON.stringify(value)

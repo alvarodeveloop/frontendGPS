@@ -13,7 +13,6 @@ import reporteZRoutes from '@main/api/routes/reporteZ.routes'
 const ModalNotesReporteZMobile: React.FC<IModalNotesReporteZMobile> = ({
   modalNotes,
   onCloseModal,
-  downloadVoucherRetainedPdfByNote,
 }) => {
   const [notas, setNotas] = useState<ICreditNotesDisplay[]>([])
 
@@ -108,12 +107,6 @@ const ModalNotesReporteZMobile: React.FC<IModalNotesReporteZMobile> = ({
                           type="button"
                           color="red"
                           text={<CloudDownloadFill />}
-                          onClick={() =>
-                            downloadVoucherRetainedPdfByNote(
-                              note.id,
-                              note.credit_note
-                            )
-                          }
                         />
                       </RenderTooltip>
                     )}

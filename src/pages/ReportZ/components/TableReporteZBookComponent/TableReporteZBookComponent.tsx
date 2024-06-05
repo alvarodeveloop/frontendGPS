@@ -26,7 +26,6 @@ const TableReporteZBookComponent: React.FC<ITableReporteZBookComponent> = ({
   deleteInvoiceHandler,
   changeByPagination,
   handleChangePagination,
-  downloadVoucherRetainedPdf,
   editInvoice,
 }) => {
   return (
@@ -42,7 +41,6 @@ const TableReporteZBookComponent: React.FC<ITableReporteZBookComponent> = ({
                 key={`tr-invoice-${index}-${invoice.quantity_invoices}`}
                 index={index}
                 changeByPagination={changeByPagination}
-                downloadVoucherRetainedPdf={downloadVoucherRetainedPdf}
               />
             ))}
           </CustomTable>

@@ -16,7 +16,6 @@ const RowTablePurchaseBookComponent: React.FC<
   invoice,
   index,
   changeByPagination,
-  downloadVoucherRetainedPdf,
   deleteInvoiceHandler,
 }) => {
   const [notes, setNotes] = useState<ICreditNotesForm[]>([])
@@ -120,39 +119,17 @@ const RowTablePurchaseBookComponent: React.FC<
             >
               Eliminar
             </Dropdown.Item>
-            {invoice.voucher && (
-              <Dropdown.Item
-                onClick={() =>
-                  downloadVoucherRetainedPdf(
-                    invoice.id,
-                    invoice.invoice_date,
-                    true
-                  )
-                }
-              >
-                Retencion de IVA
-              </Dropdown.Item>
-            )}
+            {invoice.voucher && <Dropdown.Item>Retencion Iva</Dropdown.Item>}
 
             {invoice.islr_voucher && (
-              <Dropdown.Item
-                onClick={() =>
-                  downloadVoucherRetainedPdf(
-                    invoice.id,
-                    invoice.invoice_date,
-                    false
-                  )
-                }
-              >
-                Retencion de ISLR
-              </Dropdown.Item>
+              <Dropdown.Item>Retencion de ISLR</Dropdown.Item>
             )}
           </DropdownButton>
         </td>
       </tr>
       <RowExpansibleReporteZComponent expanded={expandedRows.includes(index)}>
         <td className="trExpansibleStyle"></td>
-        <td className="trExpansibleStyle">
+        <td className="trExpansibleStyle" colSpan={2}>
           Compras Excentas de Iva: {renderNoteFields(invoice.excempt_amount)}
         </td>
         <td className="trExpansibleStyle">
@@ -177,7 +154,12 @@ const RowTablePurchaseBookComponent: React.FC<
         <td className="trExpansibleStyle">
           ISLR Voucher: {renderNoteFields(invoice.islr_voucher)}
         </td>
-        <td className="trExpansibleStyle" colSpan={3}></td>
+        <td className="trExpansibleStyle">
+          Alcaldia % {renderNoteFields(invoice.alcaldia_tax_percentage)}
+        </td>
+        <td className="trExpansibleStyle">
+          Alcaldia Total {renderNoteFields(invoice.alcaldia_tax_total)}
+        </td>
       </RowExpansibleReporteZComponent>
       {notes.map((note, indexNote) => (
         <RowExpansibleReporteZComponent

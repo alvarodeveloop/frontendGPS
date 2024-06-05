@@ -16,8 +16,6 @@ import ModalDelete from '@main/components/ModalDelete/ModalDelete'
 import { EyeFill } from 'react-bootstrap-icons'
 import { ValidationConfig } from '@main/utils/validateConfigurationsSettled'
 import { useNavigate } from 'react-router-dom'
-import { AxiosError } from 'axios'
-import { IErrorAxios } from '@main/common/errorAxios.dto'
 import { IReporteZBookDesktopComponent } from './types/ReporteZBookComponent.dto'
 import TableReporteZBookComponent from '../TableReporteZBookComponent/TableReporteZBookComponent'
 import DrawerReporteZFilterBook from '../DrawerReporteZFilterBook/DrawerReporteZFilterBook'
@@ -48,7 +46,6 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
   const navigate = useNavigate()
   const idPeriodRef = useRef(idPeriod)
   const word = typeOperation === 0 ? 'Compras' : 'Ventas'
-
   const fetchData = useCallback(
     async (typeOperationParam: number) => {
       try {
@@ -193,6 +190,9 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
             islr_type_payment: purchaseEdit.islr_type_payment,
             id: purchaseEdit.id,
             islr_voucher: purchaseEdit.islr_voucher,
+            islr_seniat_code: purchaseEdit.islr_seniat_code,
+            alcaldia_tax_percentage: purchaseEdit.alcaldia_tax_percentage,
+            alcaldia_tax_total: purchaseEdit.alcaldia_tax_total,
           },
         },
       })
@@ -220,69 +220,6 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
         },
       },
     })
-  }
-
-  /**
-   * Funcion para descargar los comprobantes de rentencion de iva o islr
-   * @param { number } id
-   * @param { string } nroInvoice
-   * @param { boolean } isIva
-   * @returns { Promise<void> }
-   */
-  const downloadVoucherRetainedPdf = async (
-    id: number,
-    nroInvoice: string,
-    isIva: boolean
-  ) => {
-    try {
-      // const getFunction = isIva
-      //   ? reporteZRoutes.downloadRetainedIvaPdf
-      //   : reporteZRoutes.downloadRetainedIslrPdf
-      // const pdfBuffer = await getFunction(id)
-
-      // const namePdf = isIva
-      //   ? 'iva_retencion_factura_'
-      //   : 'islr_retencion_factura_'
-
-      // const linkSource = `data:application/pdf;base64,${pdfBuffer.data}`
-      // const downloadLink = document.createElement('a')
-      // const fileName = `${namePdf}${nroInvoice}.pdf`
-      // downloadLink.href = linkSource
-      // downloadLink.download = fileName
-      // downloadLink.click()
-      // downloadLink.remove()
-      console.log(id, nroInvoice, isIva)
-    } catch (error) {
-      displayToastErrorMessages(error as AxiosError<IErrorAxios>)
-    }
-  }
-
-  /**
-   * Funcion para descargar el comprobante de rentencion de iva de una nota
-   *  @param { number } id
-   * @param { string } creditNote
-   * @returns { Promise<void> }
-   */
-  const downloadVoucherRetainedPdfByNote = async (
-    id: number,
-    creditNote: string
-  ) => {
-    try {
-      // const pdfBuffer = await reporteZRoutes.downloadRetainedIvaPdfByNote(id)
-
-      // const namePdf = 'iva_retencion_nota_'
-
-      // const linkSource = `data:application/pdf;base64,${pdfBuffer.data}`
-      // const downloadLink = document.createElement('a')
-      // const fileName = `${namePdf}${creditNote}.pdf`
-      // downloadLink.href = linkSource
-      // downloadLink.download = fileName
-      // downloadLink.click()
-      // downloadLink.remove()
-      console.log(id, creditNote)
-    } catch (error) {
-      displayToastErrorMessages(error as AxiosError<IErrorAxios>)
-    }
   }
 
   return (
@@ -362,12 +299,10 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
           deleteInvoiceHandler={deleteInvoiceHandler}
           changeByPagination={changeByPagination}
           handleChangePagination={handleChangePagination}
-          downloadVoucherRetainedPdf={downloadVoucherRetainedPdf}
         />
       ) : (
         <TableNotesReporteZBook
           customFilters={state.customFilters}
-          downloadVoucherRetainedPdfByNote={downloadVoucherRetainedPdfByNote}
           typeOperation={typeOperation}
         />
       )}
@@ -381,7 +316,6 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
       <ModalNotesReporteZMobile
         modalNotes={state.modalNotes}
         onCloseModal={displayModallNotesHandler}
-        downloadVoucherRetainedPdfByNote={downloadVoucherRetainedPdfByNote}
       />
 
       <ModalDelete
@@ -408,6 +342,7 @@ const ReporteZBookComponent: React.FC<IReporteZBookDesktopComponent> = ({
         toggleDrawer={toggleDrawerFilter}
         dispatchInvoice={dispatch}
         state={state}
+        typeOperation={typeOperation}
       />
     </>
   )

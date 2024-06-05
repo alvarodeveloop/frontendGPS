@@ -23,13 +23,10 @@ const BodyTableIslrRetainedPdf: React.FC<IBodyTableIslrRetainedPdf> = ({
         <Text style={styles.textCellTable}>{body.nro_control}</Text>
       </View>
       <View style={styles.cellTableBody}>
-        <Text style={styles.textCellTable}>056</Text>
+        <Text style={styles.textCellTable}>{body.islr_seniat_code}</Text>
       </View>
       <View style={styles.cellTableBody}>
-        <Text style={styles.textCellTable}>
-          CONTRATISTAS Y SUBCONTRATISTAS POR EJECUCION DE OBRAS O POR
-          PRESTACIONES DE SERVICIO EN VENEZUELA PJD
-        </Text>
+        <Text style={styles.textCellTable}>{body.islr_payment_concept}</Text>
       </View>
       <View style={styles.cellTableBody}>
         <Text style={styles.textCellTable}>{body.total}</Text>

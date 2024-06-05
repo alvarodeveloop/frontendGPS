@@ -33,6 +33,9 @@ export interface IFormPurchaseBook {
   islr_is_accumulated: number
   islr_total: number
   islr_voucher: string
+  islr_seniat_code: string
+  alcaldia_tax_percentage: number
+  alcaldia_tax_total: number
 }
 
 export interface IPurchaseBookFormComponet {

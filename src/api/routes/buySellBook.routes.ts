@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   GetPurchaseOperationsResult,
   ICustomFiltersPurchaseBook,
@@ -12,6 +13,7 @@ import {
   ICreditNotesForm,
 } from '@main/components/FormCreditNotes/types/FormCreditNotes.dto'
 import { INoteIvaRetainedPdf } from '@main/components/Pdf/retainedIvaNotes/types/retainedIvaNote.dto'
+import { IDrawerMakeBookForm } from '@main/pages/BuySellBook/components/purchase/DrawerMakeBook/types/DrawerMakeBook'
 
 export default {
   getInvoices: (
@@ -87,21 +89,10 @@ export default {
       `buySellBook/getNotePdfData/${idNote}`
     )
   },
-  downloadRetainedIvaPdf: (idInvoice: number) => {
-    return AxiosInstance.get<Buffer>(
-      `buySellBook/getIvaRetainedPDF/${idInvoice}`
-    )
-  },
 
-  downloadRetainedIvaPdfByNote: (idNote: number) => {
-    return AxiosInstance.get<Buffer>(
-      `buySellBook/getIvaRetainedPDFByNote/${idNote}`
-    )
-  },
-
-  downloadRetainedIslrPdf: (idInvoice: number) => {
-    return AxiosInstance.get<Buffer>(
-      `buySellBook/getIslrRetainedPDF/${idInvoice}`
+  fetchMakeBookData: (data: IDrawerMakeBookForm) => {
+    return AxiosInstance.get<any>(
+      `buySellBook/makeBookData?year=${data.year}&month=${data.month}`
     )
   },
 }

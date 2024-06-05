@@ -105,6 +105,16 @@ export const PurchaseAccordionMobileBookComponent: React.FC<
                       {purchase.igtf_total}
                     </Col>
                   </Row>
+                  <Row className="mt-4">
+                    <Col className="text-center">
+                      <p className="labelInfoAccordion">Alcaldia Porcentaje</p>
+                      {purchase.alcaldia_tax_percentage}
+                    </Col>
+                    <Col className="text-center">
+                      <p className="labelInfoAccordion">Alcaldia Total</p>
+                      {purchase.alcaldia_tax_total}
+                    </Col>
+                  </Row>
                   <Row className="mt-4 justify-content-center">
                     <Col xs={10}>
                       <DropdownButton

@@ -42,6 +42,9 @@ export interface IPurchaseOperationsResult {
   islr_total: number
   islr_type_payment: string
   islr_voucher: string
+  islr_seniat_code: string
+  alcaldia_tax_percentage: number
+  alcaldia_tax_total: number
 }
 
 export interface ISaleOperationsResult {
@@ -102,6 +105,7 @@ export interface IInitalReducerPurchaseBook {
   deleteRecord: IDeleteRecordPurchaseBook
   lastMonthRecords: ILastMonthRecords[]
   modalNotes: IModalNotes
+  isOpenMakeBookDrawer: boolean
 }
 
 export interface IPurchaseBookActionReducer {

@@ -37,6 +37,9 @@ const initialEditPurchaseRecord: IFormPurchaseBook = {
   islr_type_payment: '',
   voucher: '',
   islr_voucher: '',
+  alcaldia_tax_percentage: 0,
+  alcaldia_tax_total: 0,
+  islr_seniat_code: '',
 }
 
 const initialCustomFiltersPurchaseBook: ICustomFiltersPurchaseBook = {
@@ -76,6 +79,7 @@ export const BookPurchaseReducerInitialState: IInitalReducerPurchaseBook = {
     isOpen: false,
     idInvoice: 0,
   },
+  isOpenMakeBookDrawer: false,
 }
 
 export const BookSaleReducer = (
@@ -190,6 +194,11 @@ export const BookSaleReducer = (
           isOpen: !state.modalNotes.isOpen,
           idInvoice: parsePayload.modalNotes.idInvoice,
         },
+      }
+    case BUY_BOOK_ACTIONS.OPEN_DRAWER_MAKE_BOOK:
+      return {
+        ...state,
+        isOpenMakeBookDrawer: !state.isOpenMakeBookDrawer,
       }
     default:
       return state

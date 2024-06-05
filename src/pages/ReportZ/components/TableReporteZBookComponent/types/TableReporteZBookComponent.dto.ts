@@ -10,11 +10,6 @@ export interface ITableReporteZBookComponent {
   deleteInvoiceHandler: (record: IDeleteRecordReporteZBook) => void
   changeByPagination: boolean
   handleChangePagination: (offset: number) => void
-  downloadVoucherRetainedPdf: (
-    id: number,
-    nroInvoice: string,
-    isIva: boolean
-  ) => Promise<void>
 }
 
 export interface ITableReporteZBookRowComponent {
@@ -23,9 +18,4 @@ export interface ITableReporteZBookRowComponent {
   invoice: IReporteZOperationsResult
   index: number
   changeByPagination: boolean
-  downloadVoucherRetainedPdf: (
-    id: number,
-    nroInvoice: string,
-    isIva: boolean
-  ) => Promise<void>
 }

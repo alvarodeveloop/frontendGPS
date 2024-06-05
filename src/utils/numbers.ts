@@ -40,15 +40,13 @@ export const calculateTotalInvoices = (
   const { alicuouta, base, excempt_base, igtf_base, igtf_percentage } = params
 
   const totalIva = formatNumbersWithDecimas((base * alicuouta) / 100)
-  let totalWithIva = formatNumbersWithDecimas(
+  const totalToWillFormat =
     Number(base) + Number(totalIva) + Number(excempt_base)
-  )
-
+  let totalWithIva = formatNumbersWithDecimas(totalToWillFormat)
   const igtfAmount = formatNumbersWithDecimas(
-    (igtf_base * igtf_percentage) / 100
+    (igtf_base * Number(igtf_percentage)) / 100
   )
   totalWithIva += igtfAmount
-
   return {
     base,
     excempt_base,

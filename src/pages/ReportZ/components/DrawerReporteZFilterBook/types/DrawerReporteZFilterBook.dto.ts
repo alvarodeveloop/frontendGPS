@@ -7,6 +7,7 @@ export interface IDrawerReporteZFilterBook {
   toggleDrawer: () => void
   state: IInitalReducerReporteZBook
   dispatchInvoice: (action: IReporteZBookActionReducer) => void
+  typeOperation: number
 }
 
 export interface IDrawerReporteZFilterFormBook {

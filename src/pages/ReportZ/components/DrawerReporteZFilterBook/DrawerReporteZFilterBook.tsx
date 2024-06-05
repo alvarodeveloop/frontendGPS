@@ -18,10 +18,17 @@ const DrawerReporteZFilterBook: React.FC<IDrawerReporteZFilterBook> = ({
   state,
   toggleDrawer,
   dispatchInvoice,
+  typeOperation,
 }) => {
   const currentDate = useMemo(() => {
     return getCurrentDate()
   }, [])
+
+  const mainWord = useMemo(() => {
+    if (typeOperation === 0) return 'Compras'
+    if (typeOperation === 1) return 'Ventas'
+    return 'Gastos'
+  }, [typeOperation])
 
   const {
     register,
@@ -69,7 +76,7 @@ const DrawerReporteZFilterBook: React.FC<IDrawerReporteZFilterBook> = ({
   return (
     <CustomDrawer
       isOpen={state.isOpenDrawerFilterReporteZ}
-      title="Filtro de Compras"
+      title={`Filtro de ${mainWord}`}
       toggleDrawer={toggleDrawer}
     >
       <form onSubmit={handleSubmit(onSubmitHandler)}>

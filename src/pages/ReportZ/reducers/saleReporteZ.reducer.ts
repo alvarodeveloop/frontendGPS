@@ -34,12 +34,15 @@ const initialEditPurchaseReportZ: IFormReporteZBook = {
   islr_total: 0,
   islr_type_payment: '',
   islr_voucher: '',
+  islr_seniat_code: '',
   iva_retained_amount: 0,
   iva_retained_percentage: 0,
   phone_provider: '',
   voucher: '',
   isRegisteredProvider: false,
   quantity_invoices: 0,
+  alcaldia_tax_percentage: 0,
+  alcaldia_tax_total: 0,
 }
 
 const initialCustomFiltersReporteZ: ICustomFiltersReporteZBook = {

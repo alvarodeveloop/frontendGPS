@@ -128,6 +128,7 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
   const watchBaseIgtf = watch('igtf_base')
   const watchTypePaymentIslr = watch('islr_type_payment')
   const watchPercentageRetainedIva = watch('iva_retained_percentage')
+  const alcaldiaTaxPercentage = watch('alcaldia_tax_percentage')
 
   const cleanForm = () => {
     reset({
@@ -157,6 +158,10 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
       islr_total: 0,
       islr_type_payment: '',
       islr_voucher: '',
+      alcaldia_tax_percentage: 0,
+      alcaldia_tax_total: 0,
+      islr_seniat_code: '',
+      quantity_invoices: 0,
       id: 0,
     })
     unableTriggerEffects()
@@ -566,6 +571,11 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
           setValue('islr_total', dataToEdit.islr_total)
           setValue('islr_type_payment', dataToEdit.islr_type_payment)
           setValue('islr_voucher', dataToEdit.islr_voucher)
+          setValue(
+            'alcaldia_tax_percentage',
+            dataToEdit.alcaldia_tax_percentage
+          )
+          setValue('alcaldia_tax_total', dataToEdit.alcaldia_tax_total)
 
           if (Number(dataToEdit.is_special_provider) === 1) {
             setTimeout(() => {
@@ -689,6 +699,18 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
     })
   }, [setValue])
 
+  const onChangeAlcaldiaPercentageHandler = useCallback(
+    (paramTax: number) => {
+      const totalInvoice = parseNumber(getValues('total'))
+      const totalTaxAlcaldia = formatNumbersWithDecimas(
+        (totalInvoice * parseNumber(paramTax)) / 100
+      )
+
+      setValue('alcaldia_tax_total', totalTaxAlcaldia)
+    },
+    [setValue, getValues]
+  )
+
   /**
    * useEffect trigger de la funcion que limpia el iva retenido si el contribuyente no es especial
    */
@@ -732,6 +754,21 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
       }, 200)
     }
   }, [isOpenDrawer, editInvoice, editInvoiceHandler, setFocus])
+
+  /**
+   * useEffect para estar a la escucha del campo de tax de alcaldias
+   */
+  useEffect(() => {
+    if (!shouldExecuteEffectsByEdit.current) {
+      return () => {}
+    }
+
+    const delayDebounceFn = setTimeout(() => {
+      onChangeAlcaldiaPercentageHandler(alcaldiaTaxPercentage)
+    }, 1500)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [alcaldiaTaxPercentage, onChangeAlcaldiaPercentageHandler])
 
   /**
    * useEffect para calcular el total en base al cambio de la base de la factura
@@ -797,6 +834,8 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
       islr_total: Number(data.islr_total),
       islr_is_accumulated: Number(data.islr_is_accumulated),
       igtf_percentage: Number(import.meta.env.VITE_IGTF_PERCENTAGE),
+      alcaldia_tax_percentage: Number(data.alcaldia_tax_percentage),
+      alcaldia_tax_total: Number(data.alcaldia_tax_total),
       quantity_invoices: Number(data.quantity_invoices),
       creditNote: creditNotes,
       debitNote: debitNotes,
@@ -1007,6 +1046,7 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
     setValue('islr_tax_percentage', 0)
     setValue('islr_total', 0)
     setValue('islr_payment_concept', '')
+    setValue('islr_seniat_code', '')
     localStorage.removeItem(import.meta.env.VITE_ISLR_LOCALSTORAGE)
   }, [setValue])
 
@@ -1031,6 +1071,7 @@ const ReporteZBookFormComponent: React.FC<IReporteZBookFormComponet> = ({
         setValue('islr_tax_percentage', result.islrPercentage)
         setValue('islr_total', result.islrTotal)
         setValue('islr_payment_concept', value.title)
+        setValue('islr_seniat_code', value.seniatCode ?? '')
         localStorage.setItem(
           import.meta.env.VITE_ISLR_LOCALSTORAGE,
           JSON.stringify(value)

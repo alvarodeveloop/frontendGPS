@@ -188,7 +188,12 @@ const RowTablePurchaseBookComponent: React.FC<
         <td className="trExpansibleStyle">
           ISLR Voucher {renderNoteFields(purchase.islr_voucher)}
         </td>
-        <td className="trExpansibleStyle" colSpan={3}></td>
+        <td className="trExpansibleStyle">
+          Alcaldia % {renderNoteFields(purchase.alcaldia_tax_percentage)}
+        </td>
+        <td className="trExpansibleStyle">
+          Alcaldita Total {renderNoteFields(purchase.alcaldia_tax_total)}
+        </td>
       </RowExpansiblePurchaseBookComponent>
       {notes.map((note, indexNote) => (
         <RowExpansiblePurchaseBookComponent

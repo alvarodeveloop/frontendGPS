@@ -30,7 +30,6 @@ const theadTable = [
 
 const TableNotesReporteZBook: React.FC<ITableNotesReporteZ> = ({
   customFilters,
-  downloadVoucherRetainedPdfByNote,
   typeOperation,
 }) => {
   const [notes, setNotes] = useState<ICreditNotesDisplay[]>([])
@@ -121,12 +120,6 @@ const TableNotesReporteZBook: React.FC<ITableNotesReporteZ> = ({
                         type="button"
                         color="red"
                         text={<CloudDownloadFill />}
-                        onClick={() =>
-                          downloadVoucherRetainedPdfByNote(
-                            note.id,
-                            note.credit_note
-                          )
-                        }
                       />
                     </RenderTooltip>
                   )}

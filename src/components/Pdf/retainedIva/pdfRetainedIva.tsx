@@ -145,6 +145,7 @@ const PdfIvaRetained: React.FC<IRetainedIvaPdf> = ({
   body,
   typeOperation,
   companySelector,
+  isReportZ,
 }) => {
   /**
    * Funcion para obtener la razon social del agente de rentencion
@@ -252,7 +253,11 @@ const PdfIvaRetained: React.FC<IRetainedIvaPdf> = ({
         <View style={styles.tableContainer}>
           <TitleHeaderTableRetainedIvaPdf styles={styles} />
           <HeaderTableIvaRetainedPdf styles={styles} />
-          <BodyTableIvaRetainedPdf styles={styles} body={body} />
+          <BodyTableIvaRetainedPdf
+            styles={styles}
+            body={body}
+            isReportZ={isReportZ}
+          />
           <TotalTdTableIvaRetainedPdf styles={styles} body={body} />
         </View>
         <View style={styles.signContainer}>

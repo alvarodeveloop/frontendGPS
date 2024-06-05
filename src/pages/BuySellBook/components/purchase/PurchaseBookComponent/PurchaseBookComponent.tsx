@@ -26,7 +26,7 @@ import DrawerPurchaseFilterBook from '../DrawerPurchaseFilterBook/DrawerPurchase
 import ModalDelete from '@main/components/ModalDelete/ModalDelete'
 import DrawerPurchaseNoteBook from '../DrawerPurchaseNoteBook/DrawerPurchaseNoteBook'
 import TableNotesPurchaseBook from '../TableNotesPurchaseBook/TableNotesPurchaseBook'
-import { EyeFill } from 'react-bootstrap-icons'
+import { EyeFill, FileEarmarkExcelFill } from 'react-bootstrap-icons'
 import ModalNotesMobile from '../ModalNotesMobile/ModalNotesMobile'
 import { ValidationConfig } from '@main/utils/validateConfigurationsSettled'
 import { useNavigate } from 'react-router-dom'
@@ -41,6 +41,7 @@ import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies
 import { AppState } from '@main/redux-store/appStore'
 import { pdf } from '@react-pdf/renderer'
 import PdfIvaRetainedNote from '@main/components/Pdf/retainedIvaNotes/pdfRetainedIvaNote'
+import DrawerMakeBook from '../DrawerMakeBook/DrawerMakeBook'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -170,13 +171,13 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     dispatch({
       type: BUY_BOOK_ACTIONS.OPEN_DRAWER_PURCHASE,
     })
-  }, [])
+  }, [dispatch])
 
   const toggleDrawerFilter = useCallback(() => {
     dispatch({
       type: BUY_BOOK_ACTIONS.OPEN_DRAWER_FILTER_PURCHASE,
     })
-  }, [])
+  }, [dispatch])
 
   const editPurchase = useCallback(
     (purchaseEdit: IPurchaseOperationsResult) => {
@@ -212,6 +213,9 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
             islr_type_payment: purchaseEdit.islr_type_payment,
             id: purchaseEdit.id,
             islr_voucher: purchaseEdit.islr_voucher,
+            islr_seniat_code: purchaseEdit.islr_seniat_code,
+            alcaldia_tax_percentage: purchaseEdit.alcaldia_tax_percentage,
+            alcaldia_tax_total: purchaseEdit.alcaldia_tax_total,
           },
         },
       })
@@ -265,6 +269,12 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
     } catch (error) {
       displayToastErrorMessages(error as AxiosError<IErrorAxios>)
     }
+  }
+
+  const showDrawerBookHandler = () => {
+    dispatch({
+      type: BUY_BOOK_ACTIONS.OPEN_DRAWER_MAKE_BOOK,
+    })
   }
 
   return (
@@ -336,6 +346,20 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
             onClick={toggleTableHandler}
           />
         </Col>
+        <Col lg={3} md={4}>
+          <CustomButton
+            type="button"
+            color="secondary"
+            text={
+              <span className="seeNotesButtonText">
+                Generar Libro
+                <FileEarmarkExcelFill />
+              </span>
+            }
+            block
+            onClick={showDrawerBookHandler}
+          />
+        </Col>
       </Row>
       {!displayNotes ? (
         <TablePurchasesBookComponent
@@ -393,6 +417,14 @@ const PurchaseBookComponent: React.FC<IPurchaseBookDesktopComponent> = ({
         toggleDrawer={toggleDrawerFilter}
         dispatchPurchase={dispatch}
         state={state}
+        typeOperation={typeOperation}
+      />
+
+      <DrawerMakeBook
+        isOpenMakeDrawerBook={state.isOpenMakeBookDrawer}
+        companySelector={companySelector}
+        toggleDrawer={showDrawerBookHandler}
+        typeOperation={typeOperation}
       />
     </>
   )

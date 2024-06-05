@@ -38,6 +38,9 @@ export interface IReporteZOperationsResult {
   islr_total: number
   islr_type_payment: string
   islr_voucher: string
+  islr_seniat_code: string
+  alcaldia_tax_total: number
+  alcaldia_tax_percentage: number
 }
 
 export interface ICustomFiltersReporteZBook {
