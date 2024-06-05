@@ -473,7 +473,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         debitNotes
       )
 
-      debugger
       const amountCalculates = calculateTotalInvoices({
         alicuouta: alicuota,
         base: amountWithNotesCalculated.currentBase,
@@ -481,7 +480,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
         igtf_base: baseIgtf,
         igtf_percentage: import.meta.env.VITE_IGTF_PERCENTAGE,
       })
-      debugger
       setValue('tax_iva', amountCalculates.totalIva)
       setValue('total', amountCalculates.total)
       setValue('igtf_total', amountCalculates.igtfTotal)
@@ -518,7 +516,6 @@ const PurchaseBookFormComponent: React.FC<IPurchaseBookFormComponet> = ({
       }
 
       if (base !== amountWithNotesCalculated.currentBase) {
-        debugger
         setValue('base', amountWithNotesCalculated.currentBase)
         shouldExecuteUseEffectBase.current = false
       }
