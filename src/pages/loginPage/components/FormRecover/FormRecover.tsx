@@ -1,9 +1,9 @@
-import CustomButton from '@main/components/Buttons/Button';
-import Input from '@main/components/Input/Input';
+import CustomButton from '@components/Buttons/Button';
+import Input from '@components/Input/Input';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { IFormRecover } from './types/FormRecover.dto';
-import { emailValidation } from '@main/utils/regexValidations';
-import { toastConfig } from '@main/utils/generalConfigsToast';
+import { emailValidation } from '@utils/regexValidations';
+import { toastConfig } from '@utils/generalConfigsToast';
 import { Col, Row } from 'react-bootstrap';
 import { toast } from 'react-toastify';
 

@@ -4,7 +4,7 @@ import 'react-modern-drawer/dist/index.css'
 import {
   IDrawerCompanies,
   IDrawerCustomProperties,
-} from './types/CustomDrawer.dto'
+} from './CustomDrawer.dto'
 import './css/CustomDrawer.scss'
 import { Col, Row } from 'react-bootstrap'
 import CustomButton from '../Buttons/Button'

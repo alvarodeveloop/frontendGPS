@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ChangeEvent, useCallback, useMemo } from 'react'
 import {
   FieldErrors,
@@ -8,7 +9,7 @@ import {
   UseFormWatch,
   ValidationRule,
 } from 'react-hook-form'
-import './css/Input.scss'
+import './Input.scss'
 
 export interface InputInterface<T extends FieldValues> {
   type: string
@@ -124,19 +125,19 @@ const Input = <T extends FieldValues>(parameters: InputInterface<T>) => {
           max,
           pattern,
           validate,
-          onChange: (e) => {
+          onChange: (e: ChangeEvent<HTMLInputElement>) => {
             if (rest.onChange) {
               rest.onChange(e)
             }
           },
-          onBlur: (e) => {
+          onBlur: (e: ChangeEvent<HTMLInputElement>) => {
             if (rest.onBlur) {
               rest.onBlur(e)
             }
           },
           value: rest.defaultValue,
           disabled: rest.disabled,
-        })}
+        } as any)}
         readOnly={rest.readonly}
       />
       {rest.icon && (

@@ -4,14 +4,12 @@ import {
 	combineReducers,
 	configureStore
 } from '@reduxjs/toolkit';
-import{ COMPANY_SLICE } from './companiesSlice/companies.slice';
 import { configureMiddleware } from './redux-middleware';
 
 const DEV =
 	import.meta.env.VITE_ENV !== 'test' && import.meta.env.VITE_ENV !== 'production';
 
 export const rootReducer = combineReducers({
-	[COMPANY_SLICE.name] : COMPANY_SLICE.reducer
 });
 
 /**
@@ -21,7 +19,6 @@ export const AppStore = configureStore({
 	middleware: configureMiddleware(DEV),
 	devTools: DEV,
 	reducer: {
-		[COMPANY_SLICE.name] : COMPANY_SLICE.reducer
 	}
 });
 

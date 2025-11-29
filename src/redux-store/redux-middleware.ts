@@ -11,7 +11,7 @@ import { type Middleware } from '@reduxjs/toolkit';
  *
  * @returns {Middleware} redux logger middleware
  */
-export function configureLogger(): Middleware {
+export function configureLogger() {
 	return createLogger({
 		duration: true,
 		timestamp: true,
@@ -28,8 +28,8 @@ export function configureLogger(): Middleware {
  *
  * @returns {MiddlewareArray<Middleware>} middleware array
  */
-export function configureMiddleware(debug = false): Middleware[] {
-	const middleware: Middleware[] = [thunk];
+export function configureMiddleware(debug = false): Middleware<any, any, any>[] {
+	const middleware = [thunk] as any;
 
 	if (debug) middleware.push(configureLogger());
 

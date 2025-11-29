@@ -65,6 +65,7 @@ const  SettlePassword: React.FunctionComponent<ISettlePassword<ISignupForm>> = (
                     customErrorMessage='Formato incorrecto'
                     validate={(value) =>{
                         if(value.toString() !== watch('password')) return 'Las contrasenas no coinciden'
+                        return undefined
                     }}
                 />
             </Col>

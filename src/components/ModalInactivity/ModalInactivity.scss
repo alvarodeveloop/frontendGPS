@@ -1,0 +1,16 @@
+@use '../../assets/css/Colors.scss' as colors;
+
+.btn-close {
+    --bs-btn-close-color: colors.$esmerald-600 !important;
+}
+
+.title1ModalInactivity{
+    font-size: 20px !important;
+}
+
+.title2ModalInactivity{
+
+    span{
+        color: colors.$teal-700;
+    }
+}

@@ -1,4 +1,4 @@
-@import '../../../../../assets/css/Colors.scss';
+@use '../../../../../assets/css/Colors.scss' as colors;
 
 .mainFooter{
     flex-shrink: 0; 
@@ -6,7 +6,7 @@
     margin-top: 20px !important;
 
     >.divCompanyFooter{
-        background-color: $gray-400;
+        background-color: colors.$gray-400;
         text-align: center;
         color: white;
         padding: 5px 0px 5px 0px;
@@ -22,5 +22,5 @@
 
 .divCompanyFooter:hover{
     cursor: pointer;
-    background-color: $teal-500;
+    background-color: colors.$teal-500;
 }

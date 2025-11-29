@@ -1,4 +1,4 @@
-import Input from '@main/components/Input/Input';
+import Input from '@components/Input/Input';
 import CustomButton from '@main/components/Buttons/Button';
 import { useForm, SubmitHandler } from "react-hook-form";
 import { ILoginForm } from './types/FormLogin.dto';

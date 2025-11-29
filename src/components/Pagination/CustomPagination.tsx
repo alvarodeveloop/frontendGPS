@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { Pagination } from 'react-bootstrap';
-import { IPaginationOptions } from './types/CustomPagination.dto';
-import './css/CustomPaginations.scss'
+import { IPaginationOptions } from './CustomPagination.dto';
+import './CustomPaginations.scss'
 
 const CustomPagination: React.FC<IPaginationOptions> = ({ totalRecords,limit, onPageChange, currentPage }) => {
   

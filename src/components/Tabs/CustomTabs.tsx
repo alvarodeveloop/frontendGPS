@@ -1,7 +1,7 @@
 import React from 'react'
-import { ICustomTabs } from './css/types/CustomTabs.dto'
+import { ICustomTabs } from './CustomTabs.dto'
 import { Tabs } from 'react-bootstrap'
-import './css/CustomTabs.scss'
+import './CustomTabs.scss'
 
 const CustomTabs: React.FC<ICustomTabs> = ({
     children,

@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react'
 import './css/LoginPage.scss';
 import FormLogin from './components/FormLogin/FormLogin';
-import CustomButton from '../../components/Buttons/Button';
-import ExcelImg from '../../assets/svg/excel-file-svgrepo-com.svg';
+import CustomButton from '@components/Buttons/Button';
+import ExcelImg from '@assets/svg/excel-file-svgrepo-com.svg';
 import { Link } from 'react-router-dom';
 import FormRecover from './components/FormRecover/FormRecover';
 import { Row, Col } from 'react-bootstrap';

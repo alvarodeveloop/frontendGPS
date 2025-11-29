@@ -1,4 +1,4 @@
-@import '../../../assets/css/Colors.scss';
+@use '../../../assets/css/Colors.scss' as colors;
 
 .containerLoginRight{
     display: flex;
@@ -31,7 +31,7 @@
 }
 
 .mainText{
-    color: $teal-500;
+    color: colors.$teal-500;
 }
 
 .separador_texto{
@@ -57,7 +57,7 @@
 }
 
 .notActiveText{
-    color: $gray-400;
+    color: colors.$gray-400;
 }
 
 .activeText{

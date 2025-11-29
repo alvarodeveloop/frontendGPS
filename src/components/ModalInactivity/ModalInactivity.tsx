@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Modal } from 'react-bootstrap'
 import { closeSession } from '@main/utils/session.functions'
 import CustomButton from '../Buttons/Button'
-import './css/ModalInactivity.scss';
+import './ModalInactivity.scss';
 
 const getTimerString = (timer: number): string => {
   if (timer === 60) return '1:00'
@@ -49,6 +49,8 @@ const ModalInactivity: React.FC<ModalInactivityProps> = ({ id, open, setOpen, re
 
       return () => clearInterval(intervalId)
     }
+
+    return undefined
   }, [handleSignOut, open, timer])
 
   const onCloseModal = useCallback(() => {

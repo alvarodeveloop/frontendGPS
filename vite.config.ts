@@ -9,7 +9,7 @@ import react from '@vitejs/plugin-react-swc';
 
 
 
-export default ({ mode }) => {
+export default ({ mode }: { mode: string }) => {
     process.env = {...process.env, ...loadEnv(mode, process.cwd())};
     
     // import.meta.env.VITE_NAME available here with: process.env.VITE_NAME
@@ -21,13 +21,13 @@ export default ({ mode }) => {
     return defineConfig({
       base: normalizePath(`/`),
       server: {
-        port: +process.env.VITE_PORT,
+        port: Number(process.env.VITE_PORT ?? 3001), 
         open: true,
         cors: true,
       },
       preview: {
         open: true,
-        https: process.env.VITE_HTTPS === 'true',
+        https: {},
         cors: true,
       },
       build: {

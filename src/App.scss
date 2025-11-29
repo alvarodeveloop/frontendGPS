@@ -1,4 +1,4 @@
-@import './assets/css/Colors.scss';
+@use './assets/css/Colors.scss' as colors;
 
 :root {
   --bs-font-sans-serif: 'Roboto', sans-serif;
@@ -26,32 +26,32 @@
 }
 
 .totalMobileTotalTable {
-  background-color: $red-100;
+  background-color: colors.$red-100;
   padding: 10px;
   border-radius: 10px;
   color: black;
 }
 
 .customHeaderTotalTable > tr:first-child > th {
-  background-color: $slate-700 !important;
+  background-color: colors.$slate-700 !important;
   color: white !important;
   text-align: center !important;
 }
 
 .customHeaderTotalTable > tr:last-child th {
-  background-color: $amber-200 !important;
+  background-color: colors.$amber-200 !important;
   color: black !important;
   text-align: center !important;
 }
 
 .trExpansibleStyle {
-  background-color: $sky-100 !important;
+  background-color: colors.$sky-100 !important;
   color: black !important;
   text-align: center;
 }
 
 .trExpansibleNotesStyle {
-  background-color: $pink-100 !important;
+  background-color: colors.$pink-100 !important;
   color: black !important;
   text-align: center;
 }
@@ -64,22 +64,22 @@
     --bs-btn-padding-x: 0.5rem;
     --bs-btn-font-size: 0.875rem;
     --bs-btn-border-radius: var(--bs-border-radius-sm);
-    background-color: $teal-500 !important;
-    border-color: $teal-800 !important;
+    background-color: colors.$teal-500 !important;
+    border-color: colors.$teal-800 !important;
     &:hover {
-      background-color: $teal-700 !important;
+      background-color: colors.$teal-700 !important;
     }
     &:active {
-      background-color: $teal-700 !important;
+      background-color: colors.$teal-700 !important;
     }
   }
   > .dropdown-menu {
     width: 100%;
     > .dropdown-item {
       text-align: center;
-      border-bottom: 1px solid $gray-300;
+      border-bottom: 1px solid colors.$gray-300;
       &:active {
-        background-color: $teal-500 !important;
+        background-color: colors.$teal-500 !important;
       }
       &:last-child {
         border-bottom: none;

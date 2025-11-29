@@ -1,10 +1,10 @@
-@import './Colors.scss'; 
+@use './Colors.scss' as colors; 
 
 .modalInactividad{
     >.modal-dialog{
         >.modal-content{
             .headerModal{
-                background-color: $slate-600;
+                background-color: colors.$slate-600;
                 color: white;
             }
         }

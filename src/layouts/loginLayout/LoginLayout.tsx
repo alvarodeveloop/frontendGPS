@@ -1,6 +1,6 @@
 import  { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
-import './css/LoginLayout.scss';
+import './LoginLayout.scss';
 import RocketSvg from '../../assets/svg/rocket-2-svgrepo-com.svg';
 import {Container, Row, Col} from 'react-bootstrap'
 

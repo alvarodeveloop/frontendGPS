@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import { Button, Spinner } from 'react-bootstrap';
-import './scss/Button.scss';
+import './Button.scss';
 
 export interface IButton{
     type: "button" | "submit" | "reset" | undefined;
@@ -16,7 +16,7 @@ export interface IButton{
     className?: string;
 }
 
-const CustomButton: React.FunctionComponent<IButton> = ({...props}) => {
+const CustomButton: React.FC<IButton> = ({...props}) => {
 
     const textAndBackGround = useMemo(() => {
         let color = '';
@@ -81,7 +81,7 @@ const CustomButton: React.FunctionComponent<IButton> = ({...props}) => {
                 ${props.className}
             `}
             onClick={props.onClick}
-            size={props.size ?? undefined}
+            size={props.size ?? 'sm'}
         >
             {props.isLoading ? (
                 <>
@@ -94,7 +94,7 @@ const CustomButton: React.FunctionComponent<IButton> = ({...props}) => {
                     />
                     <span style={{marginLeft: '5px'}}>Enviando...</span>
                 </>
-            ) : props.text}
+            ) : <>{props.text}</>}
         </Button>
     )
 }

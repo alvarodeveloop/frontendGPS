@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
-import Input from '@main/components/Input/Input'
+import Input from '@components/Input/Input'
 import { useForm, SubmitHandler } from 'react-hook-form'
-import CustomButton from '@main/components/Buttons/Button'
+import CustomButton from '@components/Buttons/Button'
 import '../ValidCodeField/css/ValidCodeField.scss';
 import { ICheckValidationCode, IValidationCheckCode } from './types/CheckValidationCode.dto';
 import registroRoutes from '@main/api/routes/registro.routes';

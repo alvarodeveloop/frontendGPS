@@ -7,17 +7,8 @@ import LoadingComponent from '@main/components/Loading/LoadingComponent';
 import InactivitySession from './components/InactivitySession/InactivitySession';
 import MainFooter from './components/Footer/MainFooter';
 import { closeSession } from '@main/utils/session.functions';
-import { useSelector } from 'react-redux';
-import { AppState } from '@main/redux-store/appStore';
-import { ICompaniesStoreSlice } from '@main/redux-store/companiesSlice/companies.slice.dto';
-import { useState } from 'react';
-import ModalCompanies from './components/ModalCompanies/ModalCompanies';
 
 const MainLayout = () => {
-
-  const [isOpenModalCompanies, setIsOpenModalCompanies] = useState<boolean>(false);
-
-  const companySelector: ICompaniesStoreSlice = useSelector( (state: AppState) => state.companyReducer);
 
   const {error,isLoading,resources} = GetResources();
   
@@ -31,10 +22,6 @@ const MainLayout = () => {
     localStorage.clear();
   }
 
-  const toggleModalCompanies = () => {
-    setIsOpenModalCompanies(prevState => !prevState);
-  }
-
   return (
     <div className='mainContainer'>
       <NavbarComponent resources={resources}/>
@@ -43,17 +30,8 @@ const MainLayout = () => {
           <Outlet />
         </Col>
       </Row>
-      <MainFooter 
-        toggleModalCompanies={toggleModalCompanies}
-        currentCompany={companySelector.currentCompany}
-      />
+      <MainFooter />
       <InactivitySession />
-      <ModalCompanies 
-        companies={companySelector.companies}
-        isOpen={isOpenModalCompanies}
-        toggleModalCompanies={toggleModalCompanies}
-        currentCompany={companySelector.currentCompany}
-      />
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import React from 'react'
-import './css/LoadingComponents.scss';
-import { ILoadingComponent } from './types/LoadingComponent.dto';
+import './LoadingComponents.scss';
+import { ILoadingComponent } from './LoadingComponent.dto';
 
 const LoadingComponent: React.FC<ILoadingComponent> = ({customText}) => {
   const text = customText ?? 'Cargando...'

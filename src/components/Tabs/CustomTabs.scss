@@ -1,0 +1,17 @@
+@use '../../../assets/css/Colors.scss' as colors;
+
+.customTabsItems{
+    >.nav-item
+    >.nav-link{
+        background-color: transparent !important;
+        color: colors.$slate-700 !important;
+    }
+
+    >.nav-item
+    >.nav-link.active{
+        background-color: colors.$teal-500 !important;
+        color: white !important;
+        border-bottom: none !important;
+    }
+    
+}

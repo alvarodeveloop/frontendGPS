@@ -1,0 +1,104 @@
+@use '../../assets/css/Colors.scss' as colors;
+
+.mainButton{
+    background-color: colors.$teal-500 !important;
+    border-color: colors.$teal-800 !important;
+    &:hover{
+        background-color: colors.$teal-800 !important;
+    }    
+    &:active{
+        background-color: colors.$teal-700 !important
+    }
+}
+
+.redButton{
+    background-color: colors.$red-500 !important;
+    border-color: colors.$red-800 !important;
+    &:hover{
+        background-color: colors.$red-800 !important;
+    }    
+    &:active{
+        background-color: colors.$red-700 !important
+    }
+}
+
+.yellowButton{
+    background-color: colors.$yellow-500 !important;
+    border-color: colors.$yellow-800 !important;
+    &:hover{
+        background-color: colors.$yellow-800 !important;
+    }    
+    &:active{
+        background-color: colors.$yellow-700 !important
+    }
+}
+
+.blueButton{
+    background-color: colors.$sky-500 !important;
+    border-color: colors.$sky-800 !important;
+    &:hover{
+        background-color: colors.$sky-800 !important;
+    }    
+    &:active{
+        background-color: colors.$sky-700 !important
+    }
+}
+
+.darkButton{
+    background-color:colors.$slate-600 !important;
+    border-color: colors.$slate-800 !important;
+    &:hover{
+        background-color: colors.$slate-700 !important;
+    }
+    &:active{
+        background-color: colors.$slate-700;
+    }
+}
+
+.transparentButton{
+    background-color: transparent !important;
+    border-color: transparent !important;
+    &:hover{
+        background-color: transparent !important;
+    }
+    &:active{
+        background-color: transparent;
+    }
+
+    color: black !important;
+}
+
+.secondaryButton{
+    background-color:  colors.$slate-700 !important;
+    border-color: colors.$slate-700 !important;
+    color: white !important;
+    &:hover{
+        background-color: colors.$slate-950 !important;
+    }
+    &:active{
+        background-color: colors.$slate-950;
+    }
+    &:disabled{
+        background-color: colors.$slate-950 !important;
+    }
+}
+
+.whiteButton{
+    background-color:  white !important;
+    border-color: colors.$sky-400 !important;
+    color: colors.$sky-400 !important;
+    &:hover{
+        color: white !important;
+        border-color: colors.$sky-900 !important;
+        background-color: colors.$sky-900 !important;
+    }
+    &:active{
+        color: white !important;
+        border-color: colors.$sky-900 !important;
+        background-color: colors.$sky-900 !important;
+    }
+    &:disabled{
+        color: colors.$sky-400 !important;
+    }
+}
+

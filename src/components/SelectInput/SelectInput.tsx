@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { ChangeEvent, useCallback, useMemo } from 'react'
 import { FieldErrors, FieldValues, Path, UseFormRegister, UseFormWatch, ValidationRule } from 'react-hook-form'
-import '../Input/css/Input.scss';
-import { ISelectOptions } from './css/types/SelectInput.dto';
+import '../Input/Input.scss';
+import { ISelectOptions } from './SelectInput.dto';
 
 
 export interface InputInterfaceSelect<T extends FieldValues>{
@@ -110,17 +110,17 @@ const SelectInput = <T extends FieldValues>(parameters:InputInterfaceSelect<T>) 
                     max, 
                     pattern, 
                     validate,
-                    onChange: (e) => {
+                    onChange: (e: ChangeEvent<HTMLSelectElement>) => {
                         if(rest.onChange){
                             rest.onChange(e);
                         }
                     },
-                    onBlur: (e) => {
+                    onBlur: (e: ChangeEvent<HTMLInputElement>) => {
                         if(rest.onBlur){
                             rest.onBlur(e);
                         }
                     }
-                })}
+                }as any)}
             >
                 {rest.icon && (
                     <span className="toggle-icon" onClick={rest.onClickIcon}>

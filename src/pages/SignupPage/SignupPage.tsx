@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import SignupForm from './components/SignupForm/SignupForm';
 import { Col, Row } from 'react-bootstrap';
-import './css/SignupPage.scss';
-import UsersIcon from '../../assets/svg/users_signup.svg';
+import './SignupPage.scss';
+import UsersIcon from '@assets/svg/users_signup.svg';
 import { Link } from 'react-router-dom';
 import ValidCodeField from './components/ValidCodeField/ValidCodeField';
 import CheckValidationCode from './components/CheckValidationCode/CheckValidationCode';

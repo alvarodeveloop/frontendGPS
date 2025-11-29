@@ -1,8 +1,8 @@
-@import '../../../../../assets/css/Colors.scss';
+@use '../../../../../assets/css/Colors.scss' as colors;
 
 
 .informative_text{
-    color: $slate-300
+    color: colors.$slate-300
 }
 
 .marginSignInLink{

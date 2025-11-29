@@ -6,7 +6,6 @@ export const toastConfig: ToastOptions = {
 	closeOnClick: true,
 	pauseOnHover: true,
 	draggable: true,
-	progress: undefined,
 	theme: 'colored',
 	style: { textAlign: 'left' },
 	position: 'top-right',

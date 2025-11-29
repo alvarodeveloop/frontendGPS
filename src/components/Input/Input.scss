@@ -1,0 +1,110 @@
+@use '../../assets/css/Colors.scss' as colors;
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.text-dark-input{
+  color: black;
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+      transition: background-color 5000s ease-in-out 0s;
+  }
+  -webkit-text-fill-color: black !important;
+}
+
+.text-white-input{
+  color: white;
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+      transition: background-color 5000s ease-in-out 0s;
+  }
+  -webkit-text-fill-color: white !important;
+}
+
+.form-floating {
+  position: relative;
+
+  > label {
+    color: colors.$gray-400;
+    margin-left: 0px !important;
+    padding-left: 0px !important;
+  }
+
+  > .form-control:focus,
+  > .form-control:not(:placeholder-shown),
+  > .form-control-plaintext{
+    ~ label {
+      color: colors.$gray-500 !important;
+      &::after {
+        background-color: transparent !important;
+      }
+    }
+  }
+
+  > .form-select {
+    ~ label {
+      color: colors.$gray-500 !important;
+      font-size: 18px !important;
+      &::after {
+        background-color: transparent !important;
+      }
+    }
+  }
+  // Duplicated because `:-webkit-autofill` invalidates other selectors when is grouped
+}
+
+.customInputFloating{
+  > .form-control, .form-select{
+      border: none transparent !important;
+      border-bottom: 1px solid colors.$gray-400 !important;
+      border-radius: 0% !important;
+      background-color: transparent !important;
+      padding-left: 5px !important;
+      &:focus{
+          background-color: transparent !important;
+          border: none transparent !important;
+          border-bottom: 1px solid colors.$gray-400 !important;
+          box-shadow: none !important;
+      }
+  }
+  
+}
+
+.ulErrorList{
+  list-style: none;
+  padding-left: 0px !important;
+  padding-top: 5px;
+}
+
+.toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: colors.$slate-500;
+}
+
+.markedRequiredField{
+  color: colors.$red-700;
+  padding-left: 10px;
+  font-size: 18px;
+}
+
+.textError{
+  color: colors.$red-500;
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  display: none;
+}
