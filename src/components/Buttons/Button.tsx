@@ -13,7 +13,7 @@ export interface IButton{
     isDisabled?: boolean;
     isLoading?: boolean;
     onClick?: ({...args}) => void;
-    className?: string;
+    className?: string | undefined;
 }
 
 const CustomButton: React.FC<IButton> = ({...props}) => {

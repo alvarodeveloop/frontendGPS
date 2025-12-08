@@ -30,7 +30,7 @@ const FormRecover = () => {
                     required
                     isDark
                 />
-                <Row>
+                <Row className='justify-content-center justify-content-md-start'>
                     <Col xs={10} sm={7} md={5} lg={5}>
                         <CustomButton
                             type='submit'

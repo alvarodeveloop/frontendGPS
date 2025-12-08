@@ -38,7 +38,7 @@ const LoginLayout = () => {
 
   return (
     <Container fluid className='mainContainer'>
-      <Row className='full-height'>
+      <Row className='full-height no-gutters'>
         <Col className='divHr d-none d-lg-flex'>
           <h1 className='text-white h1 font-bold'>
             {currentTimestamp}

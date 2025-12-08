@@ -7,6 +7,7 @@ input:-webkit-autofill:active {
     transition: background-color 5000s ease-in-out 0s;
 }
 
+
 .text-dark-input{
   color: black;
 
@@ -35,7 +36,7 @@ input:-webkit-autofill:active {
   position: relative;
 
   > label {
-    color: colors.$gray-400;
+    color: colors.$gray-400 !important;
     margin-left: 0px !important;
     padding-left: 0px !important;
   }
@@ -108,3 +109,9 @@ input:-webkit-autofill:active {
 input[type="number"]::-webkit-inner-spin-button {
   display: none;
 }
+
+input[type="number"]::-webkit-inner-spin-button {
+  display: none;
+}
+
+input[type="password"]::-ms-reveal { display: none; } 

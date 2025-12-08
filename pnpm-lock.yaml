@@ -17,6 +17,9 @@ importers:
       bootstrap:
         specifier: ^5.3.8
         version: 5.3.8(@popperjs/core@2.11.8)
+      clsx:
+        specifier: ^2.1.1
+        version: 2.1.1
       js-cookie:
         specifier: ^3.0.5
         version: 3.0.5
@@ -1150,6 +1153,10 @@ packages:
 
   clsx@1.2.1:
     resolution: {integrity: sha512-EcR6r5a8bj6pu3ycsa/E/cKVGuTgZJZdsyUYHOksG/UHIiKfjxzRxYJpyVBwYaQeOvghal9fcc4PidlgzugAQg==}
+    engines: {node: '>=6'}
+
+  clsx@2.1.1:
+    resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
 
   co@4.6.0:
@@ -3630,6 +3637,8 @@ snapshots:
 
   clsx@1.2.1: {}
 
+  clsx@2.1.1: {}
+
   co@4.6.0: {}
 
   code-point-at@1.1.0: {}
@@ -3900,7 +3909,7 @@ snapshots:
       esrecurse: 4.3.0
       estraverse: 4.3.0
 
-  eslint-config-standard-jsx@3.2.0(eslint-plugin-react@6.7.1(eslint@3.11.1))(eslint@3.11.1):
+  eslint-config-standard-jsx@3.2.0(eslint-plugin-react@6.7.1(eslint@8.57.1))(eslint@3.11.1):
     dependencies:
       eslint: 3.11.1
       eslint-plugin-react: 6.7.1(eslint@3.11.1)
@@ -4955,7 +4964,7 @@ snapshots:
     dependencies:
       eslint: 3.11.1
       eslint-config-standard: 6.2.1(eslint-plugin-promise@3.4.2)(eslint-plugin-standard@2.0.1(eslint@8.57.1))(eslint@3.11.1)
-      eslint-config-standard-jsx: 3.2.0(eslint-plugin-react@6.7.1(eslint@3.11.1))(eslint@3.11.1)
+      eslint-config-standard-jsx: 3.2.0(eslint-plugin-react@6.7.1(eslint@8.57.1))(eslint@3.11.1)
       eslint-config-standart: 0.2.0(eslint-plugin-promise@3.4.2)(eslint-plugin-standard@2.0.1(eslint@8.57.1))(eslint@3.11.1)
       eslint-plugin-promise: 3.4.2
       eslint-plugin-react: 6.7.1(eslint@3.11.1)
