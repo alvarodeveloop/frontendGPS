@@ -4,10 +4,6 @@ import MainLayout from '../../MainLayout'
 import {
   refreshTokenSession,
 } from '@main/utils/session.functions'
-// import {
-//   type AppDispatch,
-//   useAppDispatch,
-// } from '@main/redux-store/appStore'
 
 const AccessValidation: React.FunctionComponent = () => {
   const navigate = useNavigate()

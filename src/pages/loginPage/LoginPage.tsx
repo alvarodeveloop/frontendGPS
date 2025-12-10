@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import styles from './css/LoginPage.module.scss';
+import styles from './LoginPage.module.scss';
 import FormLogin from './components/FormLogin/FormLogin';
 import CustomButton from '@components/Buttons/Button';
 import ExcelImg from '@assets/svg/excel-file-svgrepo-com.svg';
